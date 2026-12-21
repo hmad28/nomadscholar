@@ -5,7 +5,7 @@
 - **Styling:** **Tailwind CSS** (wajib konfigurasi token warna & font di `tailwind.config.js`).
 - **Routing:** `react-router-dom` (v6+).
 - **Ikon:** `lucide-react` (ringan, konsisten, bersih).
-- **Animasi Ringan:** CSS transitions / `framer-motion` (khusus untuk animasi flip kartu bahasa & munculnya stempel paspor).
+- **Animasi Ringan:** CSS transitions / `framer-motion` (khusus untuk animasi Visa Stamp, Readiness Ring, dan kartu Culture Coach).
 - **Penyimpanan Data:** Static JSON/TypeScript modules + Browser `localStorage`.
 - **Hosting:** **Vercel** atau **Netlify** (wajib aktif dan publik).
 
@@ -19,24 +19,29 @@ nomadscholar/
 │   ├── components/         # Komponen UI reusable
 │   │   ├── ui/             # Button, Badge, Card, ProgressBar, Modal
 │   │   ├── layout/         # Navbar, Footer, MobileNav
-│   │   ├── missions/       # MissionCard, CostCalculator, FilterBar
-│   │   ├── passport/       # PassportBook, StampBadge, GlobalChecklist
-│   │   └── language/       # PhraseFlipCard
+│   │   ├── explore/        # OpportunityMap, OpportunityCard, TrackCard, FilterBar
+│   │   ├── track/          # CostCalculator, StepChecklist, ClaimPanel
+│   │   ├── dossier/        # DossierCard, VisaStamp, ReadinessRing, GlobalChecklist
+│   │   ├── squad/          # SquadPodium, SquadRow
+│   │   └── culture/        # CultureCoach, ScenarioCard, PhraseList
 │   ├── context/            # AppContext.tsx (state user, bahasa, progres, localStorage)
 │   ├── data/               # Data dummy terstruktur
-│   │   ├── missions.ts     # 12 data misi (ID & EN)
-│   │   ├── countries.ts    # 4 negara, biaya hidup, & kartu etika/bahasa
-│   │   ├── teams.ts        # Data tim lintas sekolah
-│   │   └── translations.ts # Kamus UI statis ID & EN
+│   │   ├── opportunities.ts # 4 peluang contoh (1 per negara)
+│   │   ├── tracks.ts        # 12 Action Track (ID & EN)
+│   │   ├── countries.ts     # 4 negara, biaya hidup, frasa, posisi peta
+│   │   ├── culture.ts       # Skenario Culture Coach
+│   │   ├── squads.ts        # Study Squad lintas sekolah
+│   │   ├── checklist.ts     # Dokumen persiapan global
+│   │   └── translations.ts  # Kamus UI statis ID & EN
 │   ├── pages/              # 6 Halaman utama
 │   │   ├── HomePage.tsx
-│   │   ├── MissionsPage.tsx
-│   │   ├── MissionDetailPage.tsx
-│   │   ├── PassportPage.tsx
-│   │   ├── TeamsPage.tsx
+│   │   ├── ExplorePage.tsx
+│   │   ├── TrackDetailPage.tsx
+│   │   ├── DossierPage.tsx
+│   │   ├── SquadsPage.tsx
 │   │   └── AboutPage.tsx
 │   ├── types/              # Interface TypeScript (index.ts)
-│   ├── utils/              # Helper format mata uang, hitung poin, storage
+│   ├── utils/              # XP, rank, readiness, ranking squad, kurs, storage (+ test)
 │   ├── App.tsx             # Konfigurasi routing
 │   └── main.tsx
 ├── README.md               # Dokumentasi lengkap proyek, cara run, & link live

@@ -7,6 +7,7 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 21 Des 2026 | Hammad (tech lead) | Claude Code | Membaca brief & guidebook, membuat prototipe klik vanilla JS sebagai referensi desain | `prototype/` |
 | 21 Des 2026 | Hammad (tech lead) | Claude Code | Menyusun pembagian tugas, README, dan diagram Mermaid | `README.md`, `docs/00`, `docs/04`, `docs/10` |
 | 21 Des 2026 | Hammad (tech lead) | AI chat | Menyusun draf dokumen perencanaan 01–09 | `docs/01`–`docs/09` |
+| 21 Des 2026 | Hammad (tech lead) | Claude Code | Reframing konsep ke Global Opportunity Hub, papan tugas & workflow tim, aturan AI agent | `README.md`, `docs/00`–`docs/10`, `docs/TEAM_WORKFLOW.md`, `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `AGENTS.md`, `CLAUDE.md` |
 
 ## Aturan pencatatan
 

@@ -11,7 +11,7 @@ Prototipe ini dibuat **dengan bantuan AI** (lihat [docs/AI_USAGE.md](../docs/AI_
 | Stack | HTML, CSS, JS modul tanpa build | Vite + React + TS + Tailwind |
 | Negara | JP, DE, KR, AU | **ID, JP, GB, SG** |
 | Routing | Hash Indonesia (`#/misi`, `#/paspor`) | `/missions`, `/passport`, `/teams`, `/about` |
-| Kartu ungkapan | Kartu statis + tab etika | **Flip card** |
+| Kartu ungkapan | Kartu statis + tab etika | **Culture Coach** (skenario etika + frasa) |
 | Palet | Navy + emas + kertas krem | Navy `#0F2942`, Blue, Amber, Teal (docs 07) |
 
 ## Yang bisa dipelajari dari sini

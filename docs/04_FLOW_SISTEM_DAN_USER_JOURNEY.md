@@ -1,110 +1,126 @@
 # 04. FLOW SISTEM & USER JOURNEY
 
-## 1. Sitemap (Struktur Halaman)
-```text
-/ (Beranda)
- ├── /missions (Daftar Misi + Search/Filter + Peta/Selector Negara)
- │    └── /missions/:id (Detail Misi + Checklist + Kalkulator Biaya + Claim Stamp)
- ├── /passport (Paspor Saya: Profil, Stempel, Poin, Progres Kategori, Global Checklist)
- ├── /teams (Papan Tim: Leaderboard Lintas Sekolah + Join Team)
- └── /about (Tentang YEN & NomadScholar)
-```
-
-*Elemen Global (Selalu Ada):*
-- **Navbar:** Logo NomadScholar, link navigasi, Toggle Bahasa (`ID | EN`), indikator Poin XP mini.
-- **Mobile Bottom Nav (opsional namun sangat bagus untuk UX mobile):** Beranda, Misi, Paspor, Tim.
-
-## 2. Alur Pengguna Utama (Wajib Bisa Didemokan dari Awal ke Akhir)
-
-1. **Masuk (Onboarding):**
-   Pengguna membuka `/` → Melihat hero section menarik & 3 kartu pilar utama → Mengisi profil singkat (nama, sekolah, bahasa) atau langsung klik *"Mulai Jelajah / Start Exploring"*.
-2. **Pilih Misi:**
-   Pengguna masuk ke `/missions` → Memilih filter negara (misal: Jepang) atau kategori (`Language`) → Menemukan kartu misi dengan tingkat kesulitan dan estimasi waktu.
-3. **Kerjakan Misi:**
-   Pengguna klik salah satu kartu misi → Masuk ke `/missions/:id` → Membaca tujuan, mencoba **Kalkulator Biaya Hidup** atau **Kartu Etika Lokal**, lalu mencentang langkah-langkah pengerjaan → Klik **"Selesaikan Misi"**.
-4. **Dapat Stempel:**
-   Sistem memunculkan modal/toast perayaan *"Stamp Unlocked! +150 XP"* → Status tersimpan ke `localStorage`.
-5. **Lihat Progres:**
-   Pengguna membuka `/passport` → Melihat stempel baru tertera di buku paspor digital, total poin bertambah, dan bar progres kategori meningkat.
-6. **Cek Peringkat Tim:**
-   Pengguna membuka `/teams` → Bergabung ke tim (misal: *Garuda Global Squad*) → Melihat poinnya menambah skor tim di papan peringkat.
-
-## 3. Alur State Management (`localStorage`)
-Semua perubahan state disimpan di satu objek utama dengan key `nomadscholar_state_v1`:
-- User mengganti bahasa → Update `language` (`'id'` | `'en'`) → Re-render seluruh komponen via React Context.
-- User menyelesaikan misi → Tambah `missionId` ke array `completedMissions` → Hitung ulang `totalPoints` & progres kategori secara dinamis (*derived state*) → Simpan ke `localStorage`.
-- User bergabung tim → Simpan `joinedTeamId` → Di halaman `/teams`, skor tim tersebut otomatis ditambah `user.totalPoints`.
-
-## 4. Diagram (Mermaid)
-
-### Sitemap
+## 1. Sitemap
 
 ```mermaid
 flowchart TD
-    Home["/ Beranda"] --> Missions["/missions"]
-    Missions --> Detail["/missions/:id"]
-    Home --> Passport["/passport"]
-    Home --> Teams["/teams"]
-    Home --> About["/about"]
-    Detail -- "Claim Stamp" --> Passport
-    Passport -- "Gabung tim" --> Teams
+    Home["/ Beranda<br/>Peta Peluang · Frasa Hari Ini"]
+    Explore["/explore<br/>Peluang & Action Track"]
+    Track["/tracks/:id<br/>Detail Action Track"]
+    Dossier["/dossier<br/>Scholar Dossier"]
+    Squads["/squads<br/>Study Squad"]
+    About["/about<br/>Tentang YEN"]
+
+    Home -- "klik negara di peta" --> Explore
+    Explore --> Track
+    Home --> Dossier
+    Home --> Squads
+    Home --> About
+    Track -- "Claim Visa Stamp" --> Dossier
+    Dossier -- "Gabung squad" --> Squads
 ```
 
-### Alur demo wajib
+**Elemen global (selalu ada):**
+- **Navbar:** logo NomadScholar, link navigasi, toggle `ID | EN`, indikator XP mini.
+- **Mobile Bottom Nav:** Beranda, Explore, Dossier, Squad, Tentang.
+
+## 2. Alur Pengguna Utama (wajib bisa didemokan dari awal sampai akhir)
+
+Alur 5 langkah dari brief (**Masuk → Pilih misi → Kerjakan → Dapat stempel → Lihat progres**) tetap utuh:
+
+| Langkah brief | Di NomadScholar |
+| :--- | :--- |
+| 1. Masuk | Buka `/`, isi profil singkat (nama, sekolah, bahasa, minat) atau langsung *Mulai Jelajah* |
+| 2. Pilih misi | Klik **Jepang** di Peta Peluang → `/explore` terfilter → pilih Action Track *Simulasi Biaya Hidup Tokyo* |
+| 3. Kerjakan | Di `/tracks/:id`: coba Kalkulator Biaya Hidup, centang semua langkah |
+| 4. Dapat stempel | Klik **Claim Visa Stamp** → animasi stempel + toast "+150 XP" |
+| 5. Lihat progres | `/dossier`: stempel baru, Readiness Score peluang Jepang naik, progres kategori naik → `/squads`: gabung squad, skor squad naik |
 
 ```mermaid
 flowchart LR
-    A([Buka /]) --> B[Isi profil<br/>atau Mulai Jelajah]
-    B --> C["/missions<br/>filter Jepang + Language"]
-    C --> D["/missions/:id"]
-    D --> E[Kalkulator biaya<br/>atau Kartu Etika]
-    E --> F{Semua langkah<br/>dicentang?}
-    F -- Belum --> E
-    F -- Ya --> G[Selesaikan Misi]
-    G --> H[["Toast: Stamp Unlocked! +XP"]]
-    H --> I["/passport<br/>stempel + progres"]
-    I --> J["/teams<br/>gabung tim, skor naik"]
+    A([Buka /]) --> B{Sudah punya<br/>profil?}
+    B -- Belum --> C["Onboarding:<br/>nama, sekolah, bahasa, minat"]
+    B -- Sudah --> D
+    C --> D["Peta Peluang:<br/>klik Jepang"]
+    D --> E["/explore<br/>terfilter JP"]
+    E --> F["/tracks/:id"]
+    F --> G["Kalkulator Biaya<br/>atau Culture Coach"]
+    G --> H{"Semua langkah<br/>dicentang?"}
+    H -- Belum --> G
+    H -- Ya --> I["Claim Visa Stamp"]
+    I --> J[["Toast: +XP, Readiness naik"]]
+    J --> K["/dossier"]
+    K --> L["/squads<br/>gabung, skor naik"]
 ```
 
-### Status sebuah misi
+```mermaid
+journey
+    title Perjalanan seorang pelajar di NomadScholar
+    section Masuk
+      Buka beranda dan lihat peta peluang: 5: Pelajar
+      Isi profil dan pilih bahasa: 4: Pelajar
+    section Pilih
+      Klik Jepang di peta: 5: Pelajar
+      Pilih Action Track budget: 5: Pelajar
+    section Kerjakan
+      Hitung biaya hidup Tokyo: 4: Pelajar
+      Centang semua langkah: 4: Pelajar
+    section Dapat stempel
+      Claim Visa Stamp dan dapat XP: 5: Pelajar
+    section Lihat progres
+      Cek Readiness Score di Dossier: 5: Pelajar
+      Gabung squad dan lihat peringkat: 5: Pelajar, Squad
+```
+
+## 3. Status Sebuah Action Track
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Terkunci: belum dibuka
-    Terkunci --> SedangDikerjakan: centang langkah pertama
-    SedangDikerjakan --> SedangDikerjakan: centang / batal centang langkah
+    [*] --> BelumDimulai
+    BelumDimulai --> SedangDikerjakan: centang langkah pertama
+    SedangDikerjakan --> SedangDikerjakan: centang / batal centang
     SedangDikerjakan --> SiapKlaim: semua langkah dicentang
     SiapKlaim --> SedangDikerjakan: batal centang satu langkah
-    SiapKlaim --> Selesai: Claim Stamp
+    SiapKlaim --> Selesai: Claim Visa Stamp
     Selesai --> [*]
     note right of Selesai
-        missionId masuk completedMissionIds,
-        poin & stempel bertambah,
-        disimpan ke localStorage
+        trackId masuk completedTrackIds,
+        XP dan Visa Stamp bertambah,
+        Readiness Score dihitung ulang
     end note
 ```
 
-### Aliran state (`nomadscholar_state_v1`)
+## 4. State Management (`localStorage`)
+
+Semua perubahan disimpan di satu objek dengan key `nomadscholar_state_v1`:
+- Ganti bahasa → update `language` (`'id' | 'en'`) → semua komponen di-render ulang lewat React Context.
+- Centang langkah → update `checkedStepIds[trackId]`.
+- Selesaikan track → tambah ke `completedTrackIds` → XP, progres kategori, dan Readiness Score dihitung ulang (*derived state*).
+- Bookmark peluang → update `bookmarkedOpportunityIds`.
+- Centang dokumen → update `completedChecklistIds`.
+- Gabung squad → simpan `joinedSquadId` → di `/squads`, skor squad tersebut ditambah XP pengguna.
 
 ```mermaid
 flowchart LR
     subgraph Aksi
         L[setLanguage]
         T[toggleStep]
-        C[completeMission]
-        J[joinTeam]
+        C[completeTrack]
+        B[toggleBookmark]
         K[toggleChecklist]
+        J[joinSquad]
     end
-    S[("UserState<br/>localStorage")]
+    S[("UserState<br/>nomadscholar_state_v1")]
     subgraph Derived["Derived state (dihitung, tidak disimpan)"]
-        P[totalPoints]
+        XP[totalXp]
         R[rank / level]
         G[progres per kategori]
-        TS[skor & peringkat tim]
+        RS[Readiness Score]
+        SQ[skor & peringkat squad]
     end
-    L & T & C & J & K --> S
-    S --> P --> R
+    L & T & C & B & K & J --> S
+    S --> XP --> R
     S --> G
-    S --> TS
-    P --> TS
+    S --> RS
+    XP --> SQ
 ```

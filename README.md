@@ -1,17 +1,17 @@
-# NomadScholar · Explorer Passport
+# NomadScholar
 
-> **Explore the World, Collect Your Impact.** / *Jelajahi Dunia, Kumpulkan Jejak Dampakmu.*
+> **Find Your Opportunity. Build Your Readiness.** / *Temukan Peluangmu. Bangun Kesiapanmu.*
 
-NomadScholar adalah **Explorer Passport** untuk komunitas **Young Explorers Network (YEN)**. Di sini pelajar SMA/SMK/MA mengambil misi persiapan beasiswa, exchange, dan lomba internasional, menyelesaikannya langkah demi langkah, lalu mengumpulkan **stempel digital** di paspor mereka. Poin dari setiap misi ikut menaikkan peringkat tim lintas sekolah.
+NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar menemukan peluang **beasiswa, exchange, dan lomba internasional** lewat peta interaktif, lalu menyiapkan diri lewat **Action Track** berkategori *Technology, Language, Leadership*. Setiap track yang selesai memberi **Visa Stamp** dan XP, menaikkan **Readiness Score** di **Scholar Dossier**, dan menambah skor **Study Squad** lintas sekolah.
 
-Karya untuk **Web Design & Development Competition, IDN International Festival 2026** dengan tema *Young Innovators, Global Explorers* (sub-tema Technology · Language · Leadership).
+Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
 | | |
 | :--- | :--- |
 | **Status** | Tahap build: 21–30 Desember 2026 |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
-| **Backend** | Tidak ada. Data dummy statis + `localStorage` (diizinkan oleh brief) |
+| **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
 | **Tim** | Malik Ibrahim · Shilah · Alghifary |
 | **Tech Lead / Pengawas** | Hammad (review & merge, tidak menulis kode) |
 
@@ -19,25 +19,42 @@ Karya untuk **Web Design & Development Competition, IDN International Festival 2
 
 ## Daftar isi
 
-1. [Masalah dan solusi](#1-masalah-dan-solusi)
-2. [Fitur inti](#2-fitur-inti)
-3. [Sitemap](#3-sitemap)
-4. [Alur pengguna](#4-alur-pengguna)
-5. [Arsitektur dan state](#5-arsitektur-dan-state)
-6. [Model data](#6-model-data)
-7. [Struktur folder](#7-struktur-folder)
-8. [Menjalankan secara lokal](#8-menjalankan-secara-lokal)
-9. [Tim dan pembagian tugas](#9-tim-dan-pembagian-tugas)
-10. [Timeline](#10-timeline)
-11. [Alur kerja Git](#11-alur-kerja-git)
-12. [Dokumentasi lengkap](#12-dokumentasi-lengkap)
-13. [Penggunaan AI](#13-penggunaan-ai)
+1. [Dari studi kasus ke inovasi](#1-dari-studi-kasus-ke-inovasi)
+2. [Masalah dan solusi](#2-masalah-dan-solusi)
+3. [Pemetaan fitur wajib brief](#3-pemetaan-fitur-wajib-brief)
+4. [Sitemap](#4-sitemap)
+5. [Alur pengguna](#5-alur-pengguna)
+6. [Arsitektur dan state](#6-arsitektur-dan-state)
+7. [Model data](#7-model-data)
+8. [Struktur folder](#8-struktur-folder)
+9. [Menjalankan secara lokal](#9-menjalankan-secara-lokal)
+10. [Tim dan pembagian tugas](#10-tim-dan-pembagian-tugas)
+11. [Timeline](#11-timeline)
+12. [Alur kerja Git](#12-alur-kerja-git)
+13. [Dokumentasi lengkap](#13-dokumentasi-lengkap)
+14. [Penggunaan AI](#14-penggunaan-ai)
 
 ---
 
-## 1. Masalah dan solusi
+## 1. Dari studi kasus ke inovasi
 
-Kegiatan YEN selama ini tersebar di grup chat dan formulir terpisah. Brief menyebut tiga masalah inti, dan NomadScholar menjawab masing-masing secara langsung:
+Brief YEN meminta website tempat pelajar *mengambil misi, menyelesaikannya, dan mengumpulkan stempel di paspor digital*. Kami tidak membuat ulang paspor apa adanya. Kami bertanya dulu: **misi itu untuk mengejar apa?**
+
+```mermaid
+flowchart LR
+    B["Brief YEN<br/>misi → stempel → paspor"] --> Q{"Misi untuk<br/>tujuan apa?"}
+    Q --> O["Peluang global nyata<br/>beasiswa · exchange · lomba"]
+    O --> T["Action Track<br/>Tech · Language · Leadership"]
+    T --> S["Visa Stamp + XP"]
+    S --> R["Readiness Score<br/>di Scholar Dossier"]
+    S --> SQ["Skor Study Squad"]
+```
+
+Dua fitur yang **tidak ada di brief** menjadi pembeda utama:
+- **Peta Peluang Interaktif:** klik negara untuk langsung melihat peluang dan ringkasan biaya hidupnya.
+- **Kalkulator Biaya Hidup:** estimasi tempat tinggal, makan, dan transport per bulan, dibandingkan dengan tunjangan beasiswa.
+
+## 2. Masalah dan solusi
 
 ```mermaid
 flowchart LR
@@ -46,10 +63,10 @@ flowchart LR
         M2["Terhalang bahasa & budaya"]
         M3["Kontribusi tidak terlihat"]
     end
-    subgraph Solusi["Solusi NomadScholar"]
-        S1["Daftar misi terkurasi<br/>filter kategori, kesulitan, waktu, negara"]
-        S2["UI dua bahasa ID/EN<br/>+ Kartu Ungkapan & Etika Lokal"]
-        S3["Paspor digital, stempel, poin<br/>+ Papan Tim lintas sekolah"]
+    subgraph Solusi["NomadScholar"]
+        S1["Peta Peluang + Action Track<br/>terurut, berkategori, ada estimasi waktu"]
+        S2["UI ID/EN real-time<br/>+ Culture Coach"]
+        S3["Scholar Dossier, Visa Stamp,<br/>Readiness Score + Study Squad"]
     end
     M1 --> S1
     M2 --> S2
@@ -59,35 +76,36 @@ flowchart LR
     S3 -.-> T3(["Leadership"])
 ```
 
-## 2. Fitur inti
+## 3. Pemetaan fitur wajib brief
 
-| # | Fitur (wajib menurut brief) | Versi NomadScholar |
-| :-: | :--- | :--- |
-| 1 | **Daftar Misi** (min. 9, 3 kategori, cari/filter, kesulitan, estimasi waktu) | 12 misi, 4 negara contoh (ID · JP · GB · SG), Country Pills ala boarding pass |
-| 2 | **Detail Misi** (tujuan, langkah, tandai selesai) | Checklist langkah interaktif, **Kalkulator Biaya Hidup**, tombol *Claim Stamp* + animasi |
-| 3 | **Paspor Digital** (stempel, total poin, progres per kategori) | Buku paspor terbuka, stempel miring ala cap imigrasi, rank, **Checklist Persiapan Global** |
-| 4 | **Dua Bahasa** + fitur belajar bahasa | Toggle `ID / EN` real-time tanpa reload + **Kartu Ungkapan & Etika Lokal** (flip card) |
-| 5 | **Papan Tim** (gabung tim, peringkat poin) | Podium top 3, leaderboard, poin pengguna masuk ke skor tim |
+| Fitur wajib brief | Implementasi NomadScholar | Halaman |
+| :--- | :--- | :--- |
+| **1. Daftar Misi** (min. 9, 3 kategori, cari/filter, kesulitan, estimasi waktu) | **Explore:** 4 Peluang × 3 Action Track = **12 track**, dengan search + filter kategori, kesulitan, negara, jenis peluang | `/explore` |
+| **2. Detail Misi** (tujuan, langkah, tandai selesai) | **Detail Action Track:** checklist langkah, Kalkulator Biaya Hidup / Culture Coach, tombol *Claim Visa Stamp* | `/tracks/:id` |
+| **3. Paspor Digital** (stempel, total poin, progres per kategori) | **Scholar Dossier:** koleksi **Visa Stamp**, total XP, progres per kategori, **Readiness Score**, checklist dokumen | `/dossier` |
+| **4. Dua Bahasa** + fitur belajar bahasa | Toggle **ID / EN** tanpa reload + **Culture Coach** (skenario etika & frasa) + Frasa Hari Ini | global |
+| **5. Papan Tim** (tim lintas sekolah, peringkat poin) | **Study Squad:** gabung squad lintas sekolah dengan target peluang bersama + **Squad Leaderboard** | `/squads` |
+| Nilai tambah: dashboard pengurus, aksesibilitas, offline | Ringkasan pengurus (opsional), kontras/label/keyboard, `localStorage` | `/admin` |
 
-Nilai tambah: tetap bisa dipakai saat sinyal lemah atau offline, aksesibilitas (kontras, label, navigasi keyboard), dan ringkasan untuk pengurus.
+Culture Coach berbasis data terkurasi dan **tidak diklaim sebagai AI**. Semua data peluang dan biaya hidup adalah **data contoh** dan diberi label begitu di UI.
 
-## 3. Sitemap
+## 4. Sitemap
 
 ```mermaid
 flowchart TD
-    Home["/ Beranda"]
-    Missions["/missions<br/>Daftar Misi"]
-    Detail["/missions/:id<br/>Detail Misi"]
-    Passport["/passport<br/>Paspor Saya"]
-    Teams["/teams<br/>Papan Tim"]
+    Home["/ Beranda<br/>Peta Peluang · Frasa Hari Ini"]
+    Explore["/explore<br/>Peluang & Action Track"]
+    Track["/tracks/:id<br/>Detail Action Track"]
+    Dossier["/dossier<br/>Scholar Dossier"]
+    Squads["/squads<br/>Study Squad"]
     About["/about<br/>Tentang YEN"]
 
-    Home --> Missions --> Detail
-    Home --> Passport
-    Home --> Teams
+    Home -- "klik negara" --> Explore --> Track
+    Home --> Dossier
+    Home --> Squads
     Home --> About
-    Detail -- "Claim Stamp" --> Passport
-    Passport -- "Gabung tim" --> Teams
+    Track -- "Claim Visa Stamp" --> Dossier
+    Dossier -- "Gabung squad" --> Squads
 
     subgraph Global["Selalu tampil"]
         Nav["Navbar: logo, menu, toggle ID/EN, XP mini"]
@@ -95,62 +113,63 @@ flowchart TD
     end
 ```
 
-## 4. Alur pengguna
+## 5. Alur pengguna
 
-Alur ini **wajib bisa didemokan dari awal sampai akhir** (brief bagian 4):
+Alur 5 langkah dari brief (**Masuk → Pilih → Kerjakan → Dapat stempel → Lihat progres**) tetap utuh dan **wajib bisa didemokan**:
 
 ```mermaid
 journey
     title Perjalanan seorang pelajar di NomadScholar
     section Masuk
-      Buka beranda: 5: Pelajar
-      Isi profil singkat & pilih bahasa: 4: Pelajar
-    section Pilih misi
-      Filter negara Jepang / kategori Language: 5: Pelajar
-      Buka kartu misi: 5: Pelajar
+      Buka beranda dan lihat peta peluang: 5: Pelajar
+      Isi profil dan pilih bahasa: 4: Pelajar
+    section Pilih
+      Klik Jepang di peta: 5: Pelajar
+      Pilih Action Track budget: 5: Pelajar
     section Kerjakan
-      Coba kalkulator biaya / kartu etika: 4: Pelajar
+      Hitung biaya hidup Tokyo: 4: Pelajar
       Centang semua langkah: 4: Pelajar
     section Dapat stempel
-      Claim Stamp, animasi +XP: 5: Pelajar
+      Claim Visa Stamp dan dapat XP: 5: Pelajar
     section Lihat progres
-      Cek paspor & progres kategori: 5: Pelajar
-      Gabung tim, lihat peringkat naik: 5: Pelajar, Tim
+      Cek Readiness Score di Dossier: 5: Pelajar
+      Gabung squad dan lihat peringkat: 5: Pelajar, Squad
 ```
 
 ```mermaid
 flowchart LR
-    A([Buka website]) --> B{Sudah punya profil?}
-    B -- Belum --> C[Onboarding:<br/>nama, sekolah, bahasa]
+    A([Buka /]) --> B{Sudah punya<br/>profil?}
+    B -- Belum --> C["Onboarding:<br/>nama, sekolah, bahasa, minat"]
     B -- Sudah --> D
-    C --> D[Daftar Misi]
-    D --> E[Detail Misi]
-    E --> F{Semua langkah<br/>dicentang?}
-    F -- Belum --> E
-    F -- Ya --> G[Claim Stamp]
-    G --> H[(localStorage)]
-    G --> I[Paspor: stempel + poin]
-    I --> J[Papan Tim: skor naik]
+    C --> D["Peta Peluang"]
+    D --> E["/explore"]
+    E --> F["/tracks/:id"]
+    F --> G{"Semua langkah<br/>dicentang?"}
+    G -- Belum --> F
+    G -- Ya --> H["Claim Visa Stamp"]
+    H --> I[("localStorage")]
+    H --> J["Dossier: stempel, XP,<br/>Readiness naik"]
+    J --> K["Squad: skor naik"]
 ```
 
-## 5. Arsitektur dan state
+## 6. Arsitektur dan state
 
-Tanpa server. Semua data misi, negara, dan tim berupa modul TypeScript statis. Progres pengguna tersimpan di satu objek `localStorage` dengan key `nomadscholar_state_v1`.
+Tanpa server. Data peluang, track, negara, Culture Coach, dan squad berupa modul TypeScript statis. Progres pengguna tersimpan di satu objek `localStorage` dengan key `nomadscholar_state_v1`. XP, rank, Readiness Score, dan skor squad adalah **derived state** yang dihitung, bukan disimpan.
 
 ```mermaid
 flowchart TB
     subgraph Browser
         subgraph UI["Pages & Components"]
             P1[HomePage]
-            P2[MissionsPage]
-            P3[MissionDetailPage]
-            P4[PassportPage]
-            P5[TeamsPage]
+            P2[ExplorePage]
+            P3[TrackDetailPage]
+            P4[DossierPage]
+            P5[SquadsPage]
             P6[AboutPage]
         end
         Ctx["AppContext<br/>(state + actions)"]
-        Utils["utils/<br/>poin, ranking, kurs, storage"]
-        Data["data/<br/>missions · countries · teams · translations"]
+        Utils["utils/<br/>XP · rank · readiness · squad · kurs"]
+        Data["data/<br/>opportunities · tracks · countries<br/>culture · squads · translations"]
         LS[("localStorage<br/>nomadscholar_state_v1")]
     end
     Host["Vercel (hosting statis)"]
@@ -163,92 +182,97 @@ flowchart TB
     Host -- "HTML, JS, CSS" --> Browser
 ```
 
-Contoh alur saat pelajar menyelesaikan misi:
+Contoh alur saat pelajar menyelesaikan Action Track:
 
 ```mermaid
 sequenceDiagram
     actor U as Pelajar
-    participant D as MissionDetailPage
+    participant D as TrackDetailPage
     participant C as AppContext
     participant S as localStorage
-    participant P as PassportPage / TeamsPage
+    participant P as DossierPage / SquadsPage
 
     U->>D: Centang langkah 1..n
-    D->>C: toggleStep(missionId, stepId)
+    D->>C: toggleStep(trackId, stepId)
     C->>S: simpan checkedStepIds
-    U->>D: Klik "Claim Stamp"
-    D->>C: completeMission(missionId)
+    U->>D: Klik "Claim Visa Stamp"
+    D->>C: completeTrack(trackId)
     C->>C: cek semua langkah selesai
-    C->>S: simpan completedMissionIds
+    C->>S: simpan completedTrackIds
     C-->>D: state baru
-    D-->>U: animasi stempel + toast "+XP"
-    Note over C,P: totalPoints, progres kategori,<br/>dan skor tim adalah derived state
+    D-->>U: animasi Visa Stamp + toast "+XP"
+    Note over C,P: XP, progres kategori, Readiness Score,<br/>dan skor squad dihitung ulang
     P->>C: baca state
-    C-->>P: poin & peringkat terbaru
+    C-->>P: angka terbaru
 ```
 
-Ganti bahasa: `setLanguage('en')` lalu semua komponen yang memakai `t()` dari context di-render ulang. Tidak ada reload halaman.
+**Readiness Score per peluang** = `70% × (track selesai / 3) + 30% × (dokumen tercentang / total dokumen)`
 
-## 6. Model data
+## 7. Model data
 
-Skema lengkap ada di [docs/06](docs/06_DESAIN_DATABASE_DAN_DATA_DUMMY.md).
+Skema TypeScript lengkap ada di [docs/06](docs/06_DESAIN_DATABASE_DAN_DATA_DUMMY.md).
 
 ```mermaid
 erDiagram
-    COUNTRY ||--o{ MISSION : "destinasi"
-    MISSION ||--|{ MISSION_STEP : "berisi"
-    TEAM ||--o{ USER_STATE : "diikuti"
-    USER_STATE }o--o{ MISSION : "completedMissionIds"
-    USER_STATE }o--o{ MISSION_STEP : "checkedStepIds"
+    COUNTRY ||--|| OPPORTUNITY : "1 peluang contoh per negara"
+    OPPORTUNITY ||--|{ ACTION_TRACK : "3 track"
+    ACTION_TRACK ||--|{ TRACK_STEP : "3-4 langkah"
+    COUNTRY ||--|{ CULTURE_SCENARIO : "Culture Coach"
+    SQUAD }o--|| OPPORTUNITY : "target bersama"
+    USER_STATE }o--o| SQUAD : "joinedSquadId"
+    USER_STATE }o--o{ ACTION_TRACK : "completedTrackIds"
+    USER_STATE }o--o{ OPPORTUNITY : "bookmarkedOpportunityIds"
 
     COUNTRY {
         CountryCode code "ID | JP | GB | SG"
-        LocalizedText name
         string currency
         number exchangeRateToIDR
         object monthlyCost
-        object phraseCard
     }
-    MISSION {
+    OPPORTUNITY {
         string id
+        OpportunityType type "scholarship | exchange | competition"
         LocalizedText title
-        MissionCategory category "technology | language | leadership"
+    }
+    ACTION_TRACK {
+        string id
+        Category category "technology | language | leadership"
         Difficulty difficulty "easy | medium | hard"
         number durationMinutes
-        number points
+        number xp
         string stampLabel
-        boolean hasCostCalculator
+        TrackWidget widget "cost-calculator | culture-coach"
     }
-    MISSION_STEP {
-        string id
-        LocalizedText text
-    }
-    TEAM {
+    SQUAD {
         string id
         string name
-        string_array schools
-        number basePoints
+        number baseXp
         number memberCount
     }
     USER_STATE {
-        string name
-        string school
         Language language "id | en"
-        string joinedTeamId
+        string joinedSquadId
     }
 ```
 
-## 7. Struktur folder
+| Peluang (fiktif) | Technology | Language | Leadership |
+| :--- | :--- | :--- | :--- |
+| **JP** Tokyo Youth Exchange | Simulasi Biaya Hidup Tokyo | 3 Sapaan & Etika Membungkuk | Kerja Tim Lintas Zona Waktu |
+| **GB** UK STEM Summer Scholarship | Filter Beasiswa di Tracker | Email Sopan ke Panitia | Checklist untuk Adik Kelas |
+| **SG** ASEAN Youth Innovation Challenge | Riset Keamanan Digital | Formal English vs Singlish | Pilih Masalah SDG |
+| **ID** Nusantara Global Leaders Camp | CV Digital Sederhana | Pitch Sekolah 1 Menit | Aksi Bersih Lingkungan |
+
+## 8. Struktur folder
 
 ```text
 nomadscholar/
 ├── docs/                 # Dokumen 00–10: konsep, PRD, flow, desain, pembagian tugas
-├── prototype/            # Prototipe klik vanilla JS (referensi desain, bukan karya final)
+├── prototype/            # Prototipe klik awal (konsep lama), referensi saja
 ├── public/               # (Hari 1, Malik) aset statis
 ├── src/                  # (Hari 1, Malik) aplikasi React; lihat docs/05
-│   ├── components/{ui,layout,missions,passport,language}/
+│   ├── components/{ui,layout,explore,track,dossier,squad,culture}/
 │   ├── context/AppContext.tsx
-│   ├── data/{missions,countries,teams,translations}.ts
+│   ├── data/{opportunities,tracks,countries,culture,squads,checklist,translations}.ts
 │   ├── pages/            # 6 halaman
 │   ├── types/index.ts
 │   └── utils/
@@ -256,7 +280,7 @@ nomadscholar/
 └── README.md
 ```
 
-## 8. Menjalankan secara lokal
+## 9. Menjalankan secara lokal
 
 **Aplikasi utama** (setelah setup hari pertama):
 
@@ -267,61 +291,64 @@ npm run build    # hasil build di dist/
 npm test         # unit test utils
 ```
 
-**Prototipe referensi** (tanpa install apa pun):
+**Prototipe referensi** (tanpa install):
 
 ```bash
 cd prototype
 python -m http.server 5173     # atau: npx serve .
-# buka http://localhost:5173
 node --test tests/store.test.mjs
 ```
 
-## 9. Tim dan pembagian tugas
+## 10. Tim dan pembagian tugas
 
 Setiap anggota memegang satu bagian dari depan sampai belakang: kode, polishing, bab proposal, dan bagiannya di video. Rincian lengkap ada di [docs/10](docs/10_PEMBAGIAN_TUGAS_TIM.md).
+
+> **Mulai kerja di sini:** buka [docs/TASK_BOARD.md](docs/TASK_BOARD.md) untuk tugas aktif kamu (`M1`–`M6`, `S1`–`S6`, `A1`–`A6`), langkah konkretnya, dan checklist ACC Hammad. Aturan main, kepemilikan file, dan anti-slop ada di [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md). AI agent wajib mengikuti [AGENTS.md](AGENTS.md).
 
 ```mermaid
 flowchart LR
     H(["Hammad<br/>Tech Lead · review & merge"])
 
-    subgraph Malik["Malik Ibrahim · Fondasi & Alur Misi"]
+    subgraph Malik["Malik Ibrahim · Fondasi & Explore"]
         MA1[Setup Vite/React/TS/Tailwind]
         MA2[Design tokens + komponen UI]
-        MA3[Layout: Navbar, MobileNav]
-        MA4[Daftar Misi + Detail Misi]
-        MA5[README + Deploy Vercel]
+        MA3[Navbar, MobileNav]
+        MA4[Peta Peluang + Explore]
+        MA5[Detail Action Track]
+        MA6[README + Deploy]
     end
     subgraph Shilah["Shilah · Konten, Bahasa & Cerita"]
-        SH1[Data 12 misi, 4 negara, tim]
+        SH1[Data peluang, track, negara, squad]
         SH2[translations.ts ID/EN]
-        SH3[PhraseFlipCard]
+        SH3[Culture Coach]
         SH4[Beranda + Tentang YEN]
         SH5[PJ Proposal PDF]
     end
     subgraph Alghifary["Alghifary · State, Gamifikasi & Kualitas"]
         AL1[types + AppContext + localStorage]
-        AL2[CostCalculator + animasi stempel]
-        AL3[Paspor Saya + Papan Tim]
-        AL4[Testing lintas browser]
+        AL2[Readiness Score + utils]
+        AL3[CostCalculator + Visa Stamp]
+        AL4[Scholar Dossier + Study Squad]
+        AL5[Testing lintas browser]
     end
 
     H -. review .-> Malik
     H -. review .-> Shilah
     H -. review .-> Alghifary
-    AL1 == "kontrak types & context" ==> MA4
+    AL1 == "kontrak types & context" ==> MA5
     SH1 == "data & teks" ==> MA4
-    SH2 == "teks UI" ==> AL3
+    MA4 == "komponen peta" ==> SH4
 ```
 
-| Anggota | Halaman yang dipegang | Bab proposal | Video | Estimasi |
+| Anggota | Halaman | Bab proposal | Video | Estimasi |
 | :--- | :--- | :--- | :--- | :-: |
-| **Malik Ibrahim** | Daftar Misi, Detail Misi, layout global | 4, 5 | Teknologi + editing | 38 jam |
-| **Shilah** | Beranda, Tentang YEN | 1–3, 6, 9–10 (penanggung jawab PDF) | Naskah + latar belakang | 39 jam |
-| **Alghifary** | Paspor Saya, Papan Tim | 7, 8 | Demo live | 39 jam |
+| **Malik Ibrahim** | Explore, Detail Action Track, layout, Peta Peluang | 4, 5 | Teknologi + editing | 41 jam |
+| **Shilah** | Beranda, Tentang YEN, Culture Coach | 1–3, 6, 9–10 (penanggung jawab PDF) | Naskah + latar belakang | 41 jam |
+| **Alghifary** | Scholar Dossier, Study Squad | 7, 8 | Demo live | 41 jam |
 
 **Skill wajib:** [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [frontend-expert](https://github.com/sukirman1901/frontend-expert) · [anti-slop](https://github.com/miqdadbadjuber/anti-slop) · [unslop](https://github.com/heydamir/unslop) · [anthropics/skills](https://github.com/anthropics/skills). Kegunaan masing-masing ada di [docs/10 bagian 3](docs/10_PEMBAGIAN_TUGAS_TIM.md#3-kewajiban-pemakaian-5-repo-skill).
 
-## 10. Timeline
+## 11. Timeline
 
 ```mermaid
 gantt
@@ -333,26 +360,26 @@ gantt
     Setup repo & stack            :m1, 2026-12-21, 1d
     Tokens & komponen UI          :m2, 2026-12-22, 1d
     Layout & toggle bahasa        :m3, 2026-12-23, 1d
-    Daftar Misi                   :m4, 2026-12-24, 1d
-    Detail Misi                   :m5, 2026-12-25, 1d
+    Peta Peluang & Explore        :m4, 2026-12-24, 1d
+    Detail Action Track           :m5, 2026-12-25, 1d
     Deploy Vercel                 :m6, 2026-12-27, 1d
     README & Bab 4-5              :m7, 2026-12-28, 1d
     Edit video                    :m8, 2026-12-29, 1d
 
     section Shilah
-    Data misi, negara, tim        :s1, 2026-12-21, 2d
-    translations.ts               :s2, 2026-12-23, 1d
-    FlipCard & Beranda            :s3, 2026-12-24, 1d
+    Data peluang, track, negara   :s1, 2026-12-21, 2d
+    Translations & culture data   :s2, 2026-12-23, 1d
+    Culture Coach & Beranda       :s3, 2026-12-24, 1d
     Tentang YEN & riset           :s4, 2026-12-25, 1d
     Screenshot                    :s5, 2026-12-27, 1d
     Proposal Bab 1-3, 6, 9-10     :s6, 2026-12-28, 2d
     Ekspor PDF                    :s7, 2026-12-30, 1d
 
     section Alghifary
-    Types & AppContext            :a1, 2026-12-21, 2d
+    Types, AppContext, readiness  :a1, 2026-12-21, 2d
     CostCalculator                :a2, 2026-12-23, 1d
-    Papan Tim                     :a3, 2026-12-24, 1d
-    Paspor & animasi stempel      :a4, 2026-12-25, 1d
+    Study Squad                   :a3, 2026-12-24, 1d
+    Dossier & Visa Stamp          :a4, 2026-12-25, 1d
     Uji lintas browser            :a5, 2026-12-27, 1d
     Bab 7-8 & rekam demo          :a6, 2026-12-28, 2d
 
@@ -363,7 +390,7 @@ gantt
     Submit (target 21.00 WIB)     :milestone, 2026-12-30, 0d
 ```
 
-## 11. Alur kerja Git
+## 12. Alur kerja Git
 
 ```mermaid
 gitGraph
@@ -373,43 +400,47 @@ gitGraph
     checkout main
     merge feat/setup tag: "review Hammad"
     branch feat/data
-    commit id: "missions.ts"
+    commit id: "tracks.ts"
     branch feat/app-context
     commit id: "AppContext"
     checkout main
     merge feat/data
     merge feat/app-context
-    branch feat/missions-page
-    commit id: "filter + cards"
+    branch feat/explore-page
+    commit id: "map + filter"
     checkout main
-    merge feat/missions-page
+    merge feat/explore-page
 ```
 
 1. Satu branch per fitur: `feat/<nama>`, `fix/<nama>`, `docs/<nama>`. **Tidak boleh push langsung ke `main`.**
-2. Pesan commit memakai format [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `test:`.
+2. Pesan commit memakai [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `test:`.
 3. Setiap PR wajib menyertakan: screenshot mobile (375px) + desktop (1280px), laporan PASS/FAIL anti-slop, dan konfirmasi Console tanpa error.
 4. Hammad me-review dan merge maksimal 12 jam setelah PR dibuka.
 
-## 12. Dokumentasi lengkap
+## 13. Dokumentasi lengkap
 
 | No | Dokumen | Isi |
 | :-: | :--- | :--- |
 | 00 | [Panduan Handoff](docs/00_PANDUAN_HANDOFF.md) | Urutan baca & aturan emas |
-| 01 | [Konsep & Target Masalah](docs/01_KONSEP_DAN_TARGET_MASALAH.md) | Visi, pivot ke YEN, 3 masalah |
+| 01 | [Konsep & Target Masalah](docs/01_KONSEP_DAN_TARGET_MASALAH.md) | Global Opportunity Hub, inovasi di atas brief, 3 masalah |
 | 02 | [Scope & Timeline](docs/02_SCOPE_DAN_TIMELINE.md) | MVP, out-of-scope, jadwal 9 hari |
-| 03 | [PRD](docs/03_PRD_NOMADSCHOLAR.md) | Persona, fitur F1–F7, acceptance criteria |
-| 04 | [Flow Sistem & User Journey](docs/04_FLOW_SISTEM_DAN_USER_JOURNEY.md) | Sitemap, alur demo, state flow |
+| 03 | [PRD](docs/03_PRD_NOMADSCHOLAR.md) | Persona, **pemetaan fitur brief**, F1–F8, acceptance criteria |
+| 04 | [Flow Sistem & User Journey](docs/04_FLOW_SISTEM_DAN_USER_JOURNEY.md) | Sitemap, alur demo, status track, state flow |
 | 05 | [Tech Stack & Arsitektur](docs/05_TECH_STACK_DAN_ARSITEKTUR.md) | Stack, struktur folder, optimasi |
-| 06 | [Desain Data & Dummy](docs/06_DESAIN_DATABASE_DAN_DATA_DUMMY.md) | Skema TypeScript, 12 misi |
-| 07 | [Design System](docs/07_DESIGN_SYSTEM_UI_UX.md) | Warna, tipografi, konsep per halaman |
-| 08 | [Keamanan & Etika](docs/08_KEAMANAN_DAN_ETIKA.md) | XSS, validasi storage, aturan lomba |
+| 06 | [Desain Data & Dummy](docs/06_DESAIN_DATABASE_DAN_DATA_DUMMY.md) | Skema TypeScript, 4 peluang, 12 track |
+| 07 | [Design System](docs/07_DESIGN_SYSTEM_UI_UX.md) | Warna, tipografi, komponen, konsep per halaman |
+| 08 | [Keamanan & Etika](docs/08_KEAMANAN_DAN_ETIKA.md) | XSS, validasi storage, kejujuran fitur, aturan lomba |
 | 09 | [Checklist & Submission](docs/09_CHECKLIST_FINAL_DAN_SUBMISSION.md) | Uji akhir & berkas wajib |
-| 10 | [Pembagian Tugas Tim](docs/10_PEMBAGIAN_TUGAS_TIM.md) | Tugas per anggota, skill, timeline harian |
+| 10 | [Pembagian Tugas Tim](docs/10_PEMBAGIAN_TUGAS_TIM.md) | Tugas per anggota, skill, timeline harian, RACI |
+| — | [**Papan Tugas (Task Board)**](docs/TASK_BOARD.md) | Tugas aktif per orang, langkah kerja, status & ACC Hammad |
+| — | [Team Workflow](docs/TEAM_WORKFLOW.md) | Peran, gerbang ACC, kepemilikan file, anti-slop, Git |
+| — | [Progres Implementasi](docs/IMPLEMENTATION_PROGRESS.md) | Log tugas yang sudah ACC + bukti verifikasi |
+| — | [AGENTS.md](AGENTS.md) | Aturan untuk AI coding agent |
 | — | [Catatan Penggunaan AI](docs/AI_USAGE.md) | Wajib dikutip di Bab 10 proposal |
 
-## 13. Penggunaan AI
+## 14. Penggunaan AI
 
-Guidebook (Bab 5 & 10) mengizinkan bantuan AI **asal disebutkan di proposal**. Semua pemakaian AI dicatat di [docs/AI_USAGE.md](docs/AI_USAGE.md), termasuk prototipe di folder `prototype/` dan dokumen perencanaan. Kode aplikasi final di `src/` ditulis oleh anggota tim.
+Guidebook (Bab 5 & 10) mengizinkan bantuan AI **asal disebutkan di proposal**. Semua pemakaian AI dicatat di [docs/AI_USAGE.md](docs/AI_USAGE.md), termasuk prototipe di `prototype/` dan dokumen perencanaan. Kode aplikasi final di `src/` ditulis oleh anggota tim.
 
 ---
 

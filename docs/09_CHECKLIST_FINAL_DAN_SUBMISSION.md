@@ -2,10 +2,12 @@
 
 ## 1. Pengujian Teknis (Sebelum Deployment)
 - [ ] Seluruh 6 halaman bisa dibuka tanpa error di Console (F12).
-- [ ] Alur utama berjalan mulus: Edit Profil → Filter Misi → Buka Detail → Centang Langkah → Klaim Stempel → Cek Paspor → Gabung Tim.
-- [ ] Fitur Ganti Bahasa (`ID | EN`) menerjemahkan seluruh navigasi, heading, tombol, dan konten misi.
-- [ ] Kartu Ungkapan & Etika Lokal bisa di-flip dan berfungsi di mobile/desktop.
+- [ ] Alur utama berjalan mulus: Profil → klik negara di Peta Peluang → Buka Action Track → Centang Langkah → Claim Visa Stamp → Cek Dossier (Readiness naik) → Gabung Squad.
+- [ ] Fitur Ganti Bahasa (`ID | EN`) menerjemahkan seluruh navigasi, heading, tombol, konten track, dan Culture Coach tanpa reload.
+- [ ] Culture Coach: pilih jawaban skenario → umpan balik muncul, bisa dipakai dengan keyboard, di mobile dan desktop.
 - [ ] Kalkulator Biaya Hidup menghitung angka dengan akurat saat slider/input diubah.
+- [ ] Readiness Score sesuai rumus di dok. 03 setelah track selesai atau dokumen dicentang.
+- [ ] Proposal memuat **tabel pemetaan fitur wajib brief → fitur NomadScholar** (dok. 03 bagian 2).
 - [ ] Data tetap tersimpan setelah halaman di-refresh (`localStorage`).
 - [ ] Responsif di layar mobile (~375px) dan desktop (~1280px+), tidak ada *horizontal scroll* yang tidak disengaja.
 - [ ] Berjalan lancar di Google Chrome, Microsoft Edge, dan Mozilla Firefox.

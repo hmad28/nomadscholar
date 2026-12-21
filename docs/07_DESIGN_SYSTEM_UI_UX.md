@@ -1,29 +1,62 @@
 # 07. DESIGN SYSTEM & KONSEP UI/UX
 
-Tema visual NomadScholar mengusung nuansa **"Modern Travel Journal meets Tech Dashboard"** — bersih, hangat seperti kertas paspor premium, namun tetap modern, segar, dan energetik untuk pelajar usia 15–18 tahun.
+Tema visual NomadScholar adalah **"Modern Travel Journal meets Tech Dashboard"**: bersih dan hangat seperti dokumen perjalanan premium, tetapi tetap modern dan energik untuk pelajar 15–18 tahun. Metafora utamanya **peluang dan kesiapan**, bukan buku paspor. Visa Stamp hanya muncul sebagai elemen hadiah.
+
+> Sebelum mulai styling, tulis `DESIGN.md` di root repo dari dokumen ini (dipakai oleh **anti-slop**). Turunkan token dengan **ui-ux-pro-max**, dan lakukan polishing akhir dengan **unslop**.
 
 ## 1. Palet Warna
-- **Primary (Deep Explorer Navy):** `#0F2942` (Header, kartu paspor, tombol utama — memberikan kontras tinggi dan kesan tepercaya).
-- **Secondary (Sky Horizon Blue):** `#2563EB` (Aksen aktif, link, badge *Technology*).
-- **Accent Gold (Passport Stamp Amber):** `#D97706` / `#F59E0B` (Bintang XP, badge *Leadership*, stempel emas).
-- **Accent Teal (Language Mint):** `#0D9488` (Badge *Language*, indikator sukses/selesai).
-- **Background Light:** `#F8FAFC` (Kertas bersih, tidak menyilaukan mata).
-- **Surface / Card:** `#FFFFFF` dengan border halus `#E2E8F0`.
-- **Text Primary:** `#0F172A`, **Text Secondary:** `#475569`.
+
+| Token | Hex | Pemakaian |
+| :--- | :--- | :--- |
+| `navy` (primary) | `#0F2942` | Header, kartu Dossier, tombol utama |
+| `sky` | `#2563EB` | Link, fokus aktif, badge **Technology** |
+| `teal` | `#0D9488` | Badge **Language**, Culture Coach, status selesai |
+| `amber` | `#D97706` / `#F59E0B` | XP, badge **Leadership**, Visa Stamp, Readiness Score |
+| `paper` | `#F8FAFC` | Latar halaman |
+| `surface` | `#FFFFFF` + border `#E2E8F0` | Kartu |
+| `ink` / `ink-muted` | `#0F172A` / `#475569` | Teks utama / sekunder |
+
+Kontras teks terhadap latar minimal **4.5:1**. Cek amber di atas putih: untuk teks, pakai varian gelap (`#B45309`).
 
 ## 2. Tipografi
-- **Heading Font:** `Plus Jakarta Sans` atau `Space Grotesk` (bold, modern, berkarakter).
-- **Body Font:** `Inter` (sangat mudah dibaca di layar ponsel kecil).
-- **Monospace (Khusus Nomor Paspor, Poin, & Kode Negara):** `JetBrains Mono` (memberi kesan dokumen paspor/tiket pesawat asli).
+- **Heading:** `Plus Jakarta Sans` (bold, modern, berkarakter).
+- **Body:** `Inter` (mudah dibaca di layar ponsel kecil).
+- **Monospace:** `JetBrains Mono` untuk nomor dossier, XP, kode negara, dan persentase Readiness.
+- Font dimuat dengan `font-display: swap`. Fallback ke font sistem agar tetap cepat di sinyal lemah.
 
-## 3. Konsep Visual per Halaman (Fokus Bobot UI 30% & UX 30%)
-- **Beranda (`/`):** Hero dengan *badge* "IDN IT Fest 2026 — Explorer Passport", headline kuat, tombol CTA ganda (*Jelajahi Misi* & *Buka Paspor Saya*), ringkasan 3 masalah YEN yang diselesaikan, dan pratinjau *Kartu Ungkapan Harian*.
-- **Daftar Misi (`/missions`):** Baris *Country Pills* (Indonesia, Jepang, Inggris, Singapura) yang bisa diklik seperti boarding pass, diikuti Search Bar, filter kategori, dan grid kartu misi responsif (1 kolom mobile, 2 kolom tablet, 3 kolom desktop).
-- **Detail Misi (`/missions/:id`):** Layout 2 kolom di desktop (Kiri: tujuan, langkah interaktif/checklist; Kanan: sticky card reward poin, pratinjau stempel, kalkulator biaya hidup jika relevan, tombol *Tandai Selesai*).
-- **Paspor Saya (`/passport`):** Tampilan menyerupai **buku paspor digital terbuka** di desktop (kiri: foto/avatar inisial, data diri, nomor seri paspor unik, total XP; kanan: grid stempel miring acak ±6° warna-warni seperti cap imigrasi asli). Di bawahnya ada Progress Bar per kategori & Checklist Persiapan Global.
-- **Papan Tim (`/teams`):** Top 3 podium card di atas, lalu tabel peringkat rapi dengan badge jumlah anggota, asal sekolah, total poin, dan tombol *Gabung Tim* (berubah jadi badge *Tim Kamu* setelah bergabung).
+## 3. Komponen Kunci
 
-## 4. Aksesibilitas (Nilai Tambah)
-- Pastikan semua tombol memiliki label yang jelas (`aria-label` untuk tombol ikon).
-- Kontras teks terhadap latar minimal rasio 4.5:1.
-- Fokus keyboard (`focus-visible:ring-2`) terlihat jelas.
+| Komponen | Deskripsi |
+| :--- | :--- |
+| `OpportunityMap` | Peta SVG ringan dengan 4 pin negara. Hover/fokus menampilkan ringkasan biaya hidup, klik memfilter `/explore`. Ada daftar tombol negara di bawahnya untuk pengguna keyboard dan pembaca layar. |
+| `OpportunityCard` | Jenis peluang, negara, progres 3 track, tombol bookmark |
+| `TrackCard` | Badge kategori, kesulitan (titik 1–3), durasi, XP, label *Cocok untukmu* / *Selesai* |
+| `CostCalculator` | Input/slider, rincian per pos biaya, total IDR, sisa/kurang dibanding tunjangan |
+| `CultureCoach` | Kartu skenario → pilihan → umpan balik (warna + ikon + teks, bukan warna saja) dan daftar frasa |
+| `VisaStamp` | Cap bulat/bergerigi, miring acak ±6°, warna sesuai kategori. Yang terkunci tampil sebagai siluet garis putus-putus. |
+| `ReadinessRing` | Cincin progres persentase kesiapan per peluang |
+| `SquadPodium` / `SquadRow` | Podium top 3 + baris peringkat, tombol *Gabung* → badge *Squad Kamu* |
+
+## 4. Konsep Visual per Halaman (fokus UI 30% & UX 30%)
+- **Beranda (`/`):** hero dengan headline kuat dan CTA ganda (*Jelajahi Peluang* & *Buka Dossier*), **Peta Peluang Interaktif** sebagai elemen utama, 3 kartu masalah YEN → solusi, *Frasa Hari Ini*, dan alur 5 langkah.
+- **Explore (`/explore`):** Country Pills ala boarding pass, search, filter kategori/kesulitan/jenis, lalu kartu Peluang yang masing-masing memuat 3 TrackCard. Grid 1 kolom (mobile), 2 (tablet), 3 (desktop).
+- **Detail Track (`/tracks/:id`):** 2 kolom di desktop. Kiri: tujuan, checklist langkah, widget (kalkulator / Culture Coach). Kanan: sticky card berisi info peluang induk, XP, pratinjau Visa Stamp, Readiness setelah track ini, dan tombol *Claim*.
+- **Scholar Dossier (`/dossier`):** layout dokumen resmi. Kiri: kartu identitas (avatar inisial, nomor dossier, squad, rank, XP). Kanan: Readiness Score per peluang yang di-bookmark. Di bawahnya grid Visa Stamp, progres per kategori, dan checklist dokumen.
+- **Study Squad (`/squads`):** podium top 3, tabel peringkat (asal sekolah, target peluang, anggota, XP), dan tombol *Gabung Squad*.
+
+## 5. Gerak & Interaksi
+- Animasi stempel saat klaim: skala 2.2 → 1 dengan sedikit rotasi, ±500 ms.
+- Progress bar dan Readiness Ring dianimasikan saat nilainya berubah.
+- Semua animasi dimatikan jika `prefers-reduced-motion: reduce`.
+
+## 6. Aksesibilitas (nilai tambah)
+- Tombol ikon wajib punya `aria-label`. Toggle filter memakai `aria-pressed`.
+- Fokus keyboard terlihat jelas (`focus-visible:ring-2`). Ada *skip link* ke konten.
+- Toast dan hasil kalkulator diumumkan lewat `aria-live="polite"`.
+- Target sentuh minimal 44×44 px.
+
+## 7. Anti-slop: hal yang dilarang
+- Gradien ungu-biru generik, efek glow, glassmorphism berlebihan.
+- Emoji sebagai label atau ikon. Pakai `lucide-react`.
+- Copy berlebihan ("Revolutionary!", "Next-gen") dan angka statistik palsu yang tidak diberi label contoh.
+- Spasi dan radius yang tidak konsisten. Selalu pakai token Tailwind.

@@ -1,0 +1,383 @@
+# Papan Tugas & Gerbang Persetujuan Hammad (NomadScholar Task Board)
+
+Dokumen ini adalah **satu-satunya acuan tugas aktif** untuk **Malik**, **Shilah**, dan **Alghifary**. Setiap orang cukup fokus pada **1 tugas yang sedang terbuka**, tidak perlu membaca seluruh backlog sekaligus.
+
+---
+
+## Aturan Main (Wajib Dibaca Tim & AI Agent)
+
+1. **Kerjakan 1 tugas secara berurutan.** Mulai dari tugas milikmu yang berstatus `🟡 SIAP DIKERJAKAN`.
+2. **Wajib cek & ACC Hammad sebelum lanjut.** Setelah 1 tugas selesai, buka PR + isi laporan setor, lalu **berhenti**.
+3. **Dilarang melompat ke tugas `🔒 TERKUNCI`.** Tugas berikutnya baru boleh dikerjakan setelah Hammad mengubah status tugas sebelumnya menjadi `✅ DISETUJUI HAMMAD` dan membuka kuncinya di file ini.
+4. **Hanya Hammad yang boleh mengubah status** menjadi `✅ DISETUJUI HAMMAD` atau membuka kunci tugas.
+5. **Patuhi batas file dan anti-slop** sesuai [AGENTS.md](../AGENTS.md) dan [TEAM_WORKFLOW.md](TEAM_WORKFLOW.md).
+
+```mermaid
+flowchart TD
+  Start["Hammad selesaikan H0<br/>(dokumen + papan tugas di main)"] --> Unlock1["Hammad buka kunci M1, S1, A1"]
+  Unlock1 --> Work["Malik, Shilah, Alghifary kerjakan paralel"]
+  Work --> Submit["PR + Laporan Setor<br/>status: MENUNGGU CEK HAMMAD"]
+  Submit --> Review{"Hammad cek: fitur, batas file,<br/>anti-slop, typecheck/lint/test/build"}
+  Review -->|Ada catatan| Fix["Status: REVISI<br/>perbaiki tugas yang sama"]
+  Fix --> Submit
+  Review -->|Lolos| Approve["Status: DISETUJUI HAMMAD<br/>merge ke main"]
+  Approve --> Next["Hammad buka kunci tahap berikutnya"]
+```
+
+### Arti Status
+- `🟡 SIAP DIKERJAKAN` — tugas terbuka dan boleh langsung dikerjakan.
+- `🔵 SEDANG DIKERJAKAN` — sedang dikerjakan pemiliknya.
+- `🟠 MENUNGGU CEK HAMMAD` — PR sudah dikirim; pemilik berhenti menunggu review.
+- `🔴 REVISI` — ada catatan dari Hammad; perbaiki lalu setor ulang.
+- `✅ DISETUJUI HAMMAD` — lulus cek & anti-slop, sudah merge ke `main`.
+- `🔒 TERKUNCI` — belum boleh disentuh sampai prasyaratnya ACC.
+
+---
+
+## Papan Status Global (Cek Posisi Tim di Sini)
+
+| Tahap | Hammad (Pengawas) | Malik (Fondasi & Explore) | Shilah (Konten & Bahasa) | Alghifary (State & Kualitas) |
+|---|---|---|---|---|
+| **Tahap 0: Mulai** · 21 Des | **`H0`** `✅ DISETUJUI HAMMAD` — Dokumen 00–10, workflow, papan tugas, AGENTS.md | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
+| **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `🔒 TERKUNCI` — ACC Tahap 1, proteksi branch `main` | **`M1`** `🟡 SIAP DIKERJAKAN` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` | **`S1`** `🟡 SIAP DIKERJAKAN` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` | **`A1`** `🟡 SIAP DIKERJAKAN` — `types/` + utils (XP, rank, readiness, squad, biaya) + unit test |
+| **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `🔒 TERKUNCI` — ACC Tahap 2, cek kontrak types ↔ data | **`M2`** `🔒 TERKUNCI` — Navbar, MobileNav, Footer, toggle bahasa, routing 6 halaman | **`S2`** `🔒 TERKUNCI` — `translations.ts` + `culture.ts` | **`A2`** `🔒 TERKUNCI` — `AppContext` + storage tervalidasi + `useApp()` + `t()` |
+| **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `🔒 TERKUNCI` — ACC Tahap 3, uji alur filter | **`M3`** `🔒 TERKUNCI` — `OpportunityMap` + halaman Explore | **`S3`** `🔒 TERKUNCI` — `CultureCoach` + halaman Beranda | **`A3`** `🔒 TERKUNCI` — `CostCalculator` + halaman Study Squad |
+| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔒 TERKUNCI` — ACC Tahap 4, **cek pendaftaran lomba terverifikasi** | **`M4`** `🔒 TERKUNCI` — Detail Action Track + ClaimPanel | **`S4`** `🔒 TERKUNCI` — Onboarding profil + Tentang YEN | **`A4`** `🔒 TERKUNCI` — Scholar Dossier + Visa Stamp + Readiness Ring |
+| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔒 TERKUNCI` — ACC rilis, demo end-to-end di live URL | **`M5`** `🔒 TERKUNCI` — Polishing + deploy Vercel + README | **`S5`** `🔒 TERKUNCI` — Polishing + audit copy ID/EN + screenshot | **`A5`** `🔒 TERKUNCI` — Polishing + uji lintas browser + `TEST_REPORT.md` |
+| **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
+
+---
+
+## Bagian A — Tugas Hammad (Tech Lead / Pengawas)
+
+> Hammad **tidak menulis kode aplikasi**. Tugasnya menjaga dokumen, me-review, memberi ACC, dan menjaga tenggat.
+
+### Tugas `H0` — Dokumen, Workflow & Papan Tugas *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-21)
+- **Membuka kunci:** `M1`, `S1`, `A1` → **sudah dibuka**
+- **Hasil:** `docs/00`–`10`, `docs/TEAM_WORKFLOW.md`, `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `prototype/` (referensi).
+
+### Tugas `H1` — ACC Tahap 1 & Proteksi `main`
+- **Status:** `🔒 TERKUNCI` *(aktif saat M1/S1/A1 setor)*
+- **Membuka kunci:** `M2`, `S2`, `A2`
+- **Langkah:**
+  1. Aktifkan proteksi branch `main` di GitHub (Settings → Branches → wajib PR, tidak boleh push langsung).
+  2. Undang Malik, Shilah, Alghifary sebagai collaborator repo.
+  3. Review PR `M1`, `S1`, `A1` memakai checklist ACC masing-masing. Pastikan `S1` (data) lolos typecheck terhadap `types` dari `A1`.
+  4. Merge urutan: `A1` → `M1` → `S1` (types dulu, baru data).
+
+### Tugas `H2` — ACC Tahap 2 & Cek Kontrak
+- **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M3`, `S3`, `A3`
+- **Langkah:** pastikan semua teks UI lewat `t()`, toggle bahasa tidak reload, `localStorage` rusak tidak bikin crash (uji manual: isi key dengan teks acak lalu refresh).
+
+### Tugas `H3` — ACC Tahap 3
+- **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M4`, `S4`, `A4`
+- **Langkah:** klik negara di peta Beranda → Explore terfilter; kombinasi filter + search; gabung/keluar squad; kalkulator menghitung benar.
+
+### Tugas `H4` — ACC Tahap 4 & Pendaftaran Lomba
+- **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M5`, `S5`, `A5`
+- **Langkah:**
+  1. **Pastikan ketua tim sudah mendaftar di itfest.idn.sch.id dan berstatus "Terverifikasi" paling lambat 25 Des.**
+  2. Jalankan alur demo lengkap (dok. 04 bagian 2) di `npm run dev`: profil → peta → track → claim → dossier → squad.
+
+### Tugas `H5` — ACC Rilis
+- **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M6`, `S6`, `A6`
+- **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
+
+### Tugas `H6` — Submission Final
+- **Status:** `🔒 TERKUNCI`
+- **Langkah:** cek folder Google Drive publik berisi: Proposal PDF (`IDNFEST_WEBDEV_FinalSubmission_NamaTim.pdf`, ≤30 halaman), Surat Orisinalitas bertanda tangan + meterai, link repo publik, live URL, link YouTube publik ≤5 menit. **Submit sebelum 30 Des 21.00 WIB.**
+
+---
+
+## Bagian B — Tugas Malik (Fondasi & Explore)
+
+> **Catatan untuk Malik & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. Jangan menyentuh `src/data/**` (Shilah) atau `src/types/**`, `src/context/**`, `src/utils/**` (Alghifary).
+
+### Tugas `M1` — Setup Proyek, Design Tokens & Komponen UI Dasar
+- **Status:** `🟡 SIAP DIKERJAKAN`
+- **Branch:** `feat/malik-m1-setup`
+- **Tujuan:** menyiapkan fondasi yang dipakai semua orang: proyek bisa di-run, punya token desain dari dok. 07, dan komponen dasar.
+- **File:** `package.json`, `vite.config.ts`, `tsconfig*.json`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `src/components/ui/**`
+- **Langkah konkret:**
+  1. `npm create vite@latest . -- --template react-ts`, lalu pasang `tailwindcss`, `react-router-dom`, `lucide-react`, `vitest`.
+  2. Tambah script di `package.json`: `"typecheck": "tsc --noEmit"`, `"test": "vitest run"`, `"lint"`, `"build"`, `"dev"`. Pastikan `strict: true` di `tsconfig`.
+  3. Pakai **ui-ux-pro-max** untuk menurunkan dok. 07 jadi token di `tailwind.config.js`: warna (`navy`, `sky`, `teal`, `amber`, `paper`, `ink`), font (Plus Jakarta Sans, Inter, JetBrains Mono), radius, shadow.
+  4. Buat `src/components/ui/`: `Button` (varian primary/ghost, ukuran ≥44px), `Badge` (per kategori), `Card`, `ProgressBar` (dengan `role="progressbar"`), `Toast` (`aria-live`).
+  5. `src/App.tsx`: routing kosong 6 halaman + 404 (komponen placeholder sederhana).
+  6. Tambahkan `@media (prefers-reduced-motion: reduce)` dan gaya `:focus-visible` di `src/index.css`.
+- **Larangan anti-slop:** jangan pasang UI kit besar (MUI/Chakra), jangan gradasi ungu, jangan komponen yang belum dipakai.
+- **Bukti setor:** screenshot halaman demo komponen di 375px & 1280px + output `typecheck`, `lint`, `test`, `build`.
+- **Checklist ACC Hammad:**
+  - [ ] `npm install && npm run dev` jalan di laptop Hammad
+  - [ ] Token warna & font sesuai dok. 07, kontras teks ≥4.5:1
+  - [ ] Komponen `ui/` bisa dipakai dengan keyboard, fokus terlihat
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `M2` — Layout Global, Toggle Bahasa & Routing
+- **Status:** `🔒 TERKUNCI` *(menunggu `M1` + `A2` untuk `useApp()`)*
+- **Branch:** `feat/malik-m2-layout`
+- **File:** `src/components/layout/**` (`Navbar`, `MobileNav`, `Footer`, `SkipLink`, `LanguageToggle`), `src/App.tsx`, `src/pages/NotFoundPage.tsx`
+- **Langkah konkret:**
+  1. Navbar: logo NomadScholar, menu 5 halaman, toggle `ID | EN` (memanggil `setLanguage` dari `useApp()`), XP mini.
+  2. MobileNav (<768px): bottom nav 5 ikon `lucide-react`, `aria-current="page"` untuk halaman aktif. Navbar desktop dan MobileNav tidak boleh dua-duanya masuk urutan Tab.
+  3. Skip link "Lewati ke konten", Footer dengan link ringkasan pengurus (opsional).
+  4. Halaman 404 ramah + tombol kembali.
+- **Bukti setor:** video/GIF pendek ganti bahasa tanpa reload + navigasi keyboard.
+- **Checklist ACC Hammad:**
+  - [ ] Semua label navigasi berganti bahasa tanpa reload
+  - [ ] Nol scroll horizontal di 360px
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `M3` — Peta Peluang Interaktif & Halaman Explore
+- **Status:** `🔒 TERKUNCI` *(menunggu `M2`, `S2`, `A2`)*
+- **Branch:** `feat/malik-m3-explore`
+- **File:** `src/components/explore/**` (`OpportunityMap`, `CountryPills`, `FilterBar`, `OpportunityCard`, `TrackCard`), `src/pages/ExplorePage.tsx`
+- **Langkah konkret:**
+  1. `OpportunityMap`: SVG ringan, 4 pin dari `country.mapPosition`. Hover/fokus menampilkan biaya hidup bulanan (pakai util dari Alghifary). Klik → `/explore?country=JP`. Di bawah peta ada daftar tombol negara untuk keyboard & pembaca layar.
+  2. `ExplorePage`: baca `?country=` dari URL, search (judul track, nama peluang, negara), filter kategori (`aria-pressed`), kesulitan, dan jenis peluang. Semua filter instan di klien.
+  3. `OpportunityCard` berisi 3 `TrackCard` + tombol bookmark (`toggleBookmark`). `TrackCard`: badge kategori, titik kesulitan, durasi, XP, label *Cocok untukmu* (sesuai minat profil) / *Selesai*.
+  4. State kosong: "Tidak ada yang cocok" + tombol reset filter.
+- **Bukti setor:** screenshot 375/768/1280px + GIF klik negara → hasil terfilter.
+- **Checklist ACC Hammad:**
+  - [ ] Peta bisa dipakai penuh dengan keyboard
+  - [ ] Kombinasi search + 3 filter benar, ada state kosong
+  - [ ] Grid 1/2/3 kolom sesuai lebar layar
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `M4` — Halaman Detail Action Track & Claim
+- **Status:** `🔒 TERKUNCI` *(menunggu `M3`, `A3`, `S3`)*
+- **Branch:** `feat/malik-m4-track-detail`
+- **File:** `src/pages/TrackDetailPage.tsx`, `src/components/track/StepChecklist.tsx`, `src/components/track/ClaimPanel.tsx`
+- **Langkah konkret:**
+  1. Layout 2 kolom (desktop) / 1 kolom (mobile). Kiri: tujuan, info peluang induk, `StepChecklist` (memanggil `toggleStep`). Kanan: sticky `ClaimPanel`.
+  2. Widget kontekstual: `widget === 'cost-calculator'` → `<CostCalculator>` (Alghifary), `'culture-coach'` → `<CultureCoach>` (Shilah).
+  3. `ClaimPanel`: XP, pratinjau `<VisaStamp>` (Alghifary), Readiness peluang sesudah klaim, tombol *Claim Visa Stamp* **disabled sampai semua langkah dicentang**. Klik → `completeTrack()` → animasi stempel + toast.
+  4. Kalau belum ada profil: tampilkan ajakan isi profil (komponen dari Shilah). Kalau `:id` tidak ada: state tidak ditemukan.
+  5. Link "Track berikutnya" ke track lain yang belum selesai.
+- **Checklist ACC Hammad:**
+  - [ ] Tombol claim terkunci sampai semua langkah dicentang
+  - [ ] Setelah klaim: status Selesai, XP naik, data bertahan setelah refresh
+  - [ ] ID tidak valid tidak bikin crash
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `M5` — Polishing, Deploy Vercel & README
+- **Status:** `🔒 TERKUNCI` *(menunggu `M4`, `S4`, `A4`)*
+- **Branch:** `feat/malik-m5-deploy`
+- **File:** halaman & komponen milik Malik, `vercel.json` (rewrite SPA ke `index.html`), `README.md`
+- **Langkah konkret:**
+  1. Jalankan **unslop** + **anti-slop** di Explore & Detail Track, perbaiki semua FAIL.
+  2. Deploy ke Vercel (import repo GitHub). Tambah `vercel.json` agar refresh di `/tracks/xyz` tidak 404.
+  3. Perbarui `README.md`: live URL, screenshot asli, cara run, struktur folder final.
+  4. Perbaiki bug yang dilaporkan Alghifary di `TEST_REPORT.md` untuk file milik Malik.
+- **Checklist ACC Hammad:**
+  - [ ] Live URL bisa dibuka publik, refresh di semua rute tidak 404
+  - [ ] Laporan anti-slop PASS untuk halaman Malik
+  - [ ] README berisi live URL + screenshot asli
+
+### Tugas `M6` — Proposal Bab 4–5 & Edit Video
+- **Status:** `🔒 TERKUNCI` *(menunggu `M5`)*
+- **File:** `docs/proposal/bab-04-fitur-teknologi.md`, `docs/proposal/bab-05-sitemap-arsitektur.md`, file video
+- **Langkah konkret:**
+  1. Bab 4: deskripsi fitur + alasan memilih Vite/React/TS/Tailwind. Bab 5: sitemap & diagram arsitektur (boleh ekspor diagram Mermaid dari README).
+  2. Edit video pitching ≤5 menit dari rekaman bersama (pembuka kamera menyala → masalah → solusi → demo → penutup), unggah YouTube **publik**.
+  3. Jika lolos final: siapkan pitch deck ≤15 halaman (skill `pptx`).
+
+---
+
+## Bagian C — Tugas Shilah (Konten, Bahasa & Cerita)
+
+> **Catatan untuk Shilah & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. Bentuk data **wajib** mengikuti `src/types/` milik Alghifary. Jangan menyentuh konfigurasi proyek milik Malik.
+
+### Tugas `S1` — Data Dummy Inti & `DESIGN.md`
+- **Status:** `🟡 SIAP DIKERJAKAN`
+- **Branch:** `feat/shilah-s1-data`
+- **Tujuan:** semua konten yang dibutuhkan aplikasi tersedia rapi dalam dua bahasa.
+- **File:** `src/data/opportunities.ts`, `src/data/tracks.ts`, `src/data/countries.ts`, `src/data/squads.ts`, `src/data/checklist.ts`, `DESIGN.md`
+- **Langkah konkret:**
+  1. `opportunities.ts`: 4 peluang fiktif sesuai dok. 06 bagian 3.1, judul diakhiri "(contoh)".
+  2. `tracks.ts`: **12 Action Track** persis sesuai tabel dok. 06 bagian 3.2. Setiap track: `objective` + 3–4 `steps`, semua `{ id, en }`, `stampLabel` maks. 7 huruf.
+  3. `countries.ts`: ID, JP, GB, SG dengan kurs & biaya bulanan contoh, `mapPosition`, dan **min. 3 frasa** (teks lokal, cara baca, arti ID/EN).
+  4. `squads.ts`: 5–6 squad lintas sekolah/negara dengan `targetOpportunityId`. `checklist.ts`: 6 dokumen global.
+  5. `DESIGN.md`: arah desain dari dok. 07 (palet, tipografi, tone copy, larangan) untuk dipakai **anti-slop**.
+  6. Pakai **anti-slop** (copywriting) untuk semua teks: kalimat pendek, jelas untuk umur 15–18, tanpa buzzword.
+- **Larangan anti-slop:** jangan pakai nama beasiswa/lomba asli dengan tenggat atau nominal karangan. Semua berlabel contoh.
+- **Bukti setor:** `npm run typecheck` lulus (data cocok dengan types) + tabel ringkas 12 track.
+- **Checklist ACC Hammad:**
+  - [ ] 12 track, 4 per kategori, 3 per peluang
+  - [ ] Setiap teks punya versi ID & EN yang benar (bukan terjemahan mesin kaku)
+  - [ ] Semua data fiktif berlabel "contoh"
+  - [ ] `typecheck`, `lint`, `build` lulus
+
+### Tugas `S2` — Kamus Terjemahan & Data Culture Coach
+- **Status:** `🔒 TERKUNCI` *(menunggu `S1`)*
+- **Branch:** `feat/shilah-s2-i18n`
+- **File:** `src/data/translations.ts`, `src/data/culture.ts`
+- **Langkah konkret:**
+  1. `translations.ts`: semua teks UI (navigasi, tombol, judul, label filter, pesan kosong, toast, form, footer) dalam objek `{ id: {...}, en: {...} }` dengan kunci yang sama. Kunci diketik ketat (`keyof`) bersama Alghifary.
+  2. `culture.ts`: **min. 2 skenario per negara** (total 8). Tiap skenario: situasi, 2–3 pilihan, satu benar, umpan balik + alasan budaya untuk tiap pilihan.
+- **Checklist ACC Hammad:**
+  - [ ] Tidak ada kunci yang hanya ada di satu bahasa (dicek typecheck)
+  - [ ] Skenario masuk akal dan sopan secara budaya
+  - [ ] `typecheck`, `lint`, `build` lulus
+
+### Tugas `S3` — Culture Coach & Halaman Beranda
+- **Status:** `🔒 TERKUNCI` *(menunggu `S2`, `M2`, `A2`; peta dari `M3` boleh dipasang belakangan)*
+- **Branch:** `feat/shilah-s3-home-culture`
+- **File:** `src/components/culture/**` (`CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`), `src/pages/HomePage.tsx`
+- **Langkah konkret:**
+  1. `ScenarioCard`: pilih jawaban (tombol asli, bisa keyboard) → umpan balik dengan **ikon + teks** (bukan warna saja), `aria-live`. Tombol "Coba skenario lain".
+  2. `PhraseList`: frasa, cara baca, arti sesuai bahasa aktif. `DailyPhrase`: berganti tiap hari + tombol "frasa lain".
+  3. `HomePage`: hero + CTA ganda (*Jelajahi Peluang*, *Buka Dossier*), `<OpportunityMap>` dari Malik, 3 kartu masalah → solusi, `DailyPhrase`, alur 5 langkah.
+- **Larangan anti-slop:** jangan label "AI", jangan statistik karangan di hero.
+- **Checklist ACC Hammad:**
+  - [ ] Culture Coach bisa dipakai penuh dengan keyboard
+  - [ ] Beranda rapi di 360px dan 1440px, CTA berfungsi
+  - [ ] `typecheck`, `lint`, `build` lulus
+
+### Tugas `S4` — Onboarding Profil & Halaman Tentang YEN
+- **Status:** `🔒 TERKUNCI` *(menunggu `S3`)*
+- **Branch:** `feat/shilah-s4-profile-about`
+- **File:** `src/components/profile/**` (`ProfileForm`, `ProfilePrompt`), `src/pages/AboutPage.tsx`
+- **Langkah konkret:**
+  1. `ProfileForm` (modal/halaman): nama (`maxLength` 40), sekolah (60), bahasa, minat (min. 1). Validasi dengan pesan error jelas, fokus ke field yang salah. Simpan via `setProfile()`.
+  2. `ProfilePrompt`: kartu ajakan isi profil, dipakai Malik di Detail Track dan Alghifary di Dossier.
+  3. `AboutPage`: latar YEN, 3 masalah, **tabel pemetaan fitur brief** (dok. 03 bagian 2), 3 sub-tema, privasi data, kredit tim.
+  4. Kumpulkan riset singkat 3–5 pelajar + 2 aplikasi sejenis (bahan Bab 2) di `docs/proposal/riset.md`.
+- **Checklist ACC Hammad:**
+  - [ ] Form menolak input kosong dengan pesan yang jelas
+  - [ ] Tabel pemetaan fitur brief tampil di halaman Tentang
+  - [ ] `typecheck`, `lint`, `build` lulus
+
+### Tugas `S5` — Polishing, Audit Copy & Screenshot
+- **Status:** `🔒 TERKUNCI` *(menunggu `S4`)*
+- **Branch:** `feat/shilah-s5-polish`
+- **Langkah konkret:**
+  1. **unslop** + **anti-slop** di Beranda, Tentang, Culture Coach.
+  2. Baca ulang **semua** teks ID & EN di semua halaman. Kirim catatan typo ke pemilik file lain lewat Permintaan Serah Terima.
+  3. Ambil screenshot asli semua halaman (375px & 1280px) dari live URL untuk proposal Bab 6 → `docs/proposal/screenshots/`.
+
+### Tugas `S6` — Proposal PDF & Naskah Video
+- **Status:** `🔒 TERKUNCI` *(menunggu `S5`)*
+- **File:** `docs/proposal/**`
+- **Langkah konkret:**
+  1. Tulis Bab 1–3, 6, 9–10 mengikuti Lampiran B guidebook. **Bab 10 wajib mengutip `docs/AI_USAGE.md`.**
+  2. Gabungkan Bab 4–5 (Malik) dan 7–8 (Alghifary), rapikan layout, ekspor PDF ≤30 halaman (skill `pdf`/`docx`) dengan nama `IDNFEST_WEBDEV_FinalSubmission_NamaTim.pdf`.
+  3. Tulis naskah video ≤5 menit (pembuka kamera menyala semua anggota → nama tim & sekolah → masalah → solusi → demo → teknologi → penutup).
+
+---
+
+## Bagian D — Tugas Alghifary (State, Gamifikasi & Kualitas)
+
+> **Catatan untuk Alghifary & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. `src/types/` adalah kontrak bersama: umumkan setiap perubahan ke tim. Jangan menyentuh `src/data/**` (Shilah) atau konfigurasi milik Malik.
+
+### Tugas `A1` — Kontrak Types & Utils Teruji
+- **Status:** `🟡 SIAP DIKERJAKAN` *(kerjakan `types` duluan di pagi hari pertama, karena Shilah memakainya)*
+- **Branch:** `feat/alghifary-a1-types-utils`
+- **File:** `src/types/index.ts`, `src/utils/*.ts`, `src/utils/*.test.ts`
+- **Langkah konkret:**
+  1. `src/types/index.ts` persis sesuai dok. 06 bagian 2. **Push types lebih dulu** (PR kecil terpisah boleh) supaya Shilah bisa mulai.
+  2. `utils/progress.ts`: `totalXp`, `rankFor`, `nextRank`, `categoryProgress`, `readinessScore(opportunity, state)` (rumus dok. 03 F4), `globalReadiness`.
+  3. `utils/squads.ts`: `squadRanking(state)` (XP pengguna masuk ke squad yang diikuti, urut menurun).
+  4. `utils/cost.ts`: `livingCost(country, style, months, stipend)` → bulanan lokal, bulanan IDR, total, selisih. `utils/format.ts`: format Rupiah & tanggal sesuai bahasa.
+  5. Unit test (vitest) untuk tiap fungsi: kasus normal, nol, batas, track ganda tidak dihitung dua kali.
+- **Larangan anti-slop:** nol `any`, nol fungsi yang belum dipakai, nol komentar narasi.
+- **Bukti setor:** output `npm test` (jumlah tes) + `typecheck`.
+- **Checklist ACC Hammad:**
+  - [ ] Types sama persis dengan dok. 06
+  - [ ] Readiness Score sesuai rumus, dibulatkan, 0–100
+  - [ ] Semua util punya tes dan lulus
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `A2` — AppContext, Storage Tervalidasi & `t()`
+- **Status:** `🔒 TERKUNCI` *(menunggu `A1`, `M1`; `S2` untuk isi kamus)*
+- **Branch:** `feat/alghifary-a2-context`
+- **File:** `src/context/AppContext.tsx`, `src/hooks/useApp.ts`, `src/utils/storage.ts` (+ test)
+- **Langkah konkret:**
+  1. `storage.ts`: `loadState()` membaca key `nomadscholar_state_v1` dalam `try/catch`, **memvalidasi bentuk** setiap field (ID track yang tidak dikenal dibuang). Data rusak → state default. `saveState()` aman jika storage penuh/mode privat.
+  2. `AppContext`: state `UserState` + aksi `setProfile`, `setLanguage`, `toggleStep`, `completeTrack` (hanya jika semua langkah dicentang; idempoten), `toggleBookmark`, `toggleChecklist`, `joinSquad`, `leaveSquad`, `resetAll`. Simpan setiap perubahan.
+  3. `useApp()` mengembalikan state, aksi, nilai turunan (XP, rank, readiness), dan `t(key)` + `L(localizedText)` sesuai bahasa aktif.
+  4. Set `document.documentElement.lang` saat bahasa berganti.
+- **Checklist ACC Hammad:**
+  - [ ] Isi key `localStorage` dengan teks acak → app tetap jalan dengan state default
+  - [ ] `completeTrack` dua kali tidak menggandakan XP (ada tes)
+  - [ ] Ganti bahasa tanpa reload
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `A3` — Kalkulator Biaya Hidup & Halaman Study Squad
+- **Status:** `🔒 TERKUNCI` *(menunggu `A2`, `M2`)*
+- **Branch:** `feat/alghifary-a3-calculator-squads`
+- **File:** `src/components/track/CostCalculator.tsx`, `src/components/squad/**` (`SquadPodium`, `SquadRow`), `src/pages/SquadsPage.tsx`
+- **Langkah konkret:**
+  1. `CostCalculator`: pilih negara (default dari track), gaya hidup (hemat 0.8 / normal 1 / nyaman 1.3), lama tinggal (1–24 bulan), tunjangan per bulan. Hasil: rincian per pos + bar, total IDR, sisa/kurang (warna + teks). Hasil di `aria-live`. Label "estimasi contoh".
+  2. `SquadsPage`: podium top 3, tabel peringkat (nama, sekolah, target peluang, anggota, XP), tombol Gabung/Keluar, badge *Squad Kamu*, toast saat bergabung. Tanpa profil: ajakan isi profil.
+- **Checklist ACC Hammad:**
+  - [ ] Input kosong/negatif tidak bikin NaN
+  - [ ] XP pengguna masuk ke squad yang diikuti dan urutan berubah
+  - [ ] Tabel jadi kartu yang rapi di 360px
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `A4` — Scholar Dossier, Visa Stamp & Readiness Ring
+- **Status:** `🔒 TERKUNCI` *(menunggu `A3`)*
+- **Branch:** `feat/alghifary-a4-dossier`
+- **File:** `src/components/dossier/**` (`DossierCard`, `VisaStamp`, `ReadinessRing`, `GlobalChecklist`), `src/pages/DossierPage.tsx`
+- **Langkah konkret:**
+  1. `VisaStamp`: cap bulat, warna per kategori, miring ±6° (deterministik dari ID track, bukan acak tiap render). Varian terkunci = siluet putus-putus. Animasi klaim (skala 2.2 → 1, ±500ms), mati saat reduced motion.
+  2. `DossierCard`: avatar inisial, nama, sekolah, squad, rank, XP, nomor dossier (dibentuk dari nama + XP, font mono).
+  3. `ReadinessRing` per peluang yang di-bookmark + skor global. Kalau belum ada bookmark: ajakan ke Explore.
+  4. Grid 12 Visa Stamp (yang terkunci menuju track-nya), progress bar per kategori, `GlobalChecklist` (memanggil `toggleChecklist`, Readiness langsung berubah).
+  5. Tombol "Hapus data di perangkat ini" dengan konfirmasi.
+- **Checklist ACC Hammad:**
+  - [ ] Stempel & Readiness langsung update setelah klaim/centang
+  - [ ] Kemiringan stempel stabil (tidak berubah saat render ulang)
+  - [ ] Animasi mati saat `prefers-reduced-motion`
+  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+
+### Tugas `A5` — Polishing & Uji Lintas Browser
+- **Status:** `🔒 TERKUNCI` *(menunggu `A4`, `M4`, `S4`)*
+- **Branch:** `feat/alghifary-a5-qa`
+- **File:** halaman milik Alghifary, `docs/TEST_REPORT.md`, (opsional) `tests/e2e/**`
+- **Langkah konkret:**
+  1. **unslop** + **anti-slop** di Dossier & Squad.
+  2. Jalankan checklist dok. 09 di Chrome, Edge, Firefox × 375px, 768px, 1280px. Opsional: skrip Playwright (skill `webapp-testing`) untuk alur demo.
+  3. Tulis `docs/TEST_REPORT.md`: tabel **temuan → perbaikan → lokasi → status**. Kirim bug ke pemilik file lewat Permintaan Serah Terima.
+- **Checklist ACC Hammad:**
+  - [ ] 3 browser × 3 ukuran sudah diuji dan tercatat
+  - [ ] Tidak ada bug kritis yang masih terbuka
+  - [ ] Console tanpa error di semua halaman
+
+### Tugas `A6` — Proposal Bab 7–8, Rekam Demo & Checklist Final
+- **Status:** `🔒 TERKUNCI` *(menunggu `A5`)*
+- **File:** `docs/proposal/bab-07-pengujian-deployment.md`, `docs/proposal/bab-08-catatan-perbaikan.md`
+- **Langkah konkret:**
+  1. Bab 7 (metode & hasil pengujian, proses deploy) dan Bab 8 (tabel catatan perbaikan) dari `TEST_REPORT.md`.
+  2. Rekam layar demo alur lengkap di live URL (bahan video).
+  3. Centang ulang seluruh checklist dok. 09 di live URL pada 30 Des.
+
+---
+
+## Template Laporan Setor Tugas (copy-paste ke deskripsi PR)
+
+```markdown
+### Laporan Selesai Tugas: [Kode, mis. M1 / S1 / A1]
+- **Dikerjakan oleh:** [Malik / Shilah / Alghifary]
+- **Branch / PR:** `feat/...`
+- **File yang diubah:**
+  - `path/file-1`
+  - `path/file-2`
+- **Yang sudah dikerjakan:**
+  - ...
+- **Alasan desain 1 baris (untuk tugas UI):**
+  - Warna/layout/animasi: ...
+- **Screenshot:** 375px · 1280px
+- **Laporan anti-slop:** PASS / FAIL (+ yang diperbaiki)
+- **Bukti verifikasi nyata:**
+  - `npm run typecheck`: LULUS
+  - `npm run lint`: LULUS
+  - `npm test`: LULUS (... tes)
+  - `npm run build`: LULUS
+  - Console browser: nol error
+- **Pemakaian AI:** sudah dicatat di `docs/AI_USAGE.md` (ya/tidak dipakai)
+- **Permintaan serah terima lintas file:** tidak ada / butuh <pemilik> mengubah ...
+- **Status:** `🟠 MENUNGGU CEK HAMMAD`, berhenti sampai ada ACC.
+```
