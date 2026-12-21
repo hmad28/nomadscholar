@@ -1,0 +1,9 @@
+{
+  "name": "NomadScholar · Explorer Passport",
+  "short_name": "NomadScholar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#13224a",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

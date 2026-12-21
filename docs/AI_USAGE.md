@@ -1,0 +1,15 @@
+# Catatan Penggunaan AI
+
+Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebutkan di proposal**. Isi file ini dikutip ke **Bab 10 (Penutup & Lampiran)** proposal. Setiap anggota menambahkan baris setiap kali memakai AI.
+
+| Tanggal | Siapa | Alat | Untuk apa | File / bagian yang terdampak |
+| :--- | :--- | :--- | :--- | :--- |
+| 21 Des 2026 | Hammad (tech lead) | Claude Code | Membaca brief & guidebook, membuat prototipe klik vanilla JS sebagai referensi desain | `prototype/` |
+| 21 Des 2026 | Hammad (tech lead) | Claude Code | Menyusun pembagian tugas, README, dan diagram Mermaid | `README.md`, `docs/00`, `docs/04`, `docs/10` |
+| 21 Des 2026 | Hammad (tech lead) | AI chat | Menyusun draf dokumen perencanaan 01–09 | `docs/01`–`docs/09` |
+
+## Aturan pencatatan
+
+- Catat **alat** (Claude, ChatGPT, Copilot, skill tertentu), **tujuan** (brainstorm, debugging, draf teks, review), dan **file** yang terdampak.
+- Skill yang wajib dipakai (ui-ux-pro-max, frontend-expert, anti-slop, unslop, anthropics/skills) juga dicatat saat dipakai.
+- Jangan menyalin kode AI tanpa membaca dan memahaminya. Juri bisa meminta penjelasan kode di babak final.
