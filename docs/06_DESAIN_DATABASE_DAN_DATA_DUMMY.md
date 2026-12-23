@@ -43,7 +43,7 @@ export interface Country {
     transport: number;
   };
   phrases: Phrase[];              // frasa penting Culture Coach
-  mapPosition: { x: number; y: number }; // posisi pin di Peta Peluang (SVG)
+  mapPosition: { x: number; y: number }; // posisi pin di Peta Peluang (persentase 0-100)
 }
 
 export interface Phrase {
@@ -105,6 +105,11 @@ export interface UserState {
   checkedStepIds: Record<string, string[]>;   // trackId -> stepId[]
   bookmarkedOpportunityIds: string[];
   completedChecklistIds: string[];
+}
+
+export interface ChecklistItem {
+  id: string;
+  label: LocalizedText;
 }
 ```
 

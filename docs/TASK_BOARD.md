@@ -39,7 +39,7 @@ flowchart TD
 | Tahap | Hammad (Pengawas) | Malik (Fondasi & Explore) | Shilah (Konten & Bahasa) | Alghifary (State & Kualitas) |
 |---|---|---|---|---|
 | **Tahap 0: Mulai** · 21 Des | **`H0`** `✅ DISETUJUI HAMMAD` — Dokumen 00–10, workflow, papan tugas, AGENTS.md | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
-| **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `🔒 TERKUNCI` — ACC Tahap 1, proteksi branch `main` | **`M1`** `🟡 SIAP DIKERJAKAN` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` | **`S1`** `🟡 SIAP DIKERJAKAN` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` | **`A1`** `🟡 SIAP DIKERJAKAN` — `types/` + utils (XP, rank, readiness, squad, biaya) + unit test |
+| **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `🔵 SEDANG DIKERJAKAN` — Proteksi `main` aktif; tunggu undangan Malik/Shilah & PR `M1`/`S1`/`A1` bag. 2 | **`M1`** `🟡 SIAP DIKERJAKAN` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` | **`S1`** `🟡 SIAP DIKERJAKAN` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` | **`A1`** `🔵 SEDANG DIKERJAKAN` — `types/` merged (PR #1); lanjut `utils/` + unit test pasca `M1` |
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `🔒 TERKUNCI` — ACC Tahap 2, cek kontrak types ↔ data | **`M2`** `🔒 TERKUNCI` — Navbar, MobileNav, Footer, toggle bahasa, routing 6 halaman | **`S2`** `🔒 TERKUNCI` — `translations.ts` + `culture.ts` | **`A2`** `🔒 TERKUNCI` — `AppContext` + storage tervalidasi + `useApp()` + `t()` |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `🔒 TERKUNCI` — ACC Tahap 3, uji alur filter | **`M3`** `🔒 TERKUNCI` — `OpportunityMap` + halaman Explore | **`S3`** `🔒 TERKUNCI` — `CultureCoach` + halaman Beranda | **`A3`** `🔒 TERKUNCI` — `CostCalculator` + halaman Study Squad |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔒 TERKUNCI` — ACC Tahap 4, **cek pendaftaran lomba terverifikasi** | **`M4`** `🔒 TERKUNCI` — Detail Action Track + ClaimPanel | **`S4`** `🔒 TERKUNCI` — Onboarding profil + Tentang YEN | **`A4`** `🔒 TERKUNCI` — Scholar Dossier + Visa Stamp + Readiness Ring |
@@ -58,13 +58,13 @@ flowchart TD
 - **Hasil:** `docs/00`–`10`, `docs/TEAM_WORKFLOW.md`, `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `prototype/` (referensi).
 
 ### Tugas `H1` — ACC Tahap 1 & Proteksi `main`
-- **Status:** `🔒 TERKUNCI` *(aktif saat M1/S1/A1 setor)*
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-23)*
 - **Membuka kunci:** `M2`, `S2`, `A2`
 - **Langkah:**
-  1. Aktifkan proteksi branch `main` di GitHub (Settings → Branches → wajib PR, tidak boleh push langsung).
-  2. Undang Malik, Shilah, Alghifary sebagai collaborator repo.
-  3. Review PR `M1`, `S1`, `A1` memakai checklist ACC masing-masing. Pastikan `S1` (data) lolos typecheck terhadap `types` dari `A1`.
-  4. Merge urutan: `A1` → `M1` → `S1` (types dulu, baru data).
+  - [x] 1. Aktifkan proteksi branch `main` di GitHub (wajib PR, 1 approval, dismiss stale reviews, larang force push & delete).
+  - [ ] 2. Undang Malik, Shilah, Alghifary sebagai collaborator repo *(Alghifary `ghifaila25-art` sudah aktif; Malik & Shilah belum diundang)*.
+  - [ ] 3. Review PR `M1`, `S1`, `A1` memakai checklist ACC masing-masing. Pastikan `S1` (data) lolos typecheck terhadap `types` dari `A1` *(PR #1 `A1` bagian 1 `types/` sudah ACC parsial)*.
+  - [ ] 4. Merge urutan: `A1` (`types/` ✅ `88891eb`) → `M1` → `A1` (`utils/` + test) → `S1`.
 
 ### Tugas `H2` — ACC Tahap 2 & Cek Kontrak
 - **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M3`, `S3`, `A3`
@@ -272,8 +272,8 @@ flowchart TD
 > **Catatan untuk Alghifary & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. `src/types/` adalah kontrak bersama: umumkan setiap perubahan ke tim. Jangan menyentuh `src/data/**` (Shilah) atau konfigurasi milik Malik.
 
 ### Tugas `A1` — Kontrak Types & Utils Teruji
-- **Status:** `🟡 SIAP DIKERJAKAN` *(kerjakan `types` duluan di pagi hari pertama, karena Shilah memakainya)*
-- **Branch:** `feat/alghifary-a1-types-utils`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(PR #1 `src/types/index.ts` sudah ACC parsial & merge `88891eb` untuk unblock `S1`; bagian 2 `utils/` + unit test menunggu `M1` untuk verifikasi nyata)*
+- **Branch:** `feat/alghifary-a1-types-utils` *(PR #1 merged)* · `feat/alghifary-a1-utils` *(lanjutan bagian 2)*
 - **File:** `src/types/index.ts`, `src/utils/*.ts`, `src/utils/*.test.ts`
 - **Langkah konkret:**
   1. `src/types/index.ts` persis sesuai dok. 06 bagian 2. **Push types lebih dulu** (PR kecil terpisah boleh) supaya Shilah bisa mulai.
@@ -284,7 +284,7 @@ flowchart TD
 - **Larangan anti-slop:** nol `any`, nol fungsi yang belum dipakai, nol komentar narasi.
 - **Bukti setor:** output `npm test` (jumlah tes) + `typecheck`.
 - **Checklist ACC Hammad:**
-  - [ ] Types sama persis dengan dok. 06
+  - [x] Types sama persis dengan dok. 06 (+ `ChecklistItem` & satuan `mapPosition` 0–100, PR #1 `88891eb`)
   - [ ] Readiness Score sesuai rumus, dibulatkan, 0–100
   - [ ] Semua util punya tes dan lulus
   - [ ] `typecheck`, `lint`, `test`, `build` lulus
