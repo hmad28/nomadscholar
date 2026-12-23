@@ -31,7 +31,7 @@ export interface Country {
   };
   /** Frasa penting untuk Culture Coach dan Frasa Hari Ini. */
   phrases: Phrase[];
-  /** Koordinat pin negara pada SVG Peta Peluang. */
+  /** Koordinat pin negara pada SVG Peta Peluang dalam persentase (x: 0-100, y: 0-100). */
   mapPosition: { x: number; y: number };
 }
 
@@ -102,4 +102,9 @@ export interface UserState {
   checkedStepIds: Record<string, string[]>;
   bookmarkedOpportunityIds: string[];
   completedChecklistIds: string[];
+}
+
+export interface ChecklistItem {
+  id: string;
+  label: LocalizedText;
 }
