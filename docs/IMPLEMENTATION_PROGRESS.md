@@ -66,8 +66,36 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 - `M2` masih `🔒 TERKUNCI` menunggu ACC Tahap 1 dan `A2` (`useApp()`).
 - Catatan lintas tim: `tailwind.config.js` menimpa skala `sky`, `teal`, `amber` bawaan Tailwind menjadi token semantik dok. 07 (`DEFAULT`, `dark`/`ink`, `light`, `border`).
 
-### Catatan Progres Parsial Lainnya
-- **`A1` (Bagian 1 — `src/types/index.ts`):** PR #1 (`88891eb`, 2026-12-23) sudah ACC parsial & merge untuk membuka blokir `S1` (termasuk `ChecklistItem` & satuan `mapPosition` persentase 0–100). ACC penuh `A1` menunggu PR bagian 2 (`src/utils/*.ts` + unit test) lulus verifikasi nyata sekarang setelah `M1` tersedia.
+---
+
+## Tugas `A1` — Kontrak Types & Utils Teruji (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-24
+- **Pemilik:** Alghifary
+- **PR / Commit:** #1 (`88891eb`, types) + #3 (`127bd4a`, memuat `256aaaf` + revisi `2a3c924`)
+
+### Perubahan yang Diterapkan
+1. **Kontrak TypeScript (`src/types/index.ts`, PR #1):** seluruh 15 tipe/interface sesuai `docs/06` bagian 2 ditambah `ChecklistItem` (`{ id: string; label: LocalizedText }`) dan kesepakatan satuan persentase `(x: 0-100, y: 0-100)` pada JSDoc `Country.mapPosition`.
+2. **Modul utilitas (`src/utils/`, PR #3):**
+   - `progress.ts`: `RANKS`, `totalXp`, `rankFor`, `nextRank`, `categoryProgress` (object literal tanpa `as`), `readinessScore` (rumus 70/30 dibulatkan & di-clamp 0–100), `globalReadiness`.
+   - `squads.ts`: `squadRanking` (XP user masuk squad diikuti, immutability, tie-break deterministik).
+   - `cost.ts`: `LIFESTYLE_MULTIPLIERS` & `livingCost` (sanitasi `NaN`/negatif/bulan 1–24, tanpa export tipe menganggur).
+   - `format.ts`: `formatRupiah` & `formatDate` sesuai bahasa `id`/`en`.
+3. **Unit test Vitest:** 28 tes baru (`progress.test.ts` 14, `cost.test.ts` 5, `squads.test.ts` 5, `format.test.ts` 4) mencakup kasus normal, nol, batas, input `NaN`/negatif, dan deduplikasi track ganda.
+
+### Hasil Verifikasi Nyata (`A1`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
+| `npm test` | **LULUS** | 5 file, 36/36 tes lulus (`cost` 5, `progress` 14, `squads` 5, `format` 4, `ui` 8) |
+| `npm run build` | **LULUS** | `dist/` JS 91.34 kB gzip, CSS 4.17 kB gzip |
+
+### Keterbatasan yang Diketahui
+- `A2` dibuka (`🟡 SIAP DIKERJAKAN`) karena `A1` & `M1` sudah ACC, namun pengikatan final terhadap `src/data/*` & kamus `translations.ts` masih menunggu `S1` dan `S2` dari Shilah.
+- Ambang `RANKS` (`0 / 100 / 300 / 550`) sengaja dipertahankan mengikuti prototipe agar progres rank mudah terlihat saat demo 1–4 track.
 
 ---
 
