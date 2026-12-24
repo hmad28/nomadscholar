@@ -114,6 +114,33 @@ describe('UI primitives (M1)', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it('Modal preserves focus on inner input when onClose reference changes on parent re-render', () => {
+    const firstOnClose = vi.fn();
+    const secondOnClose = vi.fn();
+    const { rerender } = render(
+      <Modal open onClose={firstOnClose} title="Edit Profil">
+        <label htmlFor="nama-pelajar">Nama</label>
+        <input id="nama-pelajar" type="text" defaultValue="Malik" />
+      </Modal>,
+    );
+
+    const input = screen.getByLabelText('Nama');
+    input.focus();
+    expect(document.activeElement).toBe(input);
+
+    rerender(
+      <Modal open onClose={secondOnClose} title="Edit Profil">
+        <label htmlFor="nama-pelajar">Nama</label>
+        <input id="nama-pelajar" type="text" defaultValue="Malik Ibrahim" />
+      </Modal>,
+    );
+
+    expect(document.activeElement).toBe(input);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(firstOnClose).not.toHaveBeenCalled();
+    expect(secondOnClose).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('App routing shell (M1)', () => {

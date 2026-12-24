@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { CheckCircle2, Info, TriangleAlert, X } from 'lucide-react';
 
 export type ToastTone = 'info' | 'success' | 'warning';
@@ -26,15 +26,21 @@ export function Toast({
   autoHideMs = 4500,
   dismissLabel = 'Tutup notifikasi',
 }: ToastProps) {
+  const onDismissRef = useRef(onDismiss);
+
   useEffect(() => {
-    if (!message || !onDismiss || autoHideMs <= 0) {
+    onDismissRef.current = onDismiss;
+  }, [onDismiss]);
+
+  useEffect(() => {
+    if (!message || autoHideMs <= 0) {
       return undefined;
     }
     const timerId = window.setTimeout(() => {
-      onDismiss();
+      onDismissRef.current?.();
     }, autoHideMs);
     return () => window.clearTimeout(timerId);
-  }, [message, onDismiss, autoHideMs]);
+  }, [message, autoHideMs]);
 
   const Icon =
     tone === 'success'
