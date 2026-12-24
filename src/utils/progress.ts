@@ -17,8 +17,6 @@ export const RANKS: readonly Rank[] = [
   { min: 550, name: { id: 'Duta Global', en: 'Global Ambassador' } },
 ];
 
-const CATEGORIES: readonly Category[] = ['technology', 'language', 'leadership'];
-
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
@@ -68,9 +66,11 @@ export function categoryProgress(
   completedTrackIds: Record<string, string>,
   tracks: readonly ActionTrack[],
 ): Record<Category, CategoryProgress> {
-  const result = Object.fromEntries(
-    CATEGORIES.map((category) => [category, { done: 0, total: 0 }]),
-  ) as Record<Category, CategoryProgress>;
+  const result: Record<Category, CategoryProgress> = {
+    technology: { done: 0, total: 0 },
+    language: { done: 0, total: 0 },
+    leadership: { done: 0, total: 0 },
+  };
   const seen = new Set<string>();
 
   for (const track of tracks) {

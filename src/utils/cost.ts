@@ -1,7 +1,5 @@
 import type { Country } from '../types';
 
-export type LifestyleStyle = 0.8 | 1 | 1.3;
-
 export const LIFESTYLE_MULTIPLIERS = {
   budget: 0.8,
   normal: 1,
