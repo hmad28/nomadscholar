@@ -14,6 +14,7 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 24 Des 2026 | Malik Ibrahim | Antigravity (Gemini) + skill `ui-ux-pro-max`, `frontend-expert`, `anti-slop`, `frontend-design` | Setup proyek Vite + React + TypeScript + Tailwind + ESLint + Vitest, token desain dok. 07, komponen dasar `src/components/ui/`, unit test UI, dan kerangka routing 6 halaman + 404 (tugas M1) | `package.json`, `vite.config.ts`, `tsconfig.json`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `public/favicon.svg`, `src/index.css`, `src/main.tsx`, `src/App.tsx`, `src/components/ui/**` |
 | 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #2 (`M1`), ACC & merge, serta pembaruan papan tugas dan log progres | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md` |
 | 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #3 (`A1` bag. 2), ACC penuh `A1`, buka kunci `A2`, serta pembaruan papan tugas dan log progres | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md` |
+| 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Tambah ringkasan status tugas aktif per anggota & alur gerbang ACC gaya `eduhub` di bagian atas `README.md` | `README.md`, `docs/AI_USAGE.md` |
 
 ## Aturan pencatatan
 

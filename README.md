@@ -6,14 +6,43 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
+> **Status Saat Ini (24 Desember 2026):** Proteksi branch `main` aktif, seluruh 4 collaborator terhubung, `M1` (PR #2, fondasi Vite/React/TS/Tailwind + komponen `ui/`) dan `A1` (PR #1 `types/` + PR #3 `utils/` & 36/36 tes lulus) sudah masuk `main`. Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: `H1` menunggu PR `S1` (Hammad), `S1` data & `DESIGN.md` (Shilah), `A2` AppContext & storage (Alghifary), dan `M2` menunggu `A2` (Malik).
+
 | | |
 | :--- | :--- |
-| **Status** | Tahap build: 21–30 Desember 2026 |
+| **Status** | Tahap 1–2 · `M1` ✅ · `A1` ✅ · `S1` & `A2` aktif (deadline 30 Des 2026) |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
 | **Tim** | Malik Ibrahim · Shilah · Alghifary |
 | **Tech Lead / Pengawas** | Hammad (review & merge, tidak menulis kode) |
+
+---
+
+## Mulai dari Mana? & Status Tugas (Hammad, Malik, Shilah & Alghifary)
+
+Tim memakai sistem **1 tugas pada 1 waktu dengan Gerbang ACC Hammad** supaya tidak ada yang bingung mulai dari mana dan tidak ada kerjaan yang bentrok:
+
+1. **Buka [docs/TASK_BOARD.md](docs/TASK_BOARD.md)** untuk melihat 1 tugasmu yang berstatus `🟡 SIAP DIKERJAKAN` atau `🔴 REVISI`.
+2. **Jangan kerjakan tugas yang masih `🔒 TERKUNCI`.** Tunggu tugas sebelumnya di-ACC Hammad (`✅ DISETUJUI HAMMAD`) dan kunci dibuka.
+3. **Jika memakai AI Agent:** Agent otomatis menanyakan identitasmu (**Hammad / Malik / Shilah / Alghifary**), membaca `docs/TASK_BOARD.md`, hanya mengerjakan 1 tugas terbuka di area file milikmu, menjalankan `typecheck`/`lint`/`test`/`build`, lalu berhenti dan menyiapkan laporan setor untuk dicek Hammad.
+
+```mermaid
+flowchart LR
+  H0["1. Hammad: H0 Dokumen & Board"] --> Open1["Buka Kunci M1, S1, A1"]
+  Open1 --> Work["2. Malik / Shilah / Alghifary kerjakan 1 tugas"]
+  Work --> ACC["3. Wajib Cek & ACC Hammad"]
+  ACC -->|Revisi| Fix["Perbaiki Tugas yang Sama"]
+  Fix --> ACC
+  ACC -->|ACC + Merge main| Next["4. Buka Tahap Berikutnya (M2, S2, A2 -> dst.)"]
+```
+
+| Anggota | Tugas Aktif Sekarang | Fokus Kerja |
+| :--- | :--- | :--- |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H1`** `🔵 SEDANG DIKERJAKAN` | Proteksi `main` ✅, 4 collaborator aktif ✅, `M1` ✅ (PR #2), `A1` ✅ (PR #1 & #3). Menunggu PR `S1` untuk menuntaskan Tahap 1 dan cek verifikasi daftar lomba (maks. 25 Des). |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M1`** `✅ DISETUJUI HAMMAD` *(menunggu `A2` untuk `M2`)* | Setup Vite/React/TS/Tailwind, token dok. 07, komponen `ui/`, dan routing 6 halaman sudah merge (`8b63f20`). `M2` (Navbar, MobileNav, toggle bahasa) dibuka setelah `A2` (`useApp()`) siap. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S1`** `🟡 SIAP DIKERJAKAN` | Susun data dummy 2 bahasa (`opportunities`, 12 `tracks`, `countries`, `squads`, `checklist`) sesuai `src/types/index.ts` + tulis `DESIGN.md`, lalu buka PR setelah lulus `typecheck`/`lint`/`build`. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A2`** `🟡 SIAP DIKERJAKAN` *(`A1` ✅)* | `types/` + `utils/` (36/36 tes) sudah merge (`127bd4a`). Lanjut `feat/alghifary-a2-context`: `storage.ts` tervalidasi, `AppContext`, `useApp()`, `L()`, lalu sambung kamus `translations.ts` pasca `S2`. |
 
 ---
 
