@@ -11,6 +11,7 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 22 Des 2026 | Alghifary | Antigravity (Gemini) | Menyusun kontrak tipe data TypeScript awal sesuai docs/06 (tugas A1 bagian 1) | `src/types/index.ts` |
 | 23 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review PR #1, aktifkan proteksi branch `main`, sinkron kontrak `ChecklistItem`/`mapPosition`, dan perbarui papan tugas `H1` | `docs/TASK_BOARD.md`, `docs/06_DESAIN_DATABASE_DAN_DATA_DUMMY.md`, `docs/AI_USAGE.md` |
 | 24 Des 2026 | Malik Ibrahim | Antigravity (Gemini) + skill `ui-ux-pro-max`, `frontend-expert`, `anti-slop`, `frontend-design` | Setup proyek Vite + React + TypeScript + Tailwind + ESLint + Vitest, token desain dok. 07, komponen dasar `src/components/ui/`, unit test UI, dan kerangka routing 6 halaman + 404 (tugas M1) | `package.json`, `vite.config.ts`, `tsconfig.json`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `public/favicon.svg`, `src/index.css`, `src/main.tsx`, `src/App.tsx`, `src/components/ui/**` |
+| 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #2 (`M1`), ACC & merge, serta pembaruan papan tugas dan log progres | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md` |
 
 ## Aturan pencatatan
 

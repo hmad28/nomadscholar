@@ -39,6 +39,38 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `M1` — Setup Proyek, Design Tokens & Komponen UI Dasar (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-24
+- **Pemilik:** Malik Ibrahim
+- **PR / Commit:** #2 (`8b63f20`, memuat `f48de74` + revisi `dd71311`)
+
+### Perubahan yang Diterapkan
+1. **Fondasi proyek:** setup Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind CSS 3 + `react-router-dom` + `lucide-react` + ESLint (`@typescript-eslint/no-explicit-any: error`) + Vitest (`jsdom`), mengecualikan `prototype/`.
+2. **Design tokens dok. 07:** palet `navy`, `sky`, `teal`, `amber`, `paper`, `surface`, `line`, `ink`, `ink-muted` di `tailwind.config.js` dan CSS variables di `src/index.css`; semua 11 pasangan warna utama lulus WCAG AA (4.84:1–14.83:1); font `Plus Jakarta Sans`, `Inter`, `JetBrains Mono` (`display=swap`); `:focus-visible`; `@media (prefers-reduced-motion: reduce)`.
+3. **Komponen `src/components/ui/`:** `Button` (target sentuh ≥44px), `Badge` (mapping kategori dari `src/types/index.ts`), `Card`, `ProgressBar` (`role="progressbar"`, sanitasi batas & `NaN`), `Modal` (`role="dialog"`, focus-trap, `Escape`, `onCloseRef` stabil saat re-render), `Toast` (`aria-live="polite"`, `onDismissRef`), beserta 8 unit test di `src/components/ui/ui.test.tsx`.
+4. **Kerangka routing:** 6 halaman utama (`/`, `/explore`, `/tracks/:id`, `/dossier`, `/squads`, `/about`) + 404 di `src/App.tsx` dengan pratinjau interaktif token & komponen pada `/`.
+
+### Hasil Verifikasi Nyata (`M1`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
+| `npm test` | **LULUS** | 8/8 tes lulus (`src/components/ui/ui.test.tsx`, termasuk regresi fokus `Modal`) |
+| `npm run build` | **LULUS** | `dist/` JS 91.34 kB gzip, CSS 4.17 kB gzip |
+
+### Keterbatasan yang Diketahui
+- Gambar screenshot 375px & 1280px belum ditempel sebagai lampiran gambar di komentar PR #2 (diminta menyusul sebagai arsip bukti setor).
+- `M2` masih `🔒 TERKUNCI` menunggu ACC Tahap 1 dan `A2` (`useApp()`).
+- Catatan lintas tim: `tailwind.config.js` menimpa skala `sky`, `teal`, `amber` bawaan Tailwind menjadi token semantik dok. 07 (`DEFAULT`, `dark`/`ink`, `light`, `border`).
+
+### Catatan Progres Parsial Lainnya
+- **`A1` (Bagian 1 — `src/types/index.ts`):** PR #1 (`88891eb`, 2026-12-23) sudah ACC parsial & merge untuk membuka blokir `S1` (termasuk `ChecklistItem` & satuan `mapPosition` persentase 0–100). ACC penuh `A1` menunggu PR bagian 2 (`src/utils/*.ts` + unit test) lulus verifikasi nyata sekarang setelah `M1` tersedia.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

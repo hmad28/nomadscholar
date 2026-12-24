@@ -39,7 +39,7 @@ flowchart TD
 | Tahap | Hammad (Pengawas) | Malik (Fondasi & Explore) | Shilah (Konten & Bahasa) | Alghifary (State & Kualitas) |
 |---|---|---|---|---|
 | **Tahap 0: Mulai** · 21 Des | **`H0`** `✅ DISETUJUI HAMMAD` — Dokumen 00–10, workflow, papan tugas, AGENTS.md | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
-| **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `🔵 SEDANG DIKERJAKAN` — Proteksi `main` aktif; tunggu undangan Malik/Shilah & PR `M1`/`S1`/`A1` bag. 2 | **`M1`** `🟡 SIAP DIKERJAKAN` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` | **`S1`** `🟡 SIAP DIKERJAKAN` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` | **`A1`** `🔵 SEDANG DIKERJAKAN` — `types/` merged (PR #1); lanjut `utils/` + unit test pasca `M1` |
+| **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `🔵 SEDANG DIKERJAKAN` — Proteksi `main` aktif, `M1` ✅; tunggu accept invite Shilah & PR `A1` bag. 2 + `S1` | **`M1`** `✅ DISETUJUI HAMMAD` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `🟡 SIAP DIKERJAKAN` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` | **`A1`** `🔵 SEDANG DIKERJAKAN` — `types/` merged (PR #1); lanjut `utils/` + unit test (M1 sudah siap) |
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `🔒 TERKUNCI` — ACC Tahap 2, cek kontrak types ↔ data | **`M2`** `🔒 TERKUNCI` — Navbar, MobileNav, Footer, toggle bahasa, routing 6 halaman | **`S2`** `🔒 TERKUNCI` — `translations.ts` + `culture.ts` | **`A2`** `🔒 TERKUNCI` — `AppContext` + storage tervalidasi + `useApp()` + `t()` |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `🔒 TERKUNCI` — ACC Tahap 3, uji alur filter | **`M3`** `🔒 TERKUNCI` — `OpportunityMap` + halaman Explore | **`S3`** `🔒 TERKUNCI` — `CultureCoach` + halaman Beranda | **`A3`** `🔒 TERKUNCI` — `CostCalculator` + halaman Study Squad |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔒 TERKUNCI` — ACC Tahap 4, **cek pendaftaran lomba terverifikasi** | **`M4`** `🔒 TERKUNCI` — Detail Action Track + ClaimPanel | **`S4`** `🔒 TERKUNCI` — Onboarding profil + Tentang YEN | **`A4`** `🔒 TERKUNCI` — Scholar Dossier + Visa Stamp + Readiness Ring |
@@ -62,9 +62,9 @@ flowchart TD
 - **Membuka kunci:** `M2`, `S2`, `A2`
 - **Langkah:**
   - [x] 1. Aktifkan proteksi branch `main` di GitHub (wajib PR, 1 approval, dismiss stale reviews, larang force push & delete).
-  - [ ] 2. Undang Malik, Shilah, Alghifary sebagai collaborator repo *(Alghifary `ghifaila25-art` sudah aktif; Malik & Shilah belum diundang)*.
-  - [ ] 3. Review PR `M1`, `S1`, `A1` memakai checklist ACC masing-masing. Pastikan `S1` (data) lolos typecheck terhadap `types` dari `A1` *(PR #1 `A1` bagian 1 `types/` sudah ACC parsial)*.
-  - [ ] 4. Merge urutan: `A1` (`types/` ✅ `88891eb`) → `M1` → `A1` (`utils/` + test) → `S1`.
+  - [ ] 2. Undang Malik, Shilah, Alghifary sebagai collaborator repo *(Alghifary `ghifaila25-art` & Malik `likdevsec` sudah aktif; undangan Shilah `obado14` pending accept)*.
+  - [ ] 3. Review PR `M1`, `S1`, `A1` memakai checklist ACC masing-masing. Pastikan `S1` (data) lolos typecheck terhadap `types` dari `A1` *(`M1` ✅ PR #2; `A1` bag. 1 `types/` ✅ PR #1; menunggu `A1` bag. 2 & `S1`)*.
+  - [ ] 4. Merge urutan: `A1` (`types/` ✅ `88891eb`) → `M1` (✅ `8b63f20`) → `A1` (`utils/` + test) → `S1`.
 
 ### Tugas `H2` — ACC Tahap 2 & Cek Kontrak
 - **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M3`, `S3`, `A3`
@@ -94,9 +94,9 @@ flowchart TD
 
 > **Catatan untuk Malik & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. Jangan menyentuh `src/data/**` (Shilah) atau `src/types/**`, `src/context/**`, `src/utils/**` (Alghifary).
 
-### Tugas `M1` — Setup Proyek, Design Tokens & Komponen UI Dasar
-- **Status:** `🟡 SIAP DIKERJAKAN`
-- **Branch:** `feat/malik-m1-setup`
+### Tugas `M1` — Setup Proyek, Design Tokens & Komponen UI Dasar *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-24, PR #2 `8b63f20`)
+- **Branch:** `feat/malik-m1-setup` *(merged & deleted)*
 - **Tujuan:** menyiapkan fondasi yang dipakai semua orang: proyek bisa di-run, punya token desain dari dok. 07, dan komponen dasar.
 - **File:** `package.json`, `vite.config.ts`, `tsconfig*.json`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `src/components/ui/**`
 - **Langkah konkret:**
@@ -109,10 +109,10 @@ flowchart TD
 - **Larangan anti-slop:** jangan pasang UI kit besar (MUI/Chakra), jangan gradasi ungu, jangan komponen yang belum dipakai.
 - **Bukti setor:** screenshot halaman demo komponen di 375px & 1280px + output `typecheck`, `lint`, `test`, `build`.
 - **Checklist ACC Hammad:**
-  - [ ] `npm install && npm run dev` jalan di laptop Hammad
-  - [ ] Token warna & font sesuai dok. 07, kontras teks ≥4.5:1
-  - [ ] Komponen `ui/` bisa dipakai dengan keyboard, fokus terlihat
-  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+  - [x] `npm install && npm run dev` jalan di laptop Hammad *(diverifikasi `npm ci` + `build` + 8/8 tes lokal)*
+  - [x] Token warna & font sesuai dok. 07, kontras teks ≥4.5:1 *(terverifikasi 4.84:1–14.83:1 WCAG AA)*
+  - [x] Komponen `ui/` bisa dipakai dengan keyboard, fokus terlihat *(termasuk fix ref fokus `Modal` & timer `Toast` di `dd71311`)*
+  - [x] `typecheck`, `lint`, `test`, `build` lulus *(8/8 tes di `ui.test.tsx`)*
 
 ### Tugas `M2` — Layout Global, Toggle Bahasa & Routing
 - **Status:** `🔒 TERKUNCI` *(menunggu `M1` + `A2` untuk `useApp()`)*
@@ -272,7 +272,7 @@ flowchart TD
 > **Catatan untuk Alghifary & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. `src/types/` adalah kontrak bersama: umumkan setiap perubahan ke tim. Jangan menyentuh `src/data/**` (Shilah) atau konfigurasi milik Malik.
 
 ### Tugas `A1` — Kontrak Types & Utils Teruji
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(PR #1 `src/types/index.ts` sudah ACC parsial & merge `88891eb` untuk unblock `S1`; bagian 2 `utils/` + unit test menunggu `M1` untuk verifikasi nyata)*
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(PR #1 `src/types/index.ts` sudah ACC parsial & merge `88891eb` untuk unblock `S1`; `M1` sudah merge `8b63f20`, bagian 2 `utils/` + unit test siap diverifikasi & setor PR #3)*
 - **Branch:** `feat/alghifary-a1-types-utils` *(PR #1 merged)* · `feat/alghifary-a1-utils` *(lanjutan bagian 2)*
 - **File:** `src/types/index.ts`, `src/utils/*.ts`, `src/utils/*.test.ts`
 - **Langkah konkret:**
