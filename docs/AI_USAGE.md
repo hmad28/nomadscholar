@@ -15,6 +15,8 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #2 (`M1`), ACC & merge, serta pembaruan papan tugas dan log progres | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md` |
 | 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #3 (`A1` bag. 2), ACC penuh `A1`, buka kunci `A2`, serta pembaruan papan tugas dan log progres | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md` |
 | 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Tambah ringkasan status tugas aktif per anggota & alur gerbang ACC gaya `eduhub` di bagian atas `README.md` | `README.md`, `docs/AI_USAGE.md` |
+| 25 Des 2026 | Shilah | Copilot SDK di VS Code | Menyusun data dummy dwibahasa (`opportunities`, `tracks`, `countries`, `squads`, `checklist`) dan panduan desain `DESIGN.md` sesuai dok. 06–07 (tugas S1; dicatat Hammad lewat handoff PR #4) | `DESIGN.md`, `src/data/opportunities.ts`, `src/data/tracks.ts`, `src/data/countries.ts`, `src/data/squads.ts`, `src/data/checklist.ts` |
+| 25 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #4 (`S1`), ACC & merge, tutup `H1` (Tahap 1 selesai), buka `S2` & `H2`, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 
 ## Aturan pencatatan
 

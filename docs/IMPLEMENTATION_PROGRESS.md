@@ -99,6 +99,40 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `S1` — Data Dummy Inti & `DESIGN.md` (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-25
+- **Pemilik:** Shilah
+- **PR / Commit:** #4 (`8c7e0bd`, memuat `21faed0`)
+
+### Perubahan yang Diterapkan
+1. **Data peluang & track (`src/data/opportunities.ts`, `src/data/tracks.ts`):** 4 peluang fiktif berlabel `(contoh)`/`(sample)` (`opp-jp-exchange`, `opp-gb-scholarship`, `opp-sg-competition`, `opp-id-camp`) dan 12 Action Track dwibahasa (4 per kategori, 3 per peluang, `stampLabel` 2–6 huruf, 3–4 langkah per track) sesuai `docs/06` bagian 3.1–3.2.
+2. **Data negara, squad, & checklist (`src/data/countries.ts`, `src/data/squads.ts`, `src/data/checklist.ts`):** 4 negara (`ID`, `JP`, `GB`, `SG`) lengkap dengan biaya/kurs contoh, `mapPosition` persen `0–100`, 3 frasa/negara; 5 Study Squad lintas sekolah/negara; dan 6 dokumen global bertipe `ChecklistItem[]`.
+3. **Panduan desain (`DESIGN.md`):** arah desain, palet dok. 07, tipografi, tone copy, interaksi, dan aturan anti-slop di root repo.
+
+### Hasil Verifikasi Nyata (`S1`, pasca-merge `main`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error (cocok ketat dengan `src/types/index.ts`) |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
+| `npm test` | **LULUS** | 5 file, 36/36 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 91.34 kB gzip, CSS 4.17 kB gzip |
+
+### Keterbatasan yang Diketahui
+- 2 catatan copy minor non-blocking untuk dirapikan saat `S2`/`S5`: typo `te-ri-ma ka-siH` di `src/data/countries.ts:13` dan teks masa berlaku paspor `lebih dari 18 bulan` di `src/data/checklist.ts:6` (standar internasional umumnya minimal 6 bulan).
+
+---
+
+## Tugas `H1` — ACC Tahap 1 & Proteksi `main` (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-25
+- **Pemilik:** Hammad (Tech Lead / Pengawas)
+- **Hasil:** Proteksi branch `main` aktif (wajib PR + 1 approval, `dismiss_stale_reviews`, larang force push & delete), seluruh 4 collaborator aktif (`hmad28`, `likdevsec`, `ghifaila25-art`, `obado14`), seluruh tugas Tahap 1 lulus verifikasi lokal dan di-merge berurutan (`A1` PR #1 `88891eb` → `M1` PR #2 `8b63f20` → `A1` PR #3 `127bd4a` → `S1` PR #4 `8c7e0bd`). Membuka Tahap 2 (`S2` & `A2` aktif, `H2` dimulai; `M2` menunggu `A2` untuk `useApp()`).
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (24 Desember 2026):** Proteksi branch `main` aktif, seluruh 4 collaborator terhubung, `M1` (PR #2, fondasi Vite/React/TS/Tailwind + komponen `ui/`) dan `A1` (PR #1 `types/` + PR #3 `utils/` & 36/36 tes lulus) sudah masuk `main`. Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: `H1` menunggu PR `S1` (Hammad), `S1` data & `DESIGN.md` (Shilah), `A2` AppContext & storage (Alghifary), dan `M2` menunggu `A2` (Malik).
+> **Status Saat Ini (25 Desember 2026):** **Tahap 1 & `H1` tuntas penuh** (`main` terproteksi, 4 collaborator aktif, `M1` PR #2, `A1` PR #1 & #3 dengan 36/36 tes lulus, dan `S1` PR #4 data dwibahasa + `DESIGN.md` sudah masuk `main`). Tugas aktif Tahap 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: `H2` (Hammad), `S2` `translations.ts` + `culture.ts` (Shilah), `A2` `AppContext` + storage (Alghifary), dan `M2` menunggu `A2` (Malik). **Batas pendaftaran lomba hari ini (25 Des 2026).**
 
 | | |
 | :--- | :--- |
-| **Status** | Tahap 1–2 · `M1` ✅ · `A1` ✅ · `S1` & `A2` aktif (deadline 30 Des 2026) |
+| **Status** | Tahap 2 aktif · Tahap 1 & `H1` ✅ (`M1`, `A1`, `S1` merged) · deadline 30 Des 2026 |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H1`** `🔵 SEDANG DIKERJAKAN` | Proteksi `main` ✅, 4 collaborator aktif ✅, `M1` ✅ (PR #2), `A1` ✅ (PR #1 & #3). Menunggu PR `S1` untuk menuntaskan Tahap 1 dan cek verifikasi daftar lomba (maks. 25 Des). |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M1`** `✅ DISETUJUI HAMMAD` *(menunggu `A2` untuk `M2`)* | Setup Vite/React/TS/Tailwind, token dok. 07, komponen `ui/`, dan routing 6 halaman sudah merge (`8b63f20`). `M2` (Navbar, MobileNav, toggle bahasa) dibuka setelah `A2` (`useApp()`) siap. |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S1`** `🟡 SIAP DIKERJAKAN` | Susun data dummy 2 bahasa (`opportunities`, 12 `tracks`, `countries`, `squads`, `checklist`) sesuai `src/types/index.ts` + tulis `DESIGN.md`, lalu buka PR setelah lulus `typecheck`/`lint`/`build`. |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A2`** `🟡 SIAP DIKERJAKAN` *(`A1` ✅)* | `types/` + `utils/` (36/36 tes) sudah merge (`127bd4a`). Lanjut `feat/alghifary-a2-context`: `storage.ts` tervalidasi, `AppContext`, `useApp()`, `L()`, lalu sambung kamus `translations.ts` pasca `S2`. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H2`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅)* | Tahap 1 (`M1`, `A1`, `S1`) tuntas. Lanjut review Tahap 2 (`S2`, `A2`, `M2`), cek kontrak `translations.ts` ↔ `useApp()`, dan pastikan pendaftaran lomba terverifikasi hari ini (25 Des). |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M1`** `✅ DISETUJUI HAMMAD` *(menunggu `A2` untuk `M2`)* | Fondasi Vite/React/TS/Tailwind, token dok. 07, komponen `ui/`, dan routing 6 halaman sudah merge (`8b63f20`). `M2` (Navbar, MobileNav, Footer, toggle bahasa) segera dibuka begitu `A2` (`useApp()`) ACC. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S2`** `🟡 SIAP DIKERJAKAN` *(`S1` ✅)* | Data dummy inti & `DESIGN.md` sudah merge (`8c7e0bd`). Lanjut `feat/shilah-s2-i18n`: kamus `src/data/translations.ts` (koordinasi `keyof` bersama Alghifary) + 8 skenario di `src/data/culture.ts`. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A2`** `🟡 SIAP DIKERJAKAN` *(`A1` ✅)* | `types/` + `utils/` (36/36 tes) sudah merge (`127bd4a`) dan data `S1` sudah di `main`. Lanjut `feat/alghifary-a2-context`: `storage.ts` tervalidasi, `AppContext`, `useApp()`, `L()`, lalu sambung `t()` dengan `translations.ts` dari `S2`. |
 
 ---
 
