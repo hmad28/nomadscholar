@@ -10,7 +10,7 @@ export const countries: Country[] = [
     monthlyCost: { accommodation: 3500000, food: 1800000, transport: 700000 },
     phrases: [
       { text: 'Selamat pagi', pronunciation: 'se-lamat pa-gi', meaning: { id: 'Sapaan untuk pagi hari', en: 'Greeting used in the morning' } },
-      { text: 'Terima kasih', pronunciation: 'te-ri-ma ka-siH', meaning: { id: 'Ungkapan terima kasih', en: 'Thank you' } },
+      { text: 'Terima kasih', pronunciation: 'te-ri-ma ka-sih', meaning: { id: 'Ungkapan terima kasih', en: 'Thank you' } },
       { text: 'Boleh saya bertanya?', pronunciation: 'bo-leh sa-ya ber-ta-nya', meaning: { id: 'Permintaan sopan untuk bertanya', en: 'May I ask a question?' } },
     ],
     mapPosition: { x: 64, y: 68 },
