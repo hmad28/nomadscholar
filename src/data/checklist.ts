@@ -4,8 +4,8 @@ export const checklist: ChecklistItem[] = [
   {
     id: 'paspor',
     label: {
-      id: 'Paspor masih berlaku lebih dari 18 bulan',
-      en: 'Passport remains valid for more than 18 months',
+      id: 'Cek masa berlaku paspor sesuai ketentuan tujuan (sering kali minimal 6 bulan)',
+      en: 'Check passport validity against destination rules (often at least 6 months)',
     },
   },
   {
