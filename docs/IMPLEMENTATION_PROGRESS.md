@@ -133,6 +133,33 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `S2` — Kamus Terjemahan & Data Culture Coach (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-26
+- **Pemilik:** Shilah
+- **PR / Commit:** #5 (`99ca654`, memuat `078b0d3` + `fb0345b`)
+
+### Perubahan yang Diterapkan
+1. **Kamus UI dwibahasa (`src/data/translations.ts`):** 95+ kunci UI ID/EN terkunci ketat dengan `export type TranslationKey = keyof typeof id` dan `en: Record<TranslationKey, string>`, copy singkat untuk pelajar 15–18 tahun tanpa buzzword dan tanpa klaim AI.
+2. **Skenario Culture Coach (`src/data/culture.ts`):** 8 skenario (2 per negara: `ID`, `JP`, `GB`, `SG`), masing-masing 3 opsi dengan tepat 1 jawaban benar beserta umpan balik sopan dan non-stereotip dalam ID & EN.
+3. **Unit test & perbaikan catatan `S1`:** 2 tes baru di `src/data/i18n-culture.test.ts` (validasi 8 skenario + kesejajaran kunci ID/EN), serta perbaikan `src/data/countries.ts:13` (`te-ri-ma ka-sih`) dan `src/data/checklist.ts:6` (aturan masa berlaku paspor sering kali minimal 6 bulan).
+
+### Hasil Verifikasi Nyata (`S2`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
+| `npm test` | **LULUS** | 6 file, 38/38 tes lulus (`i18n-culture` 2, `cost` 5, `progress` 14, `squads` 5, `format` 4, `ui` 8) |
+| `npm run build` | **LULUS** | `dist/` JS 91.34 kB gzip, CSS 4.19 kB gzip |
+
+### Keterbatasan yang Diketahui
+- Beberapa kunci tambahan untuk halaman tahap berikutnya (`skipLink`, 404, `form.interestsRequired`, label kalkulator) belum termasuk di 95 kunci awal dan dapat ditambahkan via handoff saat integrasi `M2`/`S3`/`A3`.
+- `S3` masih `🔒 TERKUNCI` menunggu `A2` (`useApp()`) dan `M2` (layout global).
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

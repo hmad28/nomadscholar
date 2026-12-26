@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (25 Desember 2026):** **Tahap 1 & `H1` tuntas penuh** (`main` terproteksi, 4 collaborator aktif, `M1` PR #2, `A1` PR #1 & #3 dengan 36/36 tes lulus, dan `S1` PR #4 data dwibahasa + `DESIGN.md` sudah masuk `main`). Tugas aktif Tahap 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: `H2` (Hammad), `S2` `translations.ts` + `culture.ts` (Shilah), `A2` `AppContext` + storage (Alghifary), dan `M2` menunggu `A2` (Malik). **Batas pendaftaran lomba hari ini (25 Des 2026).**
+> **Status Saat Ini (26 Desember 2026):** Tahap 1 & `H1` tuntas penuh, dan **`S2` (PR #5: `translations.ts` + 8 skenario `culture.ts` + 38/38 tes lulus)** sudah masuk `main`. Tugas aktif Tahap 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: `A2` `AppContext` + storage (Alghifary — **jalur kritis**, seluruh data `S1` & kamus `S2` sudah siap di `main`), `H2` (Hammad), `M2` menunggu `A2` (Malik), dan `S3` menunggu `A2` + `M2` (Shilah).
 
 | | |
 | :--- | :--- |
-| **Status** | Tahap 2 aktif · Tahap 1 & `H1` ✅ (`M1`, `A1`, `S1` merged) · deadline 30 Des 2026 |
+| **Status** | Tahap 2 aktif · Tahap 1 (`H1`/`M1`/`A1`/`S1`) ✅ · `S2` ✅ · blocker: `A2` (deadline 30 Des 2026) |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H2`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅)* | Tahap 1 (`M1`, `A1`, `S1`) tuntas. Lanjut review Tahap 2 (`S2`, `A2`, `M2`), cek kontrak `translations.ts` ↔ `useApp()`, dan pastikan pendaftaran lomba terverifikasi hari ini (25 Des). |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H2`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅, `S2` ✅)* | `S2` sudah merge (`99ca654`). Follow up mendesak `A2` (jalur kritis yang memblokir `M2` & `S3`), lalu review `A2` dan `M2` untuk menutup Tahap 2. |
 | **Malik Ibrahim** *(Fondasi & Explore)* | **`M1`** `✅ DISETUJUI HAMMAD` *(menunggu `A2` untuk `M2`)* | Fondasi Vite/React/TS/Tailwind, token dok. 07, komponen `ui/`, dan routing 6 halaman sudah merge (`8b63f20`). `M2` (Navbar, MobileNav, Footer, toggle bahasa) segera dibuka begitu `A2` (`useApp()`) ACC. |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S2`** `🟡 SIAP DIKERJAKAN` *(`S1` ✅)* | Data dummy inti & `DESIGN.md` sudah merge (`8c7e0bd`). Lanjut `feat/shilah-s2-i18n`: kamus `src/data/translations.ts` (koordinasi `keyof` bersama Alghifary) + 8 skenario di `src/data/culture.ts`. |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A2`** `🟡 SIAP DIKERJAKAN` *(`A1` ✅)* | `types/` + `utils/` (36/36 tes) sudah merge (`127bd4a`) dan data `S1` sudah di `main`. Lanjut `feat/alghifary-a2-context`: `storage.ts` tervalidasi, `AppContext`, `useApp()`, `L()`, lalu sambung `t()` dengan `translations.ts` dari `S2`. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S2`** `✅ DISETUJUI HAMMAD` *(menunggu `A2` + `M2` untuk `S3`)* | Data `S1` (`8c7e0bd`) dan kamus `translations.ts` + 8 skenario `culture.ts` (`99ca654`, 38/38 tes) sudah merge. `S3` (`CultureCoach` + Beranda) dibuka setelah `A2` & `M2` ACC. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A2`** `🟡 SIAP DIKERJAKAN` *(`A1` ✅ — prioritas utama)* | Seluruh data `S1` dan kamus `S2` (`TranslationKey` + `translations`) sudah di `main`. Segera setor PR `feat/alghifary-a2-context`: `storage.ts` tervalidasi, `AppContext`, `useApp()`, `t()`, `L()` agar `M2` & `S3` terbuka. |
 
 ---
 

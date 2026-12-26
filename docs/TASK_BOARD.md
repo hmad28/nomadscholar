@@ -40,7 +40,7 @@ flowchart TD
 |---|---|---|---|---|
 | **Tahap 0: Mulai** · 21 Des | **`H0`** `✅ DISETUJUI HAMMAD` — Dokumen 00–10, workflow, papan tugas, AGENTS.md | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
 | **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `✅ DISETUJUI HAMMAD` — Tahap 1 tuntas (`main` terproteksi, 4 collaborator, `M1`/`A1`/`S1` ✅) | **`M1`** `✅ DISETUJUI HAMMAD` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `✅ DISETUJUI HAMMAD` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` (PR #4) | **`A1`** `✅ DISETUJUI HAMMAD` — `types/` (PR #1) + `utils/` & unit test (PR #3) |
-| **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `🔵 SEDANG DIKERJAKAN` — ACC Tahap 2, cek kontrak types ↔ data ↔ i18n | **`M2`** `🔒 TERKUNCI` — Navbar, MobileNav, Footer, toggle bahasa *(menunggu `A2` untuk `useApp()`)* | **`S2`** `🟡 SIAP DIKERJAKAN` — `translations.ts` + `culture.ts` | **`A2`** `🟡 SIAP DIKERJAKAN` — `AppContext` + storage tervalidasi + `useApp()` + `t()` *(data `S1` siap di `main`)* |
+| **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `🔵 SEDANG DIKERJAKAN` — `S2` ✅ (PR #5); tunggu `A2` lalu buka `M2` | **`M2`** `🔒 TERKUNCI` — Navbar, MobileNav, Footer, toggle bahasa *(menunggu `A2` untuk `useApp()`)* | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `🟡 SIAP DIKERJAKAN` — `AppContext` + storage tervalidasi + `useApp()` + `t()` *(`S1` & `S2` siap di `main`)* |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `🔒 TERKUNCI` — ACC Tahap 3, uji alur filter | **`M3`** `🔒 TERKUNCI` — `OpportunityMap` + halaman Explore | **`S3`** `🔒 TERKUNCI` — `CultureCoach` + halaman Beranda | **`A3`** `🔒 TERKUNCI` — `CostCalculator` + halaman Study Squad |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔒 TERKUNCI` — ACC Tahap 4, **cek pendaftaran lomba terverifikasi** | **`M4`** `🔒 TERKUNCI` — Detail Action Track + ClaimPanel | **`S4`** `🔒 TERKUNCI` — Onboarding profil + Tentang YEN | **`A4`** `🔒 TERKUNCI` — Scholar Dossier + Visa Stamp + Readiness Ring |
 | **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔒 TERKUNCI` — ACC rilis, demo end-to-end di live URL | **`M5`** `🔒 TERKUNCI` — Polishing + deploy Vercel + README | **`S5`** `🔒 TERKUNCI` — Polishing + audit copy ID/EN + screenshot | **`A5`** `🔒 TERKUNCI` — Polishing + uji lintas browser + `TEST_REPORT.md` |
@@ -209,17 +209,17 @@ flowchart TD
   - [x] Semua data fiktif berlabel "contoh" / "sample"
   - [x] `typecheck`, `lint`, `build` lulus *(terverifikasi pasca-merge `main`: 36/36 tes lulus)*
 
-### Tugas `S2` — Kamus Terjemahan & Data Culture Coach
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-25 pasca `S1` & `H1` ACC; koordinasikan kunci `translations.ts` dengan Alghifary untuk `t(key)` di `A2`)*
-- **Branch:** `feat/shilah-s2-i18n`
-- **File:** `src/data/translations.ts`, `src/data/culture.ts`
+### Tugas `S2` — Kamus Terjemahan & Data Culture Coach *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-26, PR #5 `99ca654`)
+- **Branch:** `feat/shilah-s2-i18n` *(merged & deleted)*
+- **File:** `src/data/translations.ts`, `src/data/culture.ts`, `src/data/i18n-culture.test.ts` *(+ perbaikan catatan S1 di `countries.ts` & `checklist.ts`)*
 - **Langkah konkret:**
   1. `translations.ts`: semua teks UI (navigasi, tombol, judul, label filter, pesan kosong, toast, form, footer) dalam objek `{ id: {...}, en: {...} }` dengan kunci yang sama. Kunci diketik ketat (`keyof`) bersama Alghifary.
   2. `culture.ts`: **min. 2 skenario per negara** (total 8). Tiap skenario: situasi, 2–3 pilihan, satu benar, umpan balik + alasan budaya untuk tiap pilihan.
 - **Checklist ACC Hammad:**
-  - [ ] Tidak ada kunci yang hanya ada di satu bahasa (dicek typecheck)
-  - [ ] Skenario masuk akal dan sopan secara budaya
-  - [ ] `typecheck`, `lint`, `build` lulus
+  - [x] Tidak ada kunci yang hanya ada di satu bahasa (dicek typecheck & `i18n-culture.test.ts`)
+  - [x] Skenario masuk akal dan sopan secara budaya *(8 skenario, 3 opsi, tepat 1 benar, non-stereotip, non-AI)*
+  - [x] `typecheck`, `lint`, `build` lulus *(38/38 tes lulus di lokal)*
 
 ### Tugas `S3` — Culture Coach & Halaman Beranda
 - **Status:** `🔒 TERKUNCI` *(menunggu `S2`, `M2`, `A2`; peta dari `M3` boleh dipasang belakangan)*
@@ -290,7 +290,7 @@ flowchart TD
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(total 36/36 tes lulus di PR #3)*
 
 ### Tugas `A2` — AppContext, Storage Tervalidasi & `t()`
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-24 pasca `A1` & `M1` ACC; data `S1` sudah masuk `main` sehingga validasi ID di `storage.ts` bisa langsung memakai `src/data/*`, lalu sambung kunci ketat `translations.ts` pasca `S2`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-24 pasca `A1` & `M1` ACC; seluruh data `S1` dan kamus `S2` `TranslationKey`/`translations` sudah masuk `main`, siap langsung sambungkan `t(key)` & validasi `storage.ts`)*
 - **Branch:** `feat/alghifary-a2-context`
 - **File:** `src/context/AppContext.tsx`, `src/hooks/useApp.ts`, `src/utils/storage.ts` (+ test)
 - **Langkah konkret:**

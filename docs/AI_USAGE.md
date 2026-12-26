@@ -17,6 +17,8 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 24 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Tambah ringkasan status tugas aktif per anggota & alur gerbang ACC gaya `eduhub` di bagian atas `README.md` | `README.md`, `docs/AI_USAGE.md` |
 | 25 Des 2026 | Shilah | Copilot SDK di VS Code | Menyusun data dummy dwibahasa (`opportunities`, `tracks`, `countries`, `squads`, `checklist`) dan panduan desain `DESIGN.md` sesuai dok. 06–07 (tugas S1; dicatat Hammad lewat handoff PR #4) | `DESIGN.md`, `src/data/opportunities.ts`, `src/data/tracks.ts`, `src/data/countries.ts`, `src/data/squads.ts`, `src/data/checklist.ts` |
 | 25 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #4 (`S1`), ACC & merge, tutup `H1` (Tahap 1 selesai), buka `S2` & `H2`, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
+| 25 Des 2026 | Shilah | GitHub Copilot | Menyusun kamus UI ID/EN (`TranslationKey`), 8 skenario Culture Coach, unit test `i18n-culture`, dan perbaikan copy catatan `S1` (tugas S2; dicatat Hammad lewat handoff PR #5) | `src/data/translations.ts`, `src/data/culture.ts`, `src/data/i18n-culture.test.ts`, `src/data/countries.ts`, `src/data/checklist.ts` |
+| 26 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #5 (`S2`), ACC & merge, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 
 ## Aturan pencatatan
 
