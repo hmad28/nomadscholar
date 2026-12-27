@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (26 Desember 2026):** Tahap 1 & `H1` tuntas penuh, dan **`S2` (PR #5: `translations.ts` + 8 skenario `culture.ts` + 38/38 tes lulus)** sudah masuk `main`. Tugas aktif Tahap 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: `A2` `AppContext` + storage (Alghifary — **jalur kritis**, seluruh data `S1` & kamus `S2` sudah siap di `main`), `H2` (Hammad), `M2` menunggu `A2` (Malik), dan `S3` menunggu `A2` + `M2` (Shilah).
+> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** Tahap 1 (`M1`, `A1`, `S1`), `S2` (PR #5), dan **`A2` (PR #6: `storage.ts` tervalidasi + `AppContext` + `useApp()` + `t()`, 49/49 tes lulus)** sudah masuk `main`. Untuk mengejar tenggat 30 Des, 3 tugas dibuka paralel di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M2`** layout global & `<AppProvider>` (Malik), **`S3`** `CultureCoach` & `HomePage` (Shilah), dan **`A3`** `CostCalculator` & `SquadsPage` (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Tahap 2 aktif · Tahap 1 (`H1`/`M1`/`A1`/`S1`) ✅ · `S2` ✅ · blocker: `A2` (deadline 30 Des 2026) |
+| **Status** | Sprint paralel Tahap 2–3 · `M1`/`A1`/`S1`/`S2`/`A2` ✅ (49/49 tes) · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H2`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅, `S2` ✅)* | `S2` sudah merge (`99ca654`). Follow up mendesak `A2` (jalur kritis yang memblokir `M2` & `S3`), lalu review `A2` dan `M2` untuk menutup Tahap 2. |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M1`** `✅ DISETUJUI HAMMAD` *(menunggu `A2` untuk `M2`)* | Fondasi Vite/React/TS/Tailwind, token dok. 07, komponen `ui/`, dan routing 6 halaman sudah merge (`8b63f20`). `M2` (Navbar, MobileNav, Footer, toggle bahasa) segera dibuka begitu `A2` (`useApp()`) ACC. |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S2`** `✅ DISETUJUI HAMMAD` *(menunggu `A2` + `M2` untuk `S3`)* | Data `S1` (`8c7e0bd`) dan kamus `translations.ts` + 8 skenario `culture.ts` (`99ca654`, 38/38 tes) sudah merge. `S3` (`CultureCoach` + Beranda) dibuka setelah `A2` & `M2` ACC. |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A2`** `🟡 SIAP DIKERJAKAN` *(`A1` ✅ — prioritas utama)* | Seluruh data `S1` dan kamus `S2` (`TranslationKey` + `translations`) sudah di `main`. Segera setor PR `feat/alghifary-a2-context`: `storage.ts` tervalidasi, `AppContext`, `useApp()`, `t()`, `L()` agar `M2` & `S3` terbuka. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H2`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅, `S2` ✅, `A2` ✅)* | `A2` sudah merge (`66cf09e`, 49/49 tes). Review cepat PR `M2` untuk menutup `H2` & membuka `M3`, sekaligus siaga review paralel `S3` & `A3` (sisa 2 hari ke 30 Des). |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M2`** `🟡 SIAP DIKERJAKAN` *(`M1` ✅)* | `git pull origin main`, pasang `<AppProvider>` di `src/main.tsx`, bangun `Navbar`, `MobileNav`, `Footer`, `SkipLink`, `LanguageToggle`, `NotFoundPage` di `feat/malik-m2-layout`. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🟡 SIAP DIKERJAKAN` *(`S2` ✅ — paralel)* | `git pull origin main`, bangun `CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, dan `HomePage.tsx` memakai `useApp()` (jangan edit `src/App.tsx`; slot peta dipasang pasca `M3`). |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A3`** `🟡 SIAP DIKERJAKAN` *(`A2` ✅ — paralel)* | `AppContext` & `storage.ts` sudah merge (`66cf09e`). Lanjut `feat/alghifary-a3-calculator-squads`: `CostCalculator`, `SquadPodium`, `SquadRow`, `SquadsPage.tsx` (jangan edit `src/App.tsx`). |
 
 ---
 

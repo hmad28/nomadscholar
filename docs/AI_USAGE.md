@@ -20,6 +20,7 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 25 Des 2026 | Shilah | GitHub Copilot | Menyusun kamus UI ID/EN (`TranslationKey`), 8 skenario Culture Coach, unit test `i18n-culture`, dan perbaikan copy catatan `S1` (tugas S2; dicatat Hammad lewat handoff PR #5) | `src/data/translations.ts`, `src/data/culture.ts`, `src/data/i18n-culture.test.ts`, `src/data/countries.ts`, `src/data/checklist.ts` |
 | 26 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #5 (`S2`), ACC & merge, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 | 26 Des 2026 | Alghifary | Antigravity (Gemini) | Menyusun `storage.ts` tervalidasi, `AppContext.tsx`, hook `useApp.ts`, serta unit test Vitest untuk state, idempotensi `completeTrack`, dan i18n (tugas A2) | `src/utils/storage.ts`, `src/utils/storage.test.ts`, `src/context/AppContext.tsx`, `src/context/AppContext.test.tsx`, `src/hooks/useApp.ts`, `docs/AI_USAGE.md` |
+| 28 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #6 (`A2`), ACC & merge, buka paralel `M2` + `S3` + `A3`, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 
 ## Aturan pencatatan
 

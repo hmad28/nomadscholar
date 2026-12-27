@@ -160,6 +160,32 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `A2` — AppContext, Storage Tervalidasi & `t()` (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-28
+- **Pemilik:** Alghifary
+- **PR / Commit:** #6 (`66cf09e`, memuat `2b8192f`)
+
+### Perubahan yang Diterapkan
+1. **Persistensi tervalidasi (`src/utils/storage.ts`, `src/utils/storage.test.ts`):** `loadState()` & `saveState()` pada key `nomadscholar_state_v1` dengan `try/catch`, runtime type guards tanpa `any`/`as`, validasi terhadap seluruh ID resmi di `src/data/*`, batas `maxLength` 40/60, deduplikasi ID, dan fallback aman ke state default saat storage rusak/penuh/tidak tersedia.
+2. **State global & i18n (`src/context/AppContext.tsx`, `src/context/AppContext.test.tsx`, `src/hooks/useApp.ts`):** `AppProvider` dengan seluruh 9 aksi (`setProfile`, `setLanguage`, `toggleStep`, `completeTrack` idempoten & wajib semua langkah tercentang, `toggleBookmark`, `toggleChecklist`, `joinSquad`, `leaveSquad`, `resetAll`), auto-save ke `localStorage`, sinkronisasi `document.documentElement.lang`, nilai turunan dari `src/utils/`, `t(key: TranslationKey)`, `L(LocalizedText)`, serta hook `useApp()` dengan guard error di luar provider.
+
+### Hasil Verifikasi Nyata (`A2`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error, 1 warning non-blocking (`react-refresh/only-export-components` pada `AppContext`) |
+| `npm test` | **LULUS** | 8 file, 49/49 tes lulus (`storage` 6, `AppContext` 5, `i18n-culture` 2, `cost` 5, `progress` 14, `squads` 5, `format` 4, `ui` 8) |
+| `npm run build` | **LULUS** | `dist/` JS 91.34 kB gzip, CSS 4.19 kB gzip |
+
+### Keterbatasan yang Diketahui
+- `<AppProvider>` dipasang pada root aplikasi oleh Malik di `M2` (`src/main.tsx`).
+- 1 warning ESLint `react-refresh/only-export-components` pada `export const AppContext` bersifat non-blocking.
+- Demi mengejar deadline 30 Des, `M2` (Malik), `S3` (Shilah), dan `A3` (Alghifary) dibuka paralel setelah PR #6 merge karena tidak saling tumpang tindih file.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
