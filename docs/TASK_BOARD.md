@@ -41,8 +41,8 @@ flowchart TD
 | **Tahap 0: Mulai** · 21 Des | **`H0`** `✅ DISETUJUI HAMMAD` — Dokumen 00–10, workflow, papan tugas, AGENTS.md | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
 | **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `✅ DISETUJUI HAMMAD` — Tahap 1 tuntas (`main` terproteksi, 4 collaborator, `M1`/`A1`/`S1` ✅) | **`M1`** `✅ DISETUJUI HAMMAD` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `✅ DISETUJUI HAMMAD` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` (PR #4) | **`A1`** `✅ DISETUJUI HAMMAD` — `types/` (PR #1) + `utils/` & unit test (PR #3) |
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
-| **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `🔵 SEDANG DIKERJAKAN` — `A3` ✅ (PR #8), `M3` ✅ (PR #9); `S3` `🔴 REVISI` (PR #11) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `🔴 REVISI` — `CultureCoach` + Beranda (PR #11: token warna, prop `countryCode`, `<OpportunityMap />`, `flex-wrap`) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
-| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔵 SEDANG DIKERJAKAN` — `A4` ✅ (PR #10); `M4` `🔴 REVISI` (PR #12); tunggu `S4` | **`M4`** `🔴 REVISI` — Detail Action Track + ClaimPanel + `/dossier` (PR #12: `focus-within:outline` & `AI_USAGE.md`) | **`S4`** `🔒 TERKUNCI` — Onboarding profil + Tentang YEN *(menunggu `S3`)* | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
+| **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
+| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔵 SEDANG DIKERJAKAN` — `A4` ✅ (PR #10); `M4` `🔴 REVISI` (PR #12); `S4` `🟡 SIAP DIKERJAKAN` | **`M4`** `🔴 REVISI` — Detail Action Track + ClaimPanel + `/dossier` (PR #12: `focus-within:outline` & `AI_USAGE.md`) | **`S4`** `🟡 SIAP DIKERJAKAN` — Onboarding profil + Tentang YEN + `riset.md` *(prioritas hari ini)* | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
 | **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔒 TERKUNCI` — ACC rilis, demo end-to-end di live URL | **`M5`** `🔒 TERKUNCI` — Polishing + deploy Vercel + README | **`S5`** `🔒 TERKUNCI` — Polishing + audit copy ID/EN + screenshot | **`A5`** `🔒 TERKUNCI` — Polishing + uji lintas browser + `TEST_REPORT.md` |
 | **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
 
@@ -70,12 +70,12 @@ flowchart TD
 - **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28) · **Membuka kunci:** `M3`, `S3`, `A3` → **sudah dibuka** *(`S2` PR #5 `99ca654`, `A2` PR #6 `66cf09e`, `M2` PR #7 `6b6c97b`)*
 - **Langkah:** pastikan semua teks UI lewat `t()`/`L()`, toggle bahasa tidak reload, `localStorage` rusak tidak bikin crash (teruji di `storage.test.ts`, `AppContext.test.tsx`, `layout.test.tsx`).
 
-### Tugas `H3` — ACC Tahap 3
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-28; `A3` ✅ PR #8 `e427f91`, `M3` ✅ PR #9 `0eddb1c`, `S3` PR #11 `🔴 REVISI`)* · **Membuka kunci:** `M4`, `S4`, `A4` *(`A4` ✅ & `M4` PR #12 sudah dibuka paralel)*
-- **Langkah:** klik negara di peta Beranda → Explore terfilter; kombinasi filter + search; gabung/keluar squad; kalkulator menghitung benar.
+### Tugas `H3` — ACC Tahap 3 *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29) · **Membuka kunci:** `M4`, `S4`, `A4` → **semua terbuka** *(`A3` PR #8 `e427f91`, `M3` PR #9 `0eddb1c`, `S3` PR #11 `4afbdd7`)*
+- **Langkah:** klik negara di peta Beranda → Explore terfilter; kombinasi filter + search; gabung/keluar squad; kalkulator menghitung benar *(terverifikasi 16 file, 80/80 tes lulus di `main`)*.
 
 ### Tugas `H4` — ACC Tahap 4 & Pendaftaran Lomba
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(`A4` ✅ PR #10 `b8ac02d`; `M4` PR #12 `🔴 REVISI`; menunggu `S4`)* · **Membuka kunci:** `M5`, `S5`, `A5`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(`A4` ✅ PR #10 `b8ac02d`; `M4` PR #12 `🔴 REVISI`; `S4` `🟡 SIAP DIKERJAKAN`)* · **Membuka kunci:** `M5`, `S5`, `A5`
 - **Langkah:**
   1. **Pastikan ketua tim sudah mendaftar di itfest.idn.sch.id dan berstatus "Terverifikasi" paling lambat 25 Des.**
   2. Jalankan alur demo lengkap (dok. 04 bagian 2) di `npm run dev`: profil → peta → track → claim → dossier → squad.
@@ -221,22 +221,22 @@ flowchart TD
   - [x] Skenario masuk akal dan sopan secara budaya *(8 skenario, 3 opsi, tepat 1 benar, non-stereotip, non-AI)*
   - [x] `typecheck`, `lint`, `build` lulus *(38/38 tes lulus di lokal)*
 
-### Tugas `S3` — Culture Coach & Halaman Beranda
-- **Status:** `🔴 REVISI` *(PR #11 `3b6c145` lulus 79/79 tes; revisi cepat 4 poin: ganti `text-teal-dark`/`text-amber-dark` → `text-teal-ink`/`text-amber-ink`, tambah prop opsional `countryCode?: CountryCode` pada `CultureCoach` & `PhraseList` + 1 tes, merge `main` & pasang `<OpportunityMap />` di `HomePage.tsx`, tambah `flex-wrap` di `DailyPhrase.tsx`)*
-- **Branch:** `feat/shilah-s3-home-culture`
-- **File:** `src/components/culture/**` (`CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`), `src/pages/HomePage.tsx`
+### Tugas `S3` — Culture Coach & Halaman Beranda *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #11 `4afbdd7`, memuat `3b6c145` + revisi `c023a1d`)
+- **Branch:** `feat/shilah-s3-home-culture` *(merged & deleted)*
+- **File:** `src/components/culture/**` (`CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, `culture.test.tsx`, `index.ts`), `src/data/translations.ts`, `src/pages/HomePage.tsx`, `src/pages/HomePage.test.tsx`
 - **Langkah konkret:**
   1. `ScenarioCard`: pilih jawaban (tombol asli, bisa keyboard) → umpan balik dengan **ikon + teks** (bukan warna saja), `aria-live`. Tombol "Coba skenario lain".
   2. `PhraseList`: frasa, cara baca, arti sesuai bahasa aktif. `DailyPhrase`: berganti tiap hari + tombol "frasa lain".
   3. `HomePage`: hero + CTA ganda (*Jelajahi Peluang*, *Buka Dossier*), `<OpportunityMap>` dari Malik, 3 kartu masalah → solusi, `DailyPhrase`, alur 5 langkah.
 - **Larangan anti-slop:** jangan label "AI", jangan statistik karangan di hero.
 - **Checklist ACC Hammad:**
-  - [ ] Culture Coach bisa dipakai penuh dengan keyboard
-  - [ ] Beranda rapi di 360px dan 1440px, CTA berfungsi
-  - [ ] `typecheck`, `lint`, `build` lulus
+  - [x] Culture Coach bisa dipakai penuh dengan keyboard *(+ prop opsional `countryCode?: CountryCode` pada `CultureCoach` & `PhraseList` di `c023a1d`)*
+  - [x] Beranda rapi di 360px dan 1440px, CTA berfungsi *(+ `<OpportunityMap />`, token `text-teal-ink`/`text-amber-ink`, dan `flex-wrap` di `DailyPhrase`)*
+  - [x] `typecheck`, `lint`, `build` lulus *(+ 16 file, 80/80 tes lulus di lokal)*
 
 ### Tugas `S4` — Onboarding Profil & Halaman Tentang YEN
-- **Status:** `🔒 TERKUNCI` *(menunggu `S3`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `S3` ACC — prioritas hari ini, H-1 deadline 30 Des; jangan edit `src/App.tsx`, routing `/about` dan integrasi `<ProfilePrompt />` disambungkan Malik/Alghifary)*
 - **Branch:** `feat/shilah-s4-profile-about`
 - **File:** `src/components/profile/**` (`ProfileForm`, `ProfilePrompt`), `src/pages/AboutPage.tsx`
 - **Langkah konkret:**

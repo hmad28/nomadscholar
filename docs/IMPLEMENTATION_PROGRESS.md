@@ -290,6 +290,39 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `S3` — Culture Coach & Halaman Beranda (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Shilah
+- **PR / Commit:** #11 (`4afbdd7`, memuat `3b6c145` + sinkron `71d3bcd` + revisi `c023a1d`)
+
+### Perubahan yang Diterapkan
+1. **Komponen Culture Coach (`src/components/culture/*`):** `ScenarioCard` (tombol keyboard-accessible `aria-pressed`, umpan balik ikon + teks `role="status" aria-live="polite"`, nol klaim AI), `CultureCoach` (mendukung prop opsional `countryCode?: CountryCode` + fallback aman), `PhraseList` (mendukung prop opsional `countryCode?: CountryCode`), dan `DailyPhrase` (rotasi harian + tombol *Frasa lain* dengan `flex-wrap`).
+2. **Halaman Beranda & kamus UI (`src/pages/HomePage.tsx`, `src/data/translations.ts`):** hero dwibahasa dengan CTA ganda (`/explore` & `/dossier`), `<OpportunityMap />` interaktif dari `M3`, 3 kartu masalah → solusi, `CultureCoach` + `DailyPhrase`, dan alur 5 langkah; seluruh token warna memakai `text-teal-ink` & `text-amber-ink` berkontras WCAG AA.
+3. **Unit/component test:** 6 tes baru (`culture.test.tsx` 4 tes termasuk filter `countryCode="JP"`, `HomePage.test.tsx` 2 tes termasuk verifikasi `<OpportunityMap />`).
+
+### Hasil Verifikasi Nyata (`S3`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing `react-refresh/only-export-components`) |
+| `npm test` | **LULUS** | 16 file, 80/80 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 109.96 kB gzip, CSS 6.10 kB gzip |
+
+### Keterbatasan yang Diketahui
+- `<HomePage />` belum disambungkan ke rute `/` di `src/App.tsx` dan `<CultureCoach countryCode={country.code} />` belum menggantikan kartu sementara di `TrackDetailPage` (area kepemilikan Malik, disambungkan setelah `M4`/`S4` pada `M5`).
+
+---
+
+## Tugas `H3` — ACC Tahap 3 (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Hammad (Tech Lead / Pengawas)
+- **Hasil:** Seluruh Tahap 3 (`A3` PR #8 `e427f91`, `M3` PR #9 `0eddb1c`, `S3` PR #11 `4afbdd7`) lulus verifikasi lokal (16 file, 80/80 tes) dan merge ke `main`. Membuka `S4` (`🟡 SIAP DIKERJAKAN`) sehingga seluruh tugas Tahap 4 aktif (`A4` ✅, `M4` `🔴 REVISI`, `S4` `🟡 SIAP`).
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

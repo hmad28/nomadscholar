@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** Tahap 1 (`H1`), Tahap 2 (`H2`), **`M3` (PR #9)**, **`A3` (PR #8)**, dan **`A4` (PR #10)** sudah masuk `main` (**14 file, 74/74 tes lulus**). Dua PR sedang **`🔴 REVISI`** cepat di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`S3`** PR #11 (Shilah: token warna `ink`, prop `countryCode`, `<OpportunityMap />`, `flex-wrap`) dan **`M4`** PR #12 (Malik: `focus-within:outline` `StepChecklist` & rapi baris `AI_USAGE.md`). `A5` menunggu `M4` + `S4` (Alghifary).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** Tahap 1 (`H1`), Tahap 2 (`H2`), **Tahap 3 (`H3`: `M3` PR #9, `A3` PR #8, `S3` PR #11)**, dan **`A4` (PR #10)** sudah masuk `main` (**16 file, 80/80 tes lulus**). Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M4`** `🔴 REVISI` cepat PR #12 (Malik: `focus-within:outline` `StepChecklist` & rapi tabel `AI_USAGE.md`), **`S4`** `🟡 SIAP DIKERJAKAN` (Shilah: `ProfileForm`, `ProfilePrompt`, `AboutPage`, `riset.md` — prioritas hari ini), dan `A5` menunggu `M4` + `S4` (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 3–4 · `M1–M3`, `S1–S2`, `A1–A4` ✅ (74/74 tes) · `S3` (PR #11) & `M4` (PR #12) `🔴 REVISI` · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 4 · `H1–H3` ✅ · `M1–M3`, `S1–S3`, `A1–A4` ✅ (80/80 tes) · `M4` `🔴 REVISI`, `S4` `🟡 SIAP` · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,9 +39,9 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H3` & `H4`** `🔵 SEDANG DIKERJAKAN` *(`S3` & `M4` `🔴 REVISI`)* | PR #11 (`S3`, 79/79 tes) & PR #12 (`M4`, 77/77 tes) sudah di-review lokal dan diminta revisi cepat. Siap ACC & merge segera setelah push revisi agar `H3` tuntas dan `S4` terbuka hari ini. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H4`** `🔵 SEDANG DIKERJAKAN` *(`H3` ✅, `A4` ✅)* | `S3` (PR #11 `4afbdd7`, 80/80 tes) sudah merge dan Tahap 3 (`H3`) resmi tuntas. Menunggu push revisi cepat `M4` (PR #12) dan PR `S4` agar Tahap 5 (deploy Vercel & QA lintas browser) mulai hari ini. |
 | **Malik Ibrahim** *(Fondasi & Explore)* | **`M4`** `🔴 REVISI` *(PR #12)* | Perbaiki 2 poin cepat di `feat/malik-m4-track-detail`: tambah `focus-within:outline` pada `<label>` di `StepChecklist.tsx` dan hapus 1 baris kosong di tabel `docs/AI_USAGE.md`. |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🔴 REVISI` *(PR #11)* | Perbaiki 4 poin cepat di `feat/shilah-s3-home-culture`: ganti `text-teal-dark`/`text-amber-dark` → `text-teal-ink`/`text-amber-ink`, tambah prop `countryCode?` di `CultureCoach` & `PhraseList` + 1 tes, merge `main` & pasang `<OpportunityMap />` di `HomePage.tsx`, tambah `flex-wrap` di `DailyPhrase.tsx`. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S4`** `🟡 SIAP DIKERJAKAN` *(`S3` ✅ — prioritas hari ini)* | `git pull origin main`, bangun `src/components/profile/` (`ProfileForm`, `ProfilePrompt`), `src/pages/AboutPage.tsx`, dan `docs/proposal/riset.md` di branch `feat/shilah-s4-profile-about` (jangan edit `src/App.tsx`). |
 | **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `✅ DISETUJUI HAMMAD` *(tunggu `M4` & `S4` untuk `A5`)* | `A1–A4` tuntas (`b8ac02d`, 74/74 tes). `A5` (polishing + uji lintas browser `docs/TEST_REPORT.md`) dibuka begitu `M4` & `S4` masuk `main`. |
 
 ---
