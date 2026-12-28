@@ -51,7 +51,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label={L({ id: 'Navigasi seluler', en: 'Mobile navigation' })}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface shadow-card md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface shadow-card lg:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {MOBILE_NAV_ITEMS.map((item) => {

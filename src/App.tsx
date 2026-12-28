@@ -4,7 +4,6 @@ import {
   Compass,
   FileCheck2,
   Globe2,
-  MapPin,
   Users,
 } from 'lucide-react';
 import {
@@ -29,7 +28,9 @@ import {
 } from './components/ui';
 import { useApp } from './hooks/useApp';
 import type { TranslationKey } from './data/translations';
+import { ExplorePage } from './pages/ExplorePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { SquadsPage } from './pages/SquadsPage';
 import type { Category } from './types';
 
 function HomeShellView() {
@@ -157,17 +158,11 @@ function RoutePlaceholderView({
   title: string;
   stageCode: string;
   summary: string;
-  icon: 'explore' | 'dossier' | 'squads' | 'about';
+  icon: 'dossier' | 'about';
 }) {
   const { t } = useApp();
   const IconComponent =
-    icon === 'explore'
-      ? MapPin
-      : icon === 'dossier'
-        ? FileCheck2
-        : icon === 'squads'
-          ? Users
-          : Globe2;
+    icon === 'dossier' ? FileCheck2 : Globe2;
 
   return (
     <Card as="section" accent="navy" padding="lg">
@@ -245,7 +240,7 @@ export function App() {
   const [toastKey, setToastKey] = useState<TranslationKey | null>(null);
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper pb-20 text-ink md:pb-0">
+    <div className="flex min-h-screen flex-col bg-paper pb-20 text-ink lg:pb-0">
       <SkipLink />
       <Navbar onLanguageChange={() => setToastKey('toast.languageChanged')} />
 
@@ -256,20 +251,7 @@ export function App() {
       >
         <Routes>
           <Route path="/" element={<HomeShellView />} />
-          <Route
-            path="/explore"
-            element={
-              <RoutePlaceholderView
-                title={t('explore.heading')}
-                stageCode="M3"
-                icon="explore"
-                summary={L({
-                  id: 'Peta Peluang Interaktif, pencarian, dan filter 12 Action Track akan dibangun pada tugas M3.',
-                  en: 'Interactive Opportunity Map, search, and 12 Action Track filters will be built in task M3.',
-                })}
-              />
-            }
-          />
+          <Route path="/explore" element={<ExplorePage />} />
           <Route path="/tracks/:id" element={<TrackDetailPlaceholderView />} />
           <Route
             path="/dossier"
@@ -285,20 +267,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="/squads"
-            element={
-              <RoutePlaceholderView
-                title={t('squads.heading')}
-                stageCode="A3"
-                icon="squads"
-                summary={L({
-                  id: 'Podium peringkat Study Squad lintas sekolah dan tombol gabung squad sedang disiapkan pada tugas A3.',
-                  en: 'Cross-school Study Squad leaderboard podium and join controls are being built in task A3.',
-                })}
-              />
-            }
-          />
+          <Route path="/squads" element={<SquadsPage />} />
           <Route
             path="/about"
             element={
