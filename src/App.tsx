@@ -28,6 +28,7 @@ import {
   Toast,
 } from './components/ui';
 import { useApp } from './hooks/useApp';
+import type { TranslationKey } from './data/translations';
 import { NotFoundPage } from './pages/NotFoundPage';
 import type { Category } from './types';
 
@@ -241,12 +242,12 @@ function TrackDetailPlaceholderView() {
 
 export function App() {
   const { t, L } = useApp();
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastKey, setToastKey] = useState<TranslationKey | null>(null);
 
   return (
     <div className="flex min-h-screen flex-col bg-paper pb-20 text-ink md:pb-0">
       <SkipLink />
-      <Navbar onLanguageChange={() => setToastMessage(t('toast.languageChanged'))} />
+      <Navbar onLanguageChange={() => setToastKey('toast.languageChanged')} />
 
       <main
         id="main-content"
@@ -320,10 +321,10 @@ export function App() {
       <MobileNav />
 
       <Toast
-        message={toastMessage}
+        message={toastKey ? t(toastKey) : null}
         tone="info"
         dismissLabel={t('common.close')}
-        onDismiss={() => setToastMessage(null)}
+        onDismiss={() => setToastKey(null)}
       />
     </div>
   );

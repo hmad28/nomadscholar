@@ -116,7 +116,7 @@ export function Footer() {
               <p className="mt-1 font-semibold text-ink">
                 {topGrowthSquad.name}{' '}
                 <span className="font-mono text-teal-ink">
-                  (+{topGrowthSquad.weeklyGrowth}%)
+                  (+{topGrowthSquad.weeklyGrowth} {t('common.xp')})
                 </span>
               </p>
             </div>

@@ -60,6 +60,9 @@ describe('Global layout, language toggle, and routing (M2)', () => {
     expect(
       screen.getByText('Opportunity and cost figures shown are samples.'),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText('Display language updated.'),
+    ).toBeInTheDocument();
   });
 
   it('keeps desktop nav and mobile nav mutually exclusive by breakpoint classes and exposes skip link', () => {
