@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** Tahap 1 (`H1`), Tahap 2 (`H2`), **`M3` (PR #9: `OpportunityMap` + `ExplorePage` + `/squads`)**, **`A3` (PR #8)**, dan **`A4` (PR #10: `DossierPage`, `VisaStamp`, `ReadinessRing`, `GlobalChecklist`)** sudah masuk `main` (**14 file, 74/74 tes lulus**). Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M4`** Detail Track + pasang `/dossier` (Malik), **`S3`** `CultureCoach` & `HomePage` (Shilah — **prioritas mendesak**), dan `A5` menunggu `M4` + `S4` (Alghifary).
+> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** Tahap 1 (`H1`), Tahap 2 (`H2`), **`M3` (PR #9)**, **`A3` (PR #8)**, dan **`A4` (PR #10)** sudah masuk `main` (**14 file, 74/74 tes lulus**). Dua PR sedang **`🔴 REVISI`** cepat di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`S3`** PR #11 (Shilah: token warna `ink`, prop `countryCode`, `<OpportunityMap />`, `flex-wrap`) dan **`M4`** PR #12 (Malik: `focus-within:outline` `StepChecklist` & rapi baris `AI_USAGE.md`). `A5` menunggu `M4` + `S4` (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 3–4 · `M1–M3`, `S1–S2`, `A1–A4` ✅ (74/74 tes) · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 3–4 · `M1–M3`, `S1–S2`, `A1–A4` ✅ (74/74 tes) · `S3` (PR #11) & `M4` (PR #12) `🔴 REVISI` · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,9 +39,9 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H3` & `H4`** `🔵 SEDANG DIKERJAKAN` *(`M3` ✅, `A4` ✅)* | `M3` (`0eddb1c`) dan `A4` (`b8ac02d`, 74/74 tes) sudah merge. Menunggu PR `M4` (Malik) dan follow up mendesak `S3` → `S4` (Shilah) agar seluruh 6 halaman selesai sebelum uji/deploy 29 Des. |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M4`** `🟡 SIAP DIKERJAKAN` *(`M3` ✅)* | `git pull origin main`, bangun `TrackDetailPage`, `StepChecklist`, `ClaimPanel` (pakai `<CostCalculator />` & `<VisaStamp />`), dan sambungkan `<DossierPage />` pada `/dossier` di `src/App.tsx` (`feat/malik-m4-track-detail`). |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🟡 SIAP DIKERJAKAN` *(`S2` ✅ — prioritas mendesak)* | `git pull origin main`, bangun `CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, dan `HomePage.tsx` (komponen `<OpportunityMap />` sudah tersedia di `main`; jangan edit `src/App.tsx`). |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H3` & `H4`** `🔵 SEDANG DIKERJAKAN` *(`S3` & `M4` `🔴 REVISI`)* | PR #11 (`S3`, 79/79 tes) & PR #12 (`M4`, 77/77 tes) sudah di-review lokal dan diminta revisi cepat. Siap ACC & merge segera setelah push revisi agar `H3` tuntas dan `S4` terbuka hari ini. |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M4`** `🔴 REVISI` *(PR #12)* | Perbaiki 2 poin cepat di `feat/malik-m4-track-detail`: tambah `focus-within:outline` pada `<label>` di `StepChecklist.tsx` dan hapus 1 baris kosong di tabel `docs/AI_USAGE.md`. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🔴 REVISI` *(PR #11)* | Perbaiki 4 poin cepat di `feat/shilah-s3-home-culture`: ganti `text-teal-dark`/`text-amber-dark` → `text-teal-ink`/`text-amber-ink`, tambah prop `countryCode?` di `CultureCoach` & `PhraseList` + 1 tes, merge `main` & pasang `<OpportunityMap />` di `HomePage.tsx`, tambah `flex-wrap` di `DailyPhrase.tsx`. |
 | **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `✅ DISETUJUI HAMMAD` *(tunggu `M4` & `S4` untuk `A5`)* | `A1–A4` tuntas (`b8ac02d`, 74/74 tes). `A5` (polishing + uji lintas browser `docs/TEST_REPORT.md`) dibuka begitu `M4` & `S4` masuk `main`. |
 
 ---
