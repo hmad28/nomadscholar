@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../App';
+import { AppProvider } from '../../context/AppContext';
 import { Badge, Button, Card, Modal, ProgressBar, Toast } from './index';
 
 afterEach(() => {
@@ -143,23 +144,27 @@ describe('UI primitives (M1)', () => {
   });
 });
 
-describe('App routing shell (M1)', () => {
+describe('App routing shell', () => {
   it('renders dynamic /tracks/:id route and fallback 404 route cleanly', () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={['/tracks/tech-jp-budget']}>
-        <App />
+        <AppProvider>
+          <App />
+        </AppProvider>
       </MemoryRouter>,
     );
 
     expect(
-      screen.getByRole('heading', { name: 'Detail Action Track' }),
+      screen.getByRole('heading', { name: 'Detail action track' }),
     ).toBeInTheDocument();
     expect(screen.getAllByText('tech-jp-budget').length).toBeGreaterThan(0);
     unmount();
 
     render(
       <MemoryRouter initialEntries={['/rute-tidak-ada']}>
-        <App />
+        <AppProvider>
+          <App />
+        </AppProvider>
       </MemoryRouter>,
     );
 

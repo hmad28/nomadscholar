@@ -21,6 +21,7 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 26 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #5 (`S2`), ACC & merge, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 | 26 Des 2026 | Alghifary | Antigravity (Gemini) | Menyusun `storage.ts` tervalidasi, `AppContext.tsx`, hook `useApp.ts`, serta unit test Vitest untuk state, idempotensi `completeTrack`, dan i18n (tugas A2) | `src/utils/storage.ts`, `src/utils/storage.test.ts`, `src/context/AppContext.tsx`, `src/context/AppContext.test.tsx`, `src/hooks/useApp.ts`, `docs/AI_USAGE.md` |
 | 28 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #6 (`A2`), ACC & merge, buka paralel `M2` + `S3` + `A3`, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
+| 28 Des 2026 | Malik Ibrahim | Antigravity (Gemini) + skill `frontend-expert`, `anti-slop` | Implementasi layout global (`Navbar`, `MobileNav`, `Footer`, `SkipLink`, `LanguageToggle`), `NotFoundPage`, integrasi `AppProvider` + `useApp()`, dan unit test layout `M2` | `src/components/layout/**`, `src/pages/NotFoundPage.tsx`, `src/main.tsx`, `src/App.tsx`, `src/components/ui/ui.test.tsx`, `docs/AI_USAGE.md` |
 
 ## Aturan pencatatan
 
