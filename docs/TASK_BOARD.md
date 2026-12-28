@@ -40,9 +40,9 @@ flowchart TD
 |---|---|---|---|---|
 | **Tahap 0: Mulai** · 21 Des | **`H0`** `✅ DISETUJUI HAMMAD` — Dokumen 00–10, workflow, papan tugas, AGENTS.md | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
 | **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `✅ DISETUJUI HAMMAD` — Tahap 1 tuntas (`main` terproteksi, 4 collaborator, `M1`/`A1`/`S1` ✅) | **`M1`** `✅ DISETUJUI HAMMAD` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `✅ DISETUJUI HAMMAD` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` (PR #4) | **`A1`** `✅ DISETUJUI HAMMAD` — `types/` (PR #1) + `utils/` & unit test (PR #3) |
-| **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `🔵 SEDANG DIKERJAKAN` — `S2` ✅, `A2` ✅ (PR #6); tunggu `M2` untuk tutup Tahap 2 | **`M2`** `🟡 SIAP DIKERJAKAN` — Navbar, MobileNav, Footer, toggle bahasa, pasang `<AppProvider>` | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
-| **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `🔒 TERKUNCI` — ACC Tahap 3, uji alur filter | **`M3`** `🔒 TERKUNCI` — `OpportunityMap` + halaman Explore *(menunggu `M2`)* | **`S3`** `🟡 SIAP DIKERJAKAN` — `CultureCoach` + halaman Beranda *(dibuka paralel 28 Des)* | **`A3`** `🟡 SIAP DIKERJAKAN` — `CostCalculator` + halaman Study Squad *(dibuka paralel 28 Des)* |
-| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔒 TERKUNCI` — ACC Tahap 4, **cek pendaftaran lomba terverifikasi** | **`M4`** `🔒 TERKUNCI` — Detail Action Track + ClaimPanel | **`S4`** `🔒 TERKUNCI` — Onboarding profil + Tentang YEN | **`A4`** `🔒 TERKUNCI` — Scholar Dossier + Visa Stamp + Readiness Ring |
+| **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
+| **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `🔵 SEDANG DIKERJAKAN` — `A3` ✅ (PR #8); tunggu `M3` & `S3` | **`M3`** `🟡 SIAP DIKERJAKAN` — `OpportunityMap` + Explore + pasang `/squads` | **`S3`** `🟡 SIAP DIKERJAKAN` — `CultureCoach` + halaman Beranda | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
+| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔒 TERKUNCI` — ACC Tahap 4, **cek pendaftaran lomba terverifikasi** | **`M4`** `🔒 TERKUNCI` — Detail Action Track + ClaimPanel | **`S4`** `🔒 TERKUNCI` — Onboarding profil + Tentang YEN | **`A4`** `🟡 SIAP DIKERJAKAN` — Scholar Dossier + Visa Stamp + Readiness Ring *(dibuka 28 Des pasca `A3` ✅)* |
 | **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔒 TERKUNCI` — ACC rilis, demo end-to-end di live URL | **`M5`** `🔒 TERKUNCI` — Polishing + deploy Vercel + README | **`S5`** `🔒 TERKUNCI` — Polishing + audit copy ID/EN + screenshot | **`A5`** `🔒 TERKUNCI` — Polishing + uji lintas browser + `TEST_REPORT.md` |
 | **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
 
@@ -66,12 +66,12 @@ flowchart TD
   - [x] 3. Review PR `M1`, `S1`, `A1` memakai checklist ACC masing-masing. Pastikan `S1` (data) lolos typecheck terhadap `types` dari `A1` *(`M1` ✅ PR #2; `A1` ✅ PR #1 + PR #3; `S1` ✅ PR #4)*.
   - [x] 4. Merge urutan: `A1` (`types/` ✅ `88891eb`) → `M1` (✅ `8b63f20`) → `A1` (`utils/` + test ✅ `127bd4a`) → `S1` (✅ `8c7e0bd`).
 
-### Tugas `H2` — ACC Tahap 2 & Cek Kontrak
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-25 pasca `H1` tuntas)* · **Membuka kunci:** `M3`, `S3`, `A3`
-- **Langkah:** pastikan semua teks UI lewat `t()`, toggle bahasa tidak reload, `localStorage` rusak tidak bikin crash (uji manual: isi key dengan teks acak lalu refresh).
+### Tugas `H2` — ACC Tahap 2 & Cek Kontrak *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28) · **Membuka kunci:** `M3`, `S3`, `A3` → **sudah dibuka** *(`S2` PR #5 `99ca654`, `A2` PR #6 `66cf09e`, `M2` PR #7 `6b6c97b`)*
+- **Langkah:** pastikan semua teks UI lewat `t()`/`L()`, toggle bahasa tidak reload, `localStorage` rusak tidak bikin crash (teruji di `storage.test.ts`, `AppContext.test.tsx`, `layout.test.tsx`).
 
 ### Tugas `H3` — ACC Tahap 3
-- **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M4`, `S4`, `A4`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-28 pasca `H2` selesai; `A3` ✅ PR #8 `e427f91`, menunggu `M3` & `S3`)* · **Membuka kunci:** `M4`, `S4`, `A4` *(`A4` sudah dibuka paralel pasca `A3` ✅)*
 - **Langkah:** klik negara di peta Beranda → Explore terfilter; kombinasi filter + search; gabung/keluar squad; kalkulator menghitung benar.
 
 ### Tugas `H4` — ACC Tahap 4 & Pendaftaran Lomba
@@ -114,10 +114,10 @@ flowchart TD
   - [x] Komponen `ui/` bisa dipakai dengan keyboard, fokus terlihat *(termasuk fix ref fokus `Modal` & timer `Toast` di `dd71311`)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(8/8 tes di `ui.test.tsx`)*
 
-### Tugas `M2` — Layout Global, Toggle Bahasa & Routing
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-28 pasca `A2` ACC; pasang `<AppProvider>` di `src/main.tsx`)*
-- **Branch:** `feat/malik-m2-layout`
-- **File:** `src/components/layout/**` (`Navbar`, `MobileNav`, `Footer`, `SkipLink`, `LanguageToggle`), `src/main.tsx`, `src/App.tsx`, `src/pages/NotFoundPage.tsx`
+### Tugas `M2` — Layout Global, Toggle Bahasa & Routing *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28, PR #7 `6b6c97b`)
+- **Branch:** `feat/malik-m2-layout` *(merged & deleted)*
+- **File:** `src/components/layout/**` (`Navbar`, `MobileNav`, `Footer`, `SkipLink`, `LanguageToggle`, `layout.test.tsx`), `src/main.tsx`, `src/App.tsx`, `src/pages/NotFoundPage.tsx`
 - **Langkah konkret:**
   1. Navbar: logo NomadScholar, menu 5 halaman, toggle `ID | EN` (memanggil `setLanguage` dari `useApp()`), XP mini.
   2. MobileNav (<768px): bottom nav 5 ikon `lucide-react`, `aria-current="page"` untuk halaman aktif. Navbar desktop dan MobileNav tidak boleh dua-duanya masuk urutan Tab.
@@ -125,12 +125,12 @@ flowchart TD
   4. Halaman 404 ramah + tombol kembali.
 - **Bukti setor:** video/GIF pendek ganti bahasa tanpa reload + navigasi keyboard.
 - **Checklist ACC Hammad:**
-  - [ ] Semua label navigasi berganti bahasa tanpa reload
-  - [ ] Nol scroll horizontal di 360px
-  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+  - [x] Semua label navigasi berganti bahasa tanpa reload *(teruji di `layout.test.tsx`, termasuk toast bahasa terbaru di `07d19bd`)*
+  - [x] Nol scroll horizontal di 360px *(spacing mobile `Navbar` dirapatkan di `07d19bd`)*
+  - [x] `typecheck`, `lint`, `test`, `build` lulus *(9 file, 53/53 tes lulus)*
 
 ### Tugas `M3` — Peta Peluang Interaktif & Halaman Explore
-- **Status:** `🔒 TERKUNCI` *(menunggu `M2`, `S2`, `A2`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-28 pasca `M2` & `H2` ACC; sekalian pasang `<SquadsPage />` pada rute `/squads` di `src/App.tsx` sesuai handoff PR #8)*
 - **Branch:** `feat/malik-m3-explore`
 - **File:** `src/components/explore/**` (`OpportunityMap`, `CountryPills`, `FilterBar`, `OpportunityCard`, `TrackCard`), `src/pages/ExplorePage.tsx`
 - **Langkah konkret:**
@@ -222,7 +222,7 @@ flowchart TD
   - [x] `typecheck`, `lint`, `build` lulus *(38/38 tes lulus di lokal)*
 
 ### Tugas `S3` — Culture Coach & Halaman Beranda
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka paralel 2026-12-28 pasca `S2` & `A2` ACC; jangan edit `src/App.tsx`—routing & `<OpportunityMap>` dipasang Malik pasca `M2`/`M3`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(seluruh prasyarat `S2`, `A2`, `M2` sudah masuk `main`; jangan edit `src/App.tsx`—routing & `<OpportunityMap>` dipasang Malik saat `M3`)*
 - **Branch:** `feat/shilah-s3-home-culture`
 - **File:** `src/components/culture/**` (`CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`), `src/pages/HomePage.tsx`
 - **Langkah konkret:**
@@ -304,21 +304,21 @@ flowchart TD
   - [x] Ganti bahasa tanpa reload *(sinkron `document.documentElement.lang`, `t()`, `L()`)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(8 file, 49/49 tes lulus)*
 
-### Tugas `A3` — Kalkulator Biaya Hidup & Halaman Study Squad
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka paralel 2026-12-28 pasca `A2` ACC; jangan edit `src/App.tsx`—routing dipasang Malik di `M2`/`M3`)*
-- **Branch:** `feat/alghifary-a3-calculator-squads`
-- **File:** `src/components/track/CostCalculator.tsx`, `src/components/squad/**` (`SquadPodium`, `SquadRow`), `src/pages/SquadsPage.tsx`
+### Tugas `A3` — Kalkulator Biaya Hidup & Halaman Study Squad *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28, PR #8 `e427f91`)
+- **Branch:** `feat/alghifary-a3-calculator-squads` *(merged & deleted)*
+- **File:** `src/components/track/CostCalculator.tsx`, `src/components/track/CostCalculator.test.tsx`, `src/components/squad/**` (`SquadPodium`, `SquadRow`), `src/pages/SquadsPage.tsx`, `src/pages/SquadsPage.test.tsx`
 - **Langkah konkret:**
   1. `CostCalculator`: pilih negara (default dari track), gaya hidup (hemat 0.8 / normal 1 / nyaman 1.3), lama tinggal (1–24 bulan), tunjangan per bulan. Hasil: rincian per pos + bar, total IDR, sisa/kurang (warna + teks). Hasil di `aria-live`. Label "estimasi contoh".
   2. `SquadsPage`: podium top 3, tabel peringkat (nama, sekolah, target peluang, anggota, XP), tombol Gabung/Keluar, badge *Squad Kamu*, toast saat bergabung. Tanpa profil: ajakan isi profil.
 - **Checklist ACC Hammad:**
-  - [ ] Input kosong/negatif tidak bikin NaN
-  - [ ] XP pengguna masuk ke squad yang diikuti dan urutan berubah
-  - [ ] Tabel jadi kartu yang rapi di 360px
-  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+  - [x] Input kosong/negatif tidak bikin NaN *(teruji di `CostCalculator.test.tsx`)*
+  - [x] XP pengguna masuk ke squad yang diikuti dan urutan berubah *(teruji di `SquadsPage.test.tsx`)*
+  - [x] Tabel jadi kartu yang rapi di 360px *(kartu bertumpuk mobile → `lg:grid` desktop)*
+  - [x] `typecheck`, `lint`, `test`, `build` lulus *(gabungan `main`: 11 file, 60/60 tes lulus)*
 
 ### Tugas `A4` — Scholar Dossier, Visa Stamp & Readiness Ring
-- **Status:** `🔒 TERKUNCI` *(menunggu `A3`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-28 pasca `A3` ACC; jangan edit `src/App.tsx`—routing `/dossier` dipasang Malik)*
 - **Branch:** `feat/alghifary-a4-dossier`
 - **File:** `src/components/dossier/**` (`DossierCard`, `VisaStamp`, `ReadinessRing`, `GlobalChecklist`), `src/pages/DossierPage.tsx`
 - **Langkah konkret:**

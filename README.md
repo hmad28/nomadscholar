@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** Tahap 1 (`M1`, `A1`, `S1`), `S2` (PR #5), dan **`A2` (PR #6: `storage.ts` tervalidasi + `AppContext` + `useApp()` + `t()`, 49/49 tes lulus)** sudah masuk `main`. Untuk mengejar tenggat 30 Des, 3 tugas dibuka paralel di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M2`** layout global & `<AppProvider>` (Malik), **`S3`** `CultureCoach` & `HomePage` (Shilah), dan **`A3`** `CostCalculator` & `SquadsPage` (Alghifary).
+> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** **Tahap 1 (`H1`/`M1`/`A1`/`S1`) dan Tahap 2 (`H2`/`M2`/`S2`/`A2`) tuntas penuh**, ditambah **`A3` (PR #8: `CostCalculator` + `SquadsPage`)** sudah masuk `main` (**11 file, 60/60 tes lulus**). Tugas aktif paralel di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M3`** `OpportunityMap` & `ExplorePage` + sambung `/squads` (Malik), **`S3`** `CultureCoach` & `HomePage` (Shilah), dan **`A4`** `Scholar Dossier`, `VisaStamp`, `ReadinessRing` (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint paralel Tahap 2–3 · `M1`/`A1`/`S1`/`S2`/`A2` ✅ (49/49 tes) · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 3–4 · `H1`/`H2` ✅ · `M1–M2`, `S1–S2`, `A1–A3` ✅ (60/60 tes) · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H2`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅, `S2` ✅, `A2` ✅)* | `A2` sudah merge (`66cf09e`, 49/49 tes). Review cepat PR `M2` untuk menutup `H2` & membuka `M3`, sekaligus siaga review paralel `S3` & `A3` (sisa 2 hari ke 30 Des). |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M2`** `🟡 SIAP DIKERJAKAN` *(`M1` ✅)* | `git pull origin main`, pasang `<AppProvider>` di `src/main.tsx`, bangun `Navbar`, `MobileNav`, `Footer`, `SkipLink`, `LanguageToggle`, `NotFoundPage` di `feat/malik-m2-layout`. |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🟡 SIAP DIKERJAKAN` *(`S2` ✅ — paralel)* | `git pull origin main`, bangun `CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, dan `HomePage.tsx` memakai `useApp()` (jangan edit `src/App.tsx`; slot peta dipasang pasca `M3`). |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A3`** `🟡 SIAP DIKERJAKAN` *(`A2` ✅ — paralel)* | `AppContext` & `storage.ts` sudah merge (`66cf09e`). Lanjut `feat/alghifary-a3-calculator-squads`: `CostCalculator`, `SquadPodium`, `SquadRow`, `SquadsPage.tsx` (jangan edit `src/App.tsx`). |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H3`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅, `H2` ✅, `A3` ✅)* | Tahap 2 tuntas (`M2` PR #7 `6b6c97b`) dan `A3` (PR #8 `e427f91`, 60/60 tes) sudah merge. Menunggu & review `M3`, `S3`, dan `A4` secara paralel (sisa 2 hari ke 30 Des). |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M3`** `🟡 SIAP DIKERJAKAN` *(`M2` ✅)* | `git pull origin main`, bangun `OpportunityMap`, `CountryPills`, `FilterBar`, `OpportunityCard`, `TrackCard`, `ExplorePage.tsx`, dan pasang `<SquadsPage />` pada rute `/squads` di `src/App.tsx` (`feat/malik-m3-explore`). |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🟡 SIAP DIKERJAKAN` *(`S2` ✅ — semua prasyarat siap)* | `git pull origin main`, bangun `CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, dan `HomePage.tsx` memakai `useApp()` (`feat/shilah-s3-home-culture`; jangan edit `src/App.tsx`). |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `🟡 SIAP DIKERJAKAN` *(`A3` ✅)* | `CostCalculator` & `SquadsPage` sudah merge (`e427f91`). Lanjut `feat/alghifary-a4-dossier`: `DossierCard`, `VisaStamp`, `ReadinessRing`, `GlobalChecklist`, `DossierPage.tsx` (jangan edit `src/App.tsx`). |
 
 ---
 

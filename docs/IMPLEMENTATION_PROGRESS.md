@@ -186,6 +186,62 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `M2` — Layout Global, Toggle Bahasa & Routing (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-28
+- **Pemilik:** Malik Ibrahim
+- **PR / Commit:** #7 (`6b6c97b`, memuat `31e9ac7` + revisi `07d19bd`)
+
+### Perubahan yang Diterapkan
+1. **Root state & layout global:** `<AppProvider>` dipasang di `src/main.tsx`; komponen `Navbar`, `MobileNav`, `Footer` (dengan modal Ringkasan Pengurus contoh), `SkipLink`, `LanguageToggle` (`ID | EN`, `aria-pressed`), dan `NotFoundPage` terhubung ke `useApp()`.
+2. **Perbaikan review (`07d19bd`):** `toastKey` memperbaiki toast ganti bahasa agar tampil dalam bahasa terbaru; satuan `weeklyGrowth` modal Footer diubah menjadi `{t('common.xp')}`; spacing `Navbar` mobile dirapatkan untuk viewport 360px; urutan `docs/AI_USAGE.md` dirapikan.
+3. **Unit/integration test:** 4 tes baru di `src/components/layout/layout.test.tsx` (ganti bahasa tanpa reload + toast, eksklusivitas Tab `Navbar`/`MobileNav`, `SkipLink`, modal Footer, 404 dwibahasa).
+
+### Hasil Verifikasi Nyata (`M2`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (1 warning pre-existing di `AppContext.tsx`) |
+| `npm test` | **LULUS** | 9 file, 53/53 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 101.45 kB gzip, CSS 4.46 kB gzip |
+
+---
+
+## Tugas `H2` — ACC Tahap 2 & Cek Kontrak (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-28
+- **Pemilik:** Hammad (Tech Lead / Pengawas)
+- **Hasil:** Seluruh Tahap 2 (`S2` PR #5 `99ca654`, `A2` PR #6 `66cf09e`, `M2` PR #7 `6b6c97b`) terverifikasi & merge ke `main`. Memulai `H3` dan membuka `M3` (melengkapi `S3` & `A3` yang sudah aktif paralel).
+
+---
+
+## Tugas `A3` — Kalkulator Biaya Hidup & Halaman Study Squad (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-28
+- **Pemilik:** Alghifary
+- **PR / Commit:** #8 (`e427f91`, memuat `b30100f` + resolusi merge 1 baris `docs/AI_USAGE.md`)
+
+### Perubahan yang Diterapkan
+1. **Kalkulator Biaya Hidup (`src/components/track/CostCalculator.tsx`):** pilihan negara (default non-ID `JP` atau prop `defaultCountryId`), 3 gaya hidup (`0.8×`/`1×`/`1.3×`, `aria-pressed`), sanitasi input kosong/non-angka/negatif nol `NaN`, rincian + bar visual, total IDR, status surplus/seimbang/kurang (warna + ikon + teks), `aria-live="polite"`, dan label `Estimasi contoh`.
+2. **Study Squad (`src/components/squad/SquadPodium.tsx`, `SquadRow.tsx`, `src/pages/SquadsPage.tsx`):** podium top 3 semantik (`<ol>` #1–#3), baris peringkat responsif (kartu 360px → grid desktop), XP pengguna masuk ke ranking squad, badge `Squad kamu`, toast `aria-live`, dan kartu ajakan profil saat `profile === null`.
+3. **Unit/component test:** 7 tes baru (`CostCalculator.test.tsx` 5 tes, `SquadsPage.test.tsx` 2 tes).
+
+### Hasil Verifikasi Nyata (`A3`, gabungan di `main` pasca `M2`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (1 warning pre-existing di `AppContext.tsx`) |
+| `npm test` | **LULUS** | 11 file, 60/60 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 101.45 kB gzip, CSS 5.07 kB gzip |
+
+### Keterbatasan yang Diketahui
+- `<SquadsPage />` belum disambungkan ke rute `/squads` di `src/App.tsx` (handoff ke Malik di `M3`), dan `<CostCalculator />` dipasang di Detail Track saat `M4`.
+- `A4` dibuka (`🟡 SIAP DIKERJAKAN`) untuk Alghifary pasca `A3` ACC.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
