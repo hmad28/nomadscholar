@@ -242,6 +242,54 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `M3` — Peta Peluang Interaktif & Halaman Explore (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-28
+- **Pemilik:** Malik Ibrahim
+- **PR / Commit:** #9 (`0eddb1c`, memuat `44e0931`)
+
+### Perubahan yang Diterapkan
+1. **Peta & filter Explore (`src/components/explore/*`, `src/pages/ExplorePage.tsx`):** `OpportunityMap` (SVG ringan, 4 pin persen `mapPosition`, preview biaya hidup via `livingCost()`/`formatRupiah()`, daftar tombol keyboard), `CountryPills`, `FilterBar` (search + 3 filter `aria-pressed` + reset), `OpportunityCard` (progress + `toggleBookmark`), `TrackCard` (dots 1–3, *Cocok untukmu* / *Track selesai*, link `/tracks/:id`), dan `ExplorePage` (`?country=`, grid 1/2/3 kolom, state kosong).
+2. **Integrasi rute & responsif tablet:** memasang `<ExplorePage />` di `/explore` dan `<SquadsPage />` di `/squads` pada `src/App.tsx` (handoff PR #8), serta menyesuaikan breakpoint `Navbar`/`MobileNav` ke `lg` (1024px) agar layar 768px bebas overflow.
+3. **Unit/integration test:** 5 tes baru di `src/components/explore/explore.test.tsx`.
+
+### Hasil Verifikasi Nyata (`M3`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (1 warning pre-existing di `AppContext.tsx`) |
+| `npm test` | **LULUS** | 12 file, 65/65 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 109.49 kB gzip, CSS 5.47 kB gzip |
+
+---
+
+## Tugas `A4` — Scholar Dossier, Visa Stamp & Readiness Ring (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-28
+- **Pemilik:** Alghifary
+- **PR / Commit:** #10 (`b8ac02d`, memuat `823a3dd` + resolusi merge 1 baris `docs/AI_USAGE.md`)
+
+### Perubahan yang Diterapkan
+1. **Komponen Dossier (`src/components/dossier/*`):** `VisaStamp` (cap bulat warna kategori, tilt deterministik ±6° via `getStampTilt`, siluet putus-putus terkunci + ikon `Lock` + teks status, animasi 2.2→1 ~500ms mati saat `prefers-reduced-motion`), `DossierCard` (inisial, rank, XP, progress `nextRank`, nomor dossier mono deterministik `buildDossierNumber`), `ReadinessRing` (`role="progressbar"` SVG), dan `GlobalChecklist` (6 dokumen global).
+2. **Halaman Dossier (`src/pages/DossierPage.tsx`):** kartu ajakan profil inline saat `profile === null`, `DossierCard`, `ReadinessRing` global & bookmark (empty state → `/explore`), progress bar 3 kategori, grid 12 stempel 2→6 kolom ke `/tracks/:id`, `GlobalChecklist`, serta tombol reset data dengan Modal konfirmasi + Toast.
+3. **Unit/component test:** 9 tes baru (`VisaStamp.test.tsx` 4 tes, `DossierPage.test.tsx` 5 tes).
+
+### Hasil Verifikasi Nyata (`A4`, gabungan di `main` pasca `M3`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning non-blocking `react-refresh/only-export-components`) |
+| `npm test` | **LULUS** | 14 file, 74/74 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 109.49 kB gzip, CSS 5.97 kB gzip |
+
+### Keterbatasan yang Diketahui
+- `<DossierPage />` disambungkan ke rute `/dossier` di `src/App.tsx` oleh Malik di `M4`.
+- `A5` masih `🔒 TERKUNCI` menunggu `M4` dan `S4` selesai agar uji lintas browser mencakup seluruh 6 halaman.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** **Tahap 1 (`H1`/`M1`/`A1`/`S1`) dan Tahap 2 (`H2`/`M2`/`S2`/`A2`) tuntas penuh**, ditambah **`A3` (PR #8: `CostCalculator` + `SquadsPage`)** sudah masuk `main` (**11 file, 60/60 tes lulus**). Tugas aktif paralel di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M3`** `OpportunityMap` & `ExplorePage` + sambung `/squads` (Malik), **`S3`** `CultureCoach` & `HomePage` (Shilah), dan **`A4`** `Scholar Dossier`, `VisaStamp`, `ReadinessRing` (Alghifary).
+> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** Tahap 1 (`H1`), Tahap 2 (`H2`), **`M3` (PR #9: `OpportunityMap` + `ExplorePage` + `/squads`)**, **`A3` (PR #8)**, dan **`A4` (PR #10: `DossierPage`, `VisaStamp`, `ReadinessRing`, `GlobalChecklist`)** sudah masuk `main` (**14 file, 74/74 tes lulus**). Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M4`** Detail Track + pasang `/dossier` (Malik), **`S3`** `CultureCoach` & `HomePage` (Shilah — **prioritas mendesak**), dan `A5` menunggu `M4` + `S4` (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 3–4 · `H1`/`H2` ✅ · `M1–M2`, `S1–S2`, `A1–A3` ✅ (60/60 tes) · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 3–4 · `M1–M3`, `S1–S2`, `A1–A4` ✅ (74/74 tes) · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H3`** `🔵 SEDANG DIKERJAKAN` *(`H1` ✅, `H2` ✅, `A3` ✅)* | Tahap 2 tuntas (`M2` PR #7 `6b6c97b`) dan `A3` (PR #8 `e427f91`, 60/60 tes) sudah merge. Menunggu & review `M3`, `S3`, dan `A4` secara paralel (sisa 2 hari ke 30 Des). |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M3`** `🟡 SIAP DIKERJAKAN` *(`M2` ✅)* | `git pull origin main`, bangun `OpportunityMap`, `CountryPills`, `FilterBar`, `OpportunityCard`, `TrackCard`, `ExplorePage.tsx`, dan pasang `<SquadsPage />` pada rute `/squads` di `src/App.tsx` (`feat/malik-m3-explore`). |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🟡 SIAP DIKERJAKAN` *(`S2` ✅ — semua prasyarat siap)* | `git pull origin main`, bangun `CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, dan `HomePage.tsx` memakai `useApp()` (`feat/shilah-s3-home-culture`; jangan edit `src/App.tsx`). |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `🟡 SIAP DIKERJAKAN` *(`A3` ✅)* | `CostCalculator` & `SquadsPage` sudah merge (`e427f91`). Lanjut `feat/alghifary-a4-dossier`: `DossierCard`, `VisaStamp`, `ReadinessRing`, `GlobalChecklist`, `DossierPage.tsx` (jangan edit `src/App.tsx`). |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H3` & `H4`** `🔵 SEDANG DIKERJAKAN` *(`M3` ✅, `A4` ✅)* | `M3` (`0eddb1c`) dan `A4` (`b8ac02d`, 74/74 tes) sudah merge. Menunggu PR `M4` (Malik) dan follow up mendesak `S3` → `S4` (Shilah) agar seluruh 6 halaman selesai sebelum uji/deploy 29 Des. |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M4`** `🟡 SIAP DIKERJAKAN` *(`M3` ✅)* | `git pull origin main`, bangun `TrackDetailPage`, `StepChecklist`, `ClaimPanel` (pakai `<CostCalculator />` & `<VisaStamp />`), dan sambungkan `<DossierPage />` pada `/dossier` di `src/App.tsx` (`feat/malik-m4-track-detail`). |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🟡 SIAP DIKERJAKAN` *(`S2` ✅ — prioritas mendesak)* | `git pull origin main`, bangun `CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, dan `HomePage.tsx` (komponen `<OpportunityMap />` sudah tersedia di `main`; jangan edit `src/App.tsx`). |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `✅ DISETUJUI HAMMAD` *(tunggu `M4` & `S4` untuk `A5`)* | `A1–A4` tuntas (`b8ac02d`, 74/74 tes). `A5` (polishing + uji lintas browser `docs/TEST_REPORT.md`) dibuka begitu `M4` & `S4` masuk `main`. |
 
 ---
 
