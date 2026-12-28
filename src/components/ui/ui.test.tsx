@@ -155,9 +155,8 @@ describe('App routing shell', () => {
     );
 
     expect(
-      screen.getByRole('heading', { name: 'Detail action track' }),
+      screen.getByRole('heading', { name: 'Simulasi Biaya Hidup Tokyo' }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText('tech-jp-budget').length).toBeGreaterThan(0);
     unmount();
 
     render(

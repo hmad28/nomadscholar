@@ -28,6 +28,8 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 28 Des 2026 | Alghifary | Antigravity (Gemini) | Mengimplementasikan `VisaStamp` (sudut miring deterministik ±6°, siluet terkunci, dukungan `prefers-reduced-motion`), `DossierCard`, `ReadinessRing`, `GlobalChecklist`, halaman `DossierPage` (ajakan profil, bookmark, konfirmasi hapus data), serta tes Vitest (tugas A4) | `src/components/dossier/VisaStamp.tsx`, `src/components/dossier/VisaStamp.test.tsx`, `src/components/dossier/DossierCard.tsx`, `src/components/dossier/ReadinessRing.tsx`, `src/components/dossier/GlobalChecklist.tsx`, `src/pages/DossierPage.tsx`, `src/pages/DossierPage.test.tsx`, `docs/AI_USAGE.md` |
 | 28 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Review & verifikasi lokal PR #9 (`M3`) + PR #10 (`A4`), ACC & merge gabungan (74/74 tes lulus), buka `M4`, serta sinkronkan papan tugas, log progres, `README.md`, dan `AI_USAGE.md` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 
+| 28 Des 2026 | Malik Ibrahim | Antigravity (Gemini) + skill `frontend-expert`, `anti-slop` | Implementasi `StepChecklist`, `ClaimPanel`, `TrackDetailPage` (integrasi `CostCalculator` & `VisaStamp`), wiring `/tracks/:id` & `/dossier` di `App.tsx`, serta tes Vitest `M4` | `src/components/track/StepChecklist.tsx`, `src/components/track/ClaimPanel.tsx`, `src/pages/TrackDetailPage.tsx`, `src/pages/TrackDetailPage.test.tsx`, `src/App.tsx`, `docs/AI_USAGE.md` |
+
 ## Aturan pencatatan
 
 - Catat **alat** (Claude, ChatGPT, Copilot, skill tertentu), **tujuan** (brainstorm, debugging, draf teks, review), dan **file** yang terdampak.
