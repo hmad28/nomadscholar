@@ -37,9 +37,9 @@ export function DailyPhrase() {
 
   return (
     <Card as="section" accent="language" padding="lg">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-teal-dark">
+          <p className="text-sm font-semibold text-teal-ink">
             {t('culture.today')}
           </p>
           <h3

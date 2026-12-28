@@ -2,20 +2,34 @@ import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { cultureScenarios } from '../../data/culture';
 import { useApp } from '../../hooks/useApp';
+import type { CountryCode } from '../../types';
 import { Button } from '../ui';
 import { ScenarioCard } from './ScenarioCard';
 
-export function CultureCoach() {
+export interface CultureCoachProps {
+  countryCode?: CountryCode;
+}
+
+export function CultureCoach({ countryCode }: CultureCoachProps) {
   const { t } = useApp();
   const [scenarioIndex, setScenarioIndex] = useState(0);
+  const matchingScenarios = countryCode
+    ? cultureScenarios.filter((scenario) => scenario.countryCode === countryCode)
+    : cultureScenarios;
+  const scenarios =
+    matchingScenarios.length > 0 ? matchingScenarios : cultureScenarios;
+  const currentIndex = scenarioIndex % scenarios.length;
 
   const nextScenario = () => {
-    setScenarioIndex((current) => (current + 1) % cultureScenarios.length);
+    setScenarioIndex((current) => (current + 1) % scenarios.length);
   };
 
   return (
     <section aria-label={t('home.cultureHeading')} className="space-y-4">
-      <ScenarioCard key={cultureScenarios[scenarioIndex].id} scenario={cultureScenarios[scenarioIndex]} />
+      <ScenarioCard
+        key={scenarios[currentIndex].id}
+        scenario={scenarios[currentIndex]}
+      />
       <div className="flex justify-end">
         <Button
           variant="ghost"

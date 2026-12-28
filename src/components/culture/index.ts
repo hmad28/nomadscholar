@@ -1,4 +1,4 @@
-export { CultureCoach } from './CultureCoach';
+export { CultureCoach, type CultureCoachProps } from './CultureCoach';
 export { DailyPhrase } from './DailyPhrase';
-export { PhraseList } from './PhraseList';
+export { PhraseList, type PhraseListProps } from './PhraseList';
 export { ScenarioCard } from './ScenarioCard';

@@ -60,6 +60,9 @@ describe('HomePage (S3)', () => {
     expect(
       screen.getByRole('heading', { name: 'Mulai dalam lima langkah' }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Peta peluang' }),
+    ).toBeInTheDocument();
   });
 
   it('updates visible Culture Coach copy when language changes', () => {

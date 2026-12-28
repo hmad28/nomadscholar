@@ -88,6 +88,28 @@ describe('Culture Coach components (S3)', () => {
     ).toBeInTheDocument();
   });
 
+  it('filters Culture Coach scenarios and phrases to the requested country', () => {
+    renderCulture(
+      <>
+        <CultureCoach countryCode="JP" />
+        <PhraseList countryCode="JP" />
+      </>,
+    );
+
+    expect(
+      screen.getByText(cultureScenarios[2].situation.id),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Jepang')).toBeInTheDocument();
+    expect(screen.queryByText('Indonesia')).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Coba skenario lain' }),
+    );
+    expect(
+      screen.getByText(cultureScenarios[3].situation.id),
+    ).toBeInTheDocument();
+  });
+
   it('renders localized phrases and can rotate the daily phrase', () => {
     renderCulture(
       <>

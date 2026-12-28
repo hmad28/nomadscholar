@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CultureCoach, DailyPhrase } from '../components/culture';
+import { OpportunityMap } from '../components/explore';
 import { Badge, Card } from '../components/ui';
 import { useApp } from '../hooks/useApp';
 
@@ -79,6 +80,8 @@ export function HomePage() {
           </Link>
         </div>
       </Card>
+
+      <OpportunityMap />
 
       <section aria-labelledby="problem-heading">
         <h2 id="problem-heading" className="font-heading text-2xl font-bold text-ink">

@@ -21,7 +21,7 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
 
   return (
     <Card as="section" accent="language" padding="lg">
-      <p className="text-sm font-semibold text-teal-dark">
+      <p className="text-sm font-semibold text-teal-ink">
         {scenario.countryCode}
       </p>
       <h3 className="mt-2 text-xl font-bold text-ink">
@@ -62,12 +62,12 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
         >
           {selected.correct ? (
             <CheckCircle2
-              className="h-5 w-5 shrink-0 text-teal-dark"
+              className="h-5 w-5 shrink-0 text-teal-ink"
               aria-hidden="true"
             />
           ) : (
             <XCircle
-              className="h-5 w-5 shrink-0 text-amber-dark"
+              className="h-5 w-5 shrink-0 text-amber-ink"
               aria-hidden="true"
             />
           )}

@@ -1,15 +1,23 @@
 import { countries } from '../../data/countries';
 import { useApp } from '../../hooks/useApp';
+import type { CountryCode } from '../../types';
 import { Card } from '../ui';
 
-export function PhraseList() {
+export interface PhraseListProps {
+  countryCode?: CountryCode;
+}
+
+export function PhraseList({ countryCode }: PhraseListProps) {
   const { t, L } = useApp();
+  const visibleCountries = countryCode
+    ? countries.filter((country) => country.code === countryCode)
+    : countries;
 
   return (
     <Card as="section" accent="language" padding="lg">
       <h3 className="text-lg font-bold text-ink">{t('culture.phrases')}</h3>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {countries.map((country) => (
+        {visibleCountries.map((country) => (
           <article key={country.code} className="rounded-card border border-line p-4">
             <h4 className="font-semibold text-navy">
               {L(country.name)}
