@@ -77,8 +77,8 @@ describe('Global layout, language toggle, and routing (M2)', () => {
     });
 
     expect(desktopNav.className).toContain('hidden');
-    expect(desktopNav.className).toContain('md:flex');
-    expect(mobileNav.className).toContain('md:hidden');
+    expect(desktopNav.className).toContain('lg:flex');
+    expect(mobileNav.className).toContain('lg:hidden');
 
     const activeExploreLinks = screen.getAllByRole('link', {
       name: 'Jelajahi peluang',
