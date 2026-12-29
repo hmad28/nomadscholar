@@ -56,6 +56,8 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 29 Des 2026 | Hammad (tech lead) | Claude Code | Mengganti cincin permanen bumi menjadi animasi portal incursion + pesawat berjejak + tabrakan 3 bumi berbatu (batal saat scroll/pilih negara, jeda 14 detik, 60 FPS) serta melengkapi 384 foto kampus (32 foto kampus + 25 foto kota berlabel + perbaikan Wonkwang & Hansung) | `public/gambar/kampus/**`, `src/desain/data/negara.ts`, `src/desain/data/inggris.ts`, `src/desain/gaya.css`, `src/desain/globe/mesin.js`, `src/desain/globe/mesin.d.ts`, `src/desain/halaman/Beranda.tsx`, `src/desain/halaman/HalamanNegara.tsx` |
 | 29 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Verifikasi lokal penuh update portal incursion & 384 foto kampus (`typecheck` app+API, `lint`, 20 file / 113 tes lulus, `build`), sinkronisasi dokumentasi progres & status, dan push ke `main` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 
+| 29 Des 2026 | Malik Ibrahim | Antigravity (Gemini) | Menyusun draf Proposal Bab 4 (Fitur Utama & Teknologi) dan Bab 5 (Sitemap & Arsitektur) sesuai implementasi v2 di repo (tugas M6) | docs/proposal/bab-04-fitur-teknologi.md, docs/proposal/bab-05-sitemap-arsitektur.md, docs/AI_USAGE.md |
+
 ## Aturan pencatatan
 
 - Catat **alat** (Claude, ChatGPT, Copilot, skill tertentu), **tujuan** (brainstorm, debugging, draf teks, review), dan **file** yang terdampak.
