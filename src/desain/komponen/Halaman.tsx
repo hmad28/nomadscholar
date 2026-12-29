@@ -1,9 +1,19 @@
 import type { ReactNode } from 'react';
 import { JUDUL, LEBAR } from './gayaTulisan';
-import { Nav } from './Nav';
+import { Nav, type NamaHalaman } from './Nav';
 
 /** Kerangka halaman tulisan: navigasi, kepala, lalu isi. */
-export function Halaman({ judul, ket, children }: { judul: string; ket: string; children: ReactNode }) {
+export function Halaman({
+  judul,
+  ket,
+  aktif = '',
+  children,
+}: {
+  judul: string;
+  ket: string;
+  aktif?: NamaHalaman;
+  children: ReactNode;
+}) {
   return (
     <div
       style={{
@@ -16,7 +26,7 @@ export function Halaman({ judul, ket, children }: { judul: string; ket: string; 
       }}
     >
       <div style={{ position: 'sticky', top: 0, zIndex: 5 }}>
-        <Nav active="" />
+        <Nav active={aktif} />
       </div>
       <section className="kepala" style={{ background: '#3A0F2D', color: '#FFFFFF' }}>
         <div

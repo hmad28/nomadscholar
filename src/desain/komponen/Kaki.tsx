@@ -13,6 +13,7 @@ const KOTA = [
 ];
 const JELAJAH = [
   ['/explore', 'Negara'],
+  ['/biaya', 'Kalkulator'],
   ['/checklist', 'Checklist'],
   ['/komunitas', 'Komunitas'],
   ['/squads', 'Tim belajar'],

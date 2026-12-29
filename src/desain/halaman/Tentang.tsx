@@ -23,8 +23,9 @@ const MASALAH = [
 ];
 const FITUR = [
   ['Pilih negara', 'Beasiswa, kampus, biaya hidup, syarat, dan cara daftar', '/explore', 'Negara'],
+  ['Hitung biaya', 'Perkiraan biaya hidup, cukup atau kurang', '/biaya', 'Kalkulator'],
   ['Kerjakan persiapan', '16 langkah, urut dari sekarang sampai berangkat', '/checklist', 'Checklist'],
-  ['Simpan perkembangan', 'Negara fokus, dokumen, dan stempel', '/dossier', 'Paspor saya'],
+  ['Simpan perkembangan', 'Negara target, dokumen, dan stempel', '/dossier', 'Paspor saya'],
   ['Ngobrol', 'Tanya jawab dan berbagi pengalaman', '/komunitas', 'Komunitas'],
   ['Kerja bareng', 'Kumpulkan poin bersama teman', '/squads', 'Tim belajar'],
 ];

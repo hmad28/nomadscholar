@@ -128,6 +128,9 @@ export function Paspor() {
               {tr('Paspor saya')}
             </h1>
             <p style={{ margin: '12px 0 0', maxWidth: '620px', fontSize: '20px', color: '#F7E4EE' }}>{v.siapa}</p>
+            <button type="button" className="taut terang" onClick={() => ubah(() => ({ masuk: false }))}>
+              {tr('Keluar dari akun')}
+            </button>
           </div>
           <div style={{ display: 'flex', gap: '48px' }}>
             <div>
@@ -193,7 +196,7 @@ export function Paspor() {
                 lineHeight: '1.1',
               }}
             >
-              {tr('Negara fokusmu')}
+              {tr('Negara targetmu')}
             </h2>
             <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
               {tr('Pilih sampai tiga. Daftar dokumen di bawah ikut menyesuaikan.')}
@@ -219,7 +222,7 @@ export function Paspor() {
         {v.buka && (
           <div
             role="group"
-            aria-label={tr('Ubah negara fokus')}
+            aria-label={tr('Ubah negara target')}
             style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}
           >
             {v.semua.map((n, i) => (
@@ -292,7 +295,7 @@ export function Paspor() {
         </div>
         {v.kosong && (
           <p style={{ margin: 0, fontSize: '19px' }}>
-            {tr('Belum ada negara fokus. Tekan Ubah negara, lalu pilih satu dulu.')}
+            {tr('Belum ada negara target. Tekan Ubah negara, lalu pilih satu dulu.')}
           </p>
         )}
       </section>

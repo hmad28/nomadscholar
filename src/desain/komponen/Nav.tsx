@@ -3,17 +3,18 @@ import { useState } from 'react';
 import { ubah, useRencana } from '../rencana';
 import { useBahasa } from '../bahasa';
 
-type Halaman = '' | 'beranda' | 'negara' | 'checklist' | 'komunitas' | 'tim' | 'paspor';
+export type NamaHalaman = '' | 'beranda' | 'negara' | 'biaya' | 'checklist' | 'komunitas' | 'tim' | 'paspor';
 
-export function Nav({ active, clear = false }: { active: Halaman; clear?: boolean }) {
+export function Nav({ active, clear = false }: { active: NamaHalaman; clear?: boolean }) {
   const { tr, bahasa } = useBahasa();
   const [open, setOpen] = useState(false);
   const { masuk, akun } = useRencana();
-  const kini = (h: Halaman) => (active === h ? ('page' as const) : undefined);
+  const kini = (h: NamaHalaman) => (active === h ? ('page' as const) : undefined);
   const paspor = active === 'paspor';
   const v = {
     c: {
       negara: kini('negara'),
+      biaya: kini('biaya'),
       checklist: kini('checklist'),
       komunitas: kini('komunitas'),
       tim: kini('tim'),
@@ -85,6 +86,9 @@ export function Nav({ active, clear = false }: { active: Halaman; clear?: boolea
         <nav aria-label={tr('Utama')} className={v.nl}>
           <Link className="tautan" to="/explore" aria-current={v.c.negara}>
             {tr('Negara')}
+          </Link>
+          <Link className="tautan" to="/biaya" aria-current={v.c.biaya}>
+            {tr('Kalkulator')}
           </Link>
           <Link className="tautan" to="/checklist" aria-current={v.c.checklist}>
             {tr('Checklist')}

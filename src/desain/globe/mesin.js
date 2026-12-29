@@ -70,11 +70,37 @@ vec4 tx(sampler2D t,vec2 u){vec2 v=vec2(fract(u.x+.5)-.5,u.y);vec2 dx=dFdx(u),dx
 vec3 bump(vec3 n,vec2 u,float k){float e=1./2048.;float h=tx(topo,u).r,hx=tx(topo,u+vec2(e,0.)).r,hy=tx(topo,u+vec2(0.,e*2.)).r;
  vec3 E=normalize(cross(vec3(0.,1.,0.),n)),N=cross(n,E);return normalize(n-k*((hx-h)*E+(hy-h)*N));}
 `;
+/** Kanal kedua adalah kanal pertama yang digeser, jadi satu kali baca memberi dua lapis kedalaman. */
+function teksturDerau() {
+  const N = 256,
+    acak = new Uint8Array(N * N),
+    isi = new Uint8Array(N * N * 4);
+  let z = 7;
+  for (let i = 0; i < acak.length; i++) acak[i] = (z = (z * 16807) % 2147483647) >> 8;
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const i = (y * N + x) * 4;
+      isi[i] = acak[y * N + x];
+      isi[i + 1] = acak[((y + 17) % N) * N + ((x + 37) % N)];
+      isi[i + 3] = 255;
+    }
+  const t = new THREE.DataTexture(isi, N, N);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+}
+/** HP dan laptop dengan memori atau prosesor kecil memakai setelan yang lebih ringan sejak awal. */
+const LEMAH =
+  matchMedia('(pointer: coarse)').matches ||
+  (navigator.deviceMemory || 8) <= 4 ||
+  (navigator.hardwareConcurrency || 8) <= 4;
+const LEBAR_HP = 760;
 function mount(canvas, o = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
     return null;
   }
@@ -254,8 +280,10 @@ function mount(canvas, o = {}) {
 
   // ---------- ruang & portal ----------
   const hero = !o.stops && o.hero !== false;
-  const NOISE = `float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
- float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  // Noise dibaca dari satu tekstur kecil. Menghitungnya di tiap piksel terlalu berat untuk HP.
+  const derau = teksturDerau();
+  const NOISE = `uniform sampler2D derau;float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+ float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 g=textureLod(derau,(i.xy+vec2(37.,17.)*i.z+f.xy+.5)/256.,0.).rg;return mix(g.x,g.y,f.z);}
  float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
  float rg(vec3 p){float a=.55,s=0.;for(int i=0;i<4;i++){float n=1.-abs(2.*ns(p)-1.);s+=a*n*n;p=p*2.1+3.7;a*=.5;}return s;}`;
   const time = { value: 0 };
@@ -280,6 +308,7 @@ function mount(canvas, o = {}) {
   const v3 = (a) => new THREE.Vector3(...a);
   const bgU = {
     time,
+    derau: { value: derau },
     asp: { value: 1 },
     A: { value: new THREE.Vector4() },
     B: { value: new THREE.Vector4() },
@@ -310,10 +339,27 @@ function mount(canvas, o = {}) {
   const bgScene = new THREE.Scene();
   bgScene.add(bg);
   const bgCam = new THREE.Camera();
+  // Latar bergerak pelan, jadi cukup digambar kecil beberapa kali per detik lalu ditempel di tiap frame.
+  const kertas = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false });
+  const tempel = new THREE.Mesh(
+    new THREE.PlaneGeometry(2, 2),
+    new THREE.ShaderMaterial({
+      uniforms: { t: { value: kertas.texture } },
+      depthTest: false,
+      depthWrite: false,
+      vertexShader: `varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,1.,1.);}`,
+      fragmentShader: `uniform sampler2D t;varying vec2 q;void main(){gl_FragColor=texture2D(t,q);}`,
+    }),
+  );
+  tempel.frustumCulled = false;
+  const tempelScene = new THREE.Scene();
+  tempelScene.add(tempel);
+  let bgLalu = -1;
   const R0 = 1.36;
   function portal(k, seed) {
     const u = {
       time,
+      derau: { value: derau },
       seed: { value: seed },
       o: { value: 0 },
       fade: { value: 1 },
@@ -487,8 +533,11 @@ function mount(canvas, o = {}) {
     if (!w || !h || (w === W && h === H)) return;
     W = w;
     H = h;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6) * ratio);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LEMAH ? 1.3 : 1.6) * ratio);
     renderer.setSize(w, h, false);
+    const kecil = LEMAH ? 0.6 : 0.8;
+    kertas.setSize(Math.ceil(w * kecil), Math.ceil(h * kecil));
+    bgLalu = -1;
     cam.aspect = w / h;
     dirty = true;
   }
@@ -504,6 +553,13 @@ function mount(canvas, o = {}) {
     let live = false;
     for (const k in P) {
       const a = P[k];
+      if (W < LEBAR_HP && k !== 'dest') {
+        // Di HP cukup satu bumi, supaya layarnya lega dan ringan.
+        a.o = a.e = 0;
+        if (a.next) a.code = a.next;
+        a.next = null;
+        continue;
+      }
       if (reduce.matches) {
         if (a.next) {
           a.code = a.next;
@@ -650,7 +706,15 @@ function mount(canvas, o = {}) {
       put(bgU.B, L.dest, P.dest.o, Math.max(z, 0.0));
       put(bgU.C, L.alt, P.alt.o, z);
     }
-    if (!o.bare) renderer.render(bgScene, bgCam);
+    if (!o.bare) {
+      if (bgLalu < 0 || time.value - bgLalu > 0.08) {
+        bgLalu = time.value;
+        renderer.setRenderTarget(kertas);
+        renderer.render(bgScene, bgCam);
+        renderer.setRenderTarget(null);
+      }
+      renderer.render(tempelScene, bgCam);
+    }
     if (inHero) {
       const x = Math.pow(h, 1.5);
       if (h < 0.75)
@@ -787,10 +851,15 @@ function mount(canvas, o = {}) {
       });
   }
   let slow = 0,
-    fps = 0;
+    fps = 0,
+    amati = 0,
+    tadi = false,
+    gambarLalu = 0,
+    diam = false,
+    tidur = false;
   function tick(now) {
     raf = alive ? requestAnimationFrame(tick) : 0;
-    if (!vis || !U.day.value) return;
+    if (!vis || tidur || !U.day.value) return;
     size();
     const raw = (now - last) / 1000 || 0,
       dt = Math.min(0.1, raw);
@@ -822,18 +891,27 @@ function mount(canvas, o = {}) {
     if (!calm) {
       U.shift.value -= dt * 0.00035;
     }
-    if (moving || dirty || live || (inH && !calm) || (!calm && U.cloudAmt.value > 0.05 && now % 66 < 18)) {
+    // Turunkan ketajaman kalau frame sebelumnya telat. Kalau masih berat juga, animasi diamnya dimatikan.
+    if (tadi && raw < 1.5) {
+      slow = slow * 0.85 + raw * 0.15;
+      amati += raw;
+      if (++fps > 8 && amati > 0.7 && slow > 0.024) {
+        if (ratio > 0.55) {
+          ratio *= slow > 0.06 ? 0.6 : 0.8;
+          W = 0;
+        } else diam = true;
+        fps = amati = 0;
+      }
+    }
+    tadi = false;
+    // Saat orangnya tidak menggulir, 30 gambar per detik sudah cukup halus.
+    const jeda = now - gambarLalu;
+    const hidup = !calm && !diam && ((inH && jeda > (LEMAH ? 30 : 15)) || (U.cloudAmt.value > 0.05 && jeda > 90));
+    if (moving || dirty || live || hidup) {
       draw(now);
       dirty = false;
-      // turunkan resolusi otomatis di perangkat lemot
-      if (raw < 0.5) {
-        slow = slow * 0.94 + raw * 0.06;
-        if (++fps > 45 && slow > 0.034 && ratio > 0.7) {
-          ratio *= 0.82;
-          fps = 0;
-          W = 0;
-        }
-      }
+      tadi = true;
+      gambarLalu = now;
     }
   }
 
@@ -842,7 +920,7 @@ function mount(canvas, o = {}) {
       t = new THREE.Texture(gambar);
     t.flipY = false;
     t.wrapS = THREE.RepeatWrapping;
-    t.anisotropy = 8;
+    t.anisotropy = k !== 'day' ? 1 : LEMAH ? 2 : 4; // Hanya peta utama yang perlu tajam di sudut miring.
     t.colorSpace = THREE.NoColorSpace;
     t.generateMipmaps = true;
     t.minFilter = THREE.LinearMipmapLinearFilter;
@@ -973,6 +1051,9 @@ function mount(canvas, o = {}) {
     to(v) {
       target = v;
     },
+    istirahat(v) {
+      tidur = v;
+    },
     jump(v) {
       target = p = v;
       dirty = true;
@@ -1002,6 +1083,8 @@ function mount(canvas, o = {}) {
         x.geometry && x.geometry.dispose();
         x.material && x.material.dispose();
       });
+      derau.dispose();
+      kertas.dispose();
       renderer.dispose();
     },
   };

@@ -3,19 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Panduan persiapan kuliah di luar negeri buat pelajar SMA, SMK, dan MA: beasiswa, kampus, biaya hidup, dan checklist per negara."
-    />
+    <!-- META -->
     <meta name="theme-color" content="#1B0814" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap"
       rel="stylesheet"
     />
-    <title>NomadScholar: persiapan kuliah di luar negeri</title>
     <style>
       @property --maju {
         syntax: '<number>';
@@ -107,6 +104,11 @@
       @keyframes pembuka-darurat {
         to {
           visibility: hidden;
+        }
+      }
+      @media (max-width: 760px) {
+        .cahaya {
+          display: none;
         }
       }
       @media (prefers-reduced-motion: reduce) {

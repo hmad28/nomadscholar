@@ -1,6 +1,9 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { NEGARA_FOKUS } from '../data/fokus';
 import { JENIS, LANGKAH, TINGKAT } from '../data/langkah';
+import { Catatan } from '../komponen/Catatan';
 import { Nav } from '../komponen/Nav';
+import { PerluAkun } from '../komponen/PerluAkun';
 import { Stempel } from '../komponen/Stempel';
 import { balik, tanggalStempel, ubah, useRencana } from '../rencana';
 import { TidakAda } from './TidakAda';
@@ -10,7 +13,7 @@ export function DetailLangkah() {
   const { tr, bahasa } = useBahasa();
   const { id } = useParams();
   const pergiKe = useNavigate();
-  const { selesai, centang } = useRencana();
+  const { masuk, selesai, centang, fokus } = useRencana();
   const i = LANGKAH.findIndex((l) => l.id === id);
   if (i < 0) return <TidakAda />;
 
@@ -18,10 +21,10 @@ export function DetailLangkah() {
   const N = LANGKAH.length;
   const p = LANGKAH[(i + N - 1) % N];
   const q = LANGKAH[(i + 1) % N];
-  const pada = selesai[x.id];
+  const pada = masuk ? selesai[x.id] : '';
   const done = Boolean(pada);
   const left = done ? 0 : x.s.filter((_, n) => !centang.includes(x.id + n)).length;
-  const ready = !done && left === 0;
+  const ready = masuk && !done && left === 0;
   const v = {
     x,
     meta: tr('{jenis}, tingkat {tingkat}. Waktu: {waktu}.', {
@@ -37,16 +40,18 @@ export function DetailLangkah() {
     todo: !done,
     steps: x.s.map((t, n) => ({
       t: tr(t),
-      on: done || centang.includes(x.id + n),
+      on: done || (masuk && centang.includes(x.id + n)),
       tick: () => {
         if (!done) ubah((r) => ({ centang: balik(r.centang, x.id + n) }));
       },
     })),
-    note: done
-      ? tr('Beres! Stempelnya sudah masuk ke paspormu, plus {p} poin buat timmu.', { p: x.p })
-      : left
-        ? tr('Centang {n} hal lagi buat dapat stempel ini.', { n: left })
-        : tr('Semua sudah dicentang. Ambil stempelnya.'),
+    note: !masuk
+      ? tr('Masuk dulu buat mengumpulkan stempel ini.')
+      : done
+        ? tr('Beres! Stempelnya sudah masuk ke paspormu, plus {p} poin buat timmu.', { p: x.p })
+        : left
+          ? tr('Centang {n} hal lagi buat dapat stempel ini.', { n: left })
+          : tr('Semua sudah dicentang. Ambil stempelnya.'),
     btn: tr(done ? 'Sudah selesai' : 'Tandai selesai'),
     off: !ready,
     bg: ready ? '#FF5A4A' : '#F0E1EA',
@@ -155,19 +160,47 @@ export function DetailLangkah() {
                     borderTop: '1.5px solid #E3CDDB',
                     fontSize: '20px',
                     lineHeight: '1.35',
-                    cursor: 'pointer',
+                    cursor: masuk ? 'pointer' : 'default',
                   }}
                 >
-                  <input
-                    type="checkbox"
-                    checked={d.on}
-                    onChange={d.tick}
-                    style={{ flex: 'none', width: '28px', height: '28px', margin: 0, accentColor: '#0B6E57' }}
-                  />
+                  {masuk && (
+                    <input
+                      type="checkbox"
+                      checked={d.on}
+                      onChange={d.tick}
+                      style={{ flex: 'none', width: '28px', height: '28px', margin: 0, accentColor: '#0B6E57' }}
+                    />
+                  )}
                   <span>{d.t}</span>
                 </label>
               ))}
             </div>
+          </div>
+          <div>
+            <h2 className="judul2">{tr('Tulis hasilmu')}</h2>
+            {masuk ? (
+              <>
+                {v.x.id === 'negara' && (
+                  <p className="ket2">
+                    {fokus.length
+                      ? tr('Negara targetmu: {negara}.', {
+                          negara: NEGARA_FOKUS.filter((n) => fokus.includes(n.c))
+                            .map((n) => tr(n.n))
+                            .join(', '),
+                        })
+                      : tr('Kamu belum memilih negara target.')}{' '}
+                    <Link to="/explore">{tr('Buka halaman Negara')}</Link>
+                  </p>
+                )}
+                <Catatan id={v.x.id} />
+              </>
+            ) : (
+              <PerluAkun
+                judul="Mau mulai mengisi?"
+                isi="Masuk dulu supaya tulisan dan centangmu di langkah ini tersimpan."
+                asal={`/tracks/${v.x.id}`}
+              />
+            )}
           </div>
           {v.pas && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '44px' }}>

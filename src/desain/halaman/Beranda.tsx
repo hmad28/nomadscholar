@@ -126,6 +126,7 @@ export function Beranda() {
       lewat.current = sc.scrollTop > 8 * h + 40;
       setI(Math.round(p));
       setSolid(sc.scrollTop > 8 * h + 60);
+      globe.current?.istirahat(sc.scrollTop > 9.05 * h);
     };
     sc.addEventListener('scroll', atur, { passive: true });
     window.addEventListener('resize', atur);
@@ -154,7 +155,7 @@ export function Beranda() {
               ? {
                   home: [0.19 * W, 0.4 * H, 0.23 * W],
                   alt: [0.8 * W, 0.225 * H, 0.08 * W],
-                  dest: [0.72 * W, 0.49 * H, 0.17 * W],
+                  dest: [0.5 * W, 0.44 * H, 0.27 * W],
                 }
               : {
                   home: [0.205 * W, 0.86 * H, 0.31 * H],
@@ -248,10 +249,10 @@ export function Beranda() {
   };
   return (
     <div
+      className="beranda"
       style={{
         position: 'relative',
-        height: '100vh',
-        minHeight: '640px',
+        height: 'var(--layar)',
         overflow: 'hidden',
         background: '#1B0814',
         color: '#FFFFFF',
@@ -288,14 +289,13 @@ export function Beranda() {
           scrollbarColor: '#7A4D6B #1B0814',
         }}
       >
-        <section style={{ height: '160vh' }}>
+        <section style={{ height: 'calc(1.6 * var(--layar))' }}>
           <div
             className="hero"
             style={{
               position: 'sticky',
               top: 0,
-              height: '100vh',
-              minHeight: '640px',
+              height: 'var(--layar)',
               boxSizing: 'border-box',
               padding: '104px max(clamp(20px, 5.5vw, 80px), calc(50% - 640px)) 44px',
               display: 'flex',
@@ -344,6 +344,7 @@ export function Beranda() {
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                 <div
+                  className="pilih-bumi"
                   role="group"
                   aria-label={tr('Pilih bumi tujuan')}
                   style={{
@@ -398,14 +399,13 @@ export function Beranda() {
           </div>
         </section>
         {v.stops.map((s, i) => (
-          <section key={i} aria-label={s.name} style={{ height: '160vh' }}>
+          <section key={i} aria-label={s.name} style={{ height: 'calc(1.6 * var(--layar))' }}>
             <div
               className="stop"
               style={{
                 position: 'sticky',
                 top: 0,
-                height: '100vh',
-                minHeight: '640px',
+                height: 'var(--layar)',
                 boxSizing: 'border-box',
                 padding: '80px max(clamp(20px, 5.5vw, 80px), calc(50% - 640px)) 28px',
                 display: 'flex',
@@ -451,7 +451,7 @@ export function Beranda() {
                   <dl
                     style={{ margin: 0, display: 'flex', flexDirection: 'column', fontSize: '17px', lineHeight: '1.4' }}
                   >
-                    <div style={{ padding: '11px 0', borderTop: '1px solid #E3CDDB' }}>
+                    <div className="fakta-lebih" style={{ padding: '11px 0', borderTop: '1px solid #E3CDDB' }}>
                       <dt style={{ fontSize: '15px', color: '#6B4A60' }}>{tr('Siapa yang bisa daftar?')}</dt>
                       <dd style={{ margin: '1px 0 0', fontWeight: 600 }}>{s.who}</dd>
                     </div>
@@ -491,8 +491,7 @@ export function Beranda() {
         <section
           className="close"
           style={{
-            height: '100vh',
-            minHeight: '640px',
+            height: 'var(--layar)',
             boxSizing: 'border-box',
             padding: '88px max(clamp(20px, 5.5vw, 80px), calc(50% - 640px)) 72px',
             display: 'flex',
@@ -1968,7 +1967,7 @@ export function Beranda() {
                   </summary>
                   <p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '18px', color: '#553447' }}>
                     {tr(
-                      'Nggak wajib. Semua panduan bisa dibaca tanpa akun. Akun dipakai buat menyimpan negara fokus, mencentang dokumen, dan ikut ngobrol di komunitas.',
+                      'Buat baca, nggak. Akun baru dibutuhkan kalau kamu mau memilih negara target, mengisi checklist, gabung tim, atau ngobrol di komunitas.',
                     )}
                   </p>
                 </details>

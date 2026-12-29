@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { DOKUMEN, KELAS, MAKS_FOKUS, NEGARA_FOKUS } from '../data/fokus';
 import { Nav } from '../komponen/Nav';
-import { pilihFokus, balik as tukar, ubah, useRencana } from '../rencana';
+import { KOSONG, pilihFokus, balik as tukar, ubah, useRencana } from '../rencana';
 import { useBahasa } from '../bahasa';
 
 const JUDUL_SISI = [
@@ -21,18 +21,23 @@ const gabung = (isi: string[], dan: string) =>
 export function Masuk() {
   const { tr } = useBahasa();
   const r = useRencana();
-  const pergiKe = useNavigate();
+  const [cari] = useSearchParams();
+  const tuju = cari.get('asal') ?? '';
+  // Hanya alamat di dalam situs ini, supaya link masuk tidak bisa dipakai mengarahkan ke situs lain.
+  const asal = /^\/(?![/\\])/.test(tuju) ? tuju : '/dossier';
+  const target = NEGARA_FOKUS.find((n) => n.c === cari.get('target'))?.c;
+  const denganTarget = (isi: string[]) => (target && !isi.includes(target) ? pilihFokus(isi, target) : isi);
   const [no, setNo] = useState(1);
-  const [baru, setBaru] = useState(true);
+  const [baru, setBaru] = useState(r.akun === null);
   const [k, setK] = useState(2);
-  const [f, setF] = useState(r.fokus);
-  const [punya, setPunya] = useState(r.dokumen);
+  const [f, setF] = useState(() => denganTarget(r.akun ? [] : r.fokus));
+  const [punya, setPunya] = useState(r.akun ? [] : r.dokumen);
   const [nama, setNama] = useState('');
   const [email, setEmail] = useState('');
   const [kataSandi, setKataSandi] = useState('');
   const [salah, setSalah] = useState('');
 
-  if (r.masuk) return <Navigate to="/dossier" replace />;
+  if (r.masuk) return <Navigate to={asal} replace />;
 
   const ganti = (b: boolean) => {
     setBaru(b);
@@ -48,8 +53,7 @@ export function Masuk() {
     if (r.akun?.email !== email.trim().toLowerCase()) {
       return setSalah('Belum ada akun dengan email itu di browser ini. Bikin akun dulu, yuk.');
     }
-    ubah(() => ({ masuk: true }));
-    pergiKe('/dossier');
+    ubah((x) => ({ masuk: true, fokus: denganTarget(x.fokus) }));
   };
 
   const pilihan = NEGARA_FOKUS.filter((n) => f.includes(n.c));
@@ -123,7 +127,9 @@ export function Masuk() {
         tick: () => setPunya((x) => tukar(x, d)),
       })),
     simpan: () =>
-      ubah(() => ({
+      ubah((x) => ({
+        // Akun lama di browser ini diganti, jadi isiannya tidak boleh ikut ke akun baru.
+        ...(x.akun ? { ...KOSONG, bahasa: x.bahasa } : {}),
         akun: { nama: nama.trim(), email: email.trim().toLowerCase(), kelas: k },
         masuk: true,
         fokus: f,
@@ -305,6 +311,13 @@ export function Masuk() {
                 >
                   {v.tombol}
                 </button>
+                {v.daftar && r.akun && (
+                  <p style={{ margin: 0, color: '#553447' }}>
+                    {tr('Browser ini sudah punya akun {nama}. Kalau bikin akun baru, isian yang lama dihapus.', {
+                      nama: r.akun.nama,
+                    })}
+                  </p>
+                )}
                 {v.salah && (
                   <p role="alert" style={{ margin: 0, fontWeight: 600, color: '#B3261A' }}>
                     {v.salah}
@@ -337,7 +350,7 @@ export function Masuk() {
                       lineHeight: '1.1',
                     }}
                   >
-                    {tr('Mau fokus ke negara mana?')}
+                    {tr('Pilih negara targetmu')}
                   </h1>
                   <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
                     {tr('Pilih satu sampai tiga. Bisa diganti kapan saja.')}
@@ -367,7 +380,7 @@ export function Masuk() {
                 </div>
                 <div
                   role="group"
-                  aria-label={tr('Negara fokus')}
+                  aria-label={tr('Negara target')}
                   style={{
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fill, minmax(min(124px, 30%), 1fr))',
@@ -482,7 +495,7 @@ export function Masuk() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 22px' }}>
                   <Link
                     className="btn cta"
-                    to="/dossier"
+                    to={asal}
                     onClick={v.simpan}
                     style={{
                       boxSizing: 'border-box',
@@ -498,7 +511,7 @@ export function Masuk() {
                       textDecoration: 'none',
                     }}
                   >
-                    {tr('Buka paspor saya')}
+                    {tr(asal === '/dossier' ? 'Buka paspor saya' : 'Simpan dan lanjut')}
                   </Link>
                   <button
                     type="button"

@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Desain v2 (`src/desain/Aplikasi.tsx` + Globe 3D + 17 negara + `ID | EN` penuh), optimasi performa (`mesin` `131,87 kB` gzip, `bentuk.bin` 324 KB, WebP bertahap, lazy routes, loading screen portal, footer modern 6 jam kota, & sistem animasi entrance semua halaman dengan `prefers-reduced-motion`), fondasi backend Neon (`api/**`), serta `M5`/`S5`/`A5` bag. 1 (PR #14–#16) sudah masuk `main` (20 file, 106/106 tes LULUS)!** Lanjut Tahap 5 Bag. 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **Shilah** (proofread `inggris.ts` + `riset.md` + screenshot live URL), **Malik** (deploy Vercel + sambung/cut-off Neon + live URL & screenshot di README), dan **Alghifary** (`rencana.ts` ↔ `api.me` + tombol Keluar + QA 3 browser & HP asli).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Desain v2 (`src/desain/Aplikasi.tsx` + Globe 3D 4→60 FPS di mobile + 17 negara + `ID | EN` penuh + Kalkulator Biaya Hidup 15 negara pakai rumus tim + Checklist tulis catatan + tombol Keluar + sinkron dokumen Negara→Paspor + loading portal + footer modern + animasi entrance + 5 gambar Meta OG per halaman) + fondasi backend Neon (`api/**`) + `M5`/`S5`/`A5` bag. 1 sudah di `main` (20 file, 113/113 tes LULUS)!** Lanjut Tahap 5 Bag. 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **Shilah** (proofread `inggris.ts` + `riset.md` + screenshot live URL), **Malik** (deploy Vercel + cek OG WhatsApp + sambung/cut-off Neon + live URL & screenshot di README), dan **Alghifary** (QA HP asli & 3 browser termasuk 60 FPS mobile + `TEST_REPORT.md`).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 5 (v2 + **`ID \| EN` Penuh** + Optimasi Globe/Loading/Footer/Animasi + API) · **20 file, 106/106 tes LULUS** · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 5 (v2 + **`ID \| EN`** + Kalkulator 15 Negara + Mobile 60 FPS + OG per Halaman + API) · **20 file, 113/113 tes LULUS** · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (`M5` bag. 2)_ |
 | **Tech stack** | Vite · React · TypeScript · Three.js (Globe 3D) · Tailwind CSS · react-router-dom · Vercel Functions · Neon Postgres |
 | **Backend** | Opsional Vercel Serverless Functions + Neon Postgres (`api/**`, lihat `docs/11_BACKEND_DAN_API.md`) + fallback `localStorage` |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(v2 + `ID \| EN` + perf/footer/animasi + `api/` di `main`, 106/106 tes)* | Desain v2, dwibahasa `ID \| EN`, optimasi Globe 3D + loading screen portal + footer modern (`Kaki.tsx`) + animasi entrance (`animasiMasuk.ts`), dan PR #14–#16 sudah lulus penuh di `main` (20 file, 106/106 tes). Memantau proofread `inggris.ts`, deploy/Neon, tombol Keluar, dan QA HP asli sebelum tutup `H5`. |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2 — `src/main.tsx` kini jalankan `src/desain/Aplikasi.tsx`)* | `git pull origin main && npm install`, deploy ke Vercel (`vercel.json` sudah `/((?!api/).*)`), siapkan env `DATABASE_URL` Neon + sambungkan `Masuk`/`Komunitas` ke `src/api/client.ts` (cut-off 30 Des 12.00 WIB bila belum stabil), lalu update `README.md` (live URL + screenshot asli). |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(v2 lengkap + 113/113 tes di `main`)* | Seluruh UX Negara/Checklist/Tim, Kalkulator 15 negara (rumus tim), mobile 60 FPS, tombol Keluar, dan 5 gambar OG per halaman sudah lulus penuh di `main` (20 file, 113/113 tes). Memantau proofread `inggris.ts`, deploy Vercel + cek OG WhatsApp, dan QA HP asli sebelum tutup `H5`. |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2)* | `git pull origin main`, deploy live URL Vercel (cek preview OG WhatsApp tiap halaman & set `SITE_URL` bila domain kustom), putuskan sambung/cut-off Neon (30 Des 12.00 WIB), lalu update `README.md` (live URL + screenshot asli). |
 | **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2 — proofread `inggris.ts`)* | `git pull origin main`, baca ulang & perbaiki terjemahan Inggris di `src/desain/data/inggris.ts` + `src/desain/bahasa.ts`, lengkapi wawancara nyata di `docs/proposal/riset.md`, dan ambil screenshot 375px/1280px (ID & EN) dari live URL. |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #16; lanjut Bag. 2 pada v2)* | `git pull origin main && npm install`, sambungkan `src/desain/rencana.ts` ↔ `api.me`/`api.updateMe` + tombol **Keluar** (`api.logout`), jalankan ulang QA 3 browser & HP asli (Globe 3D + `ID \| EN` menu mobile), dan perbarui `docs/TEST_REPORT.md`. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #16; lanjut Bag. 2 pada v2)* | `git pull origin main`, uji performa Globe 3D (60 FPS) + kalkulator 15 negara + tulis catatan checklist + `ID \| EN` di 3 browser & HP asli, sambungkan `rencana.ts` ↔ `api.me` bila Neon diaktifkan, dan perbarui `docs/TEST_REPORT.md`. |
 
 ---
 
@@ -299,8 +299,8 @@ nomadscholar/
 ├── db/                   # Skema Postgres Neon (schema.sql)
 ├── docs/                 # Dokumen 00–11, papan tugas, progres, TEST_REPORT.md, AI_USAGE.md, proposal
 ├── prototype/            # Prototipe klik awal (konsep lama), referensi saja
-├── public/               # Aset statis: favicon.svg, gambar/ (53 WebP/JPG), globe/ (bentuk.bin + WebP)
-├── skrip/                # Skrip pra-komputasi geometri globe (geo.json, panggang-globe.mjs)
+├── public/               # Aset statis: favicon.svg, apple-touch-icon.png, gambar/ (53), globe/ (bentuk.bin + WebP), og/ (5 gambar 1200×630)
+├── skrip/                # Skrip build: geo.json, panggang-globe.mjs, meta-html.ts (OG statis per rute)
 ├── src/                  # Aplikasi React + TypeScript
 │   ├── api/client.ts     # Klien API terpusat ke /api/*
 │   ├── desain/           # Aplikasi v2 aktif (Aplikasi.tsx, bahasa.ts, rencana.ts, data/, globe/, halaman/, komponen/)

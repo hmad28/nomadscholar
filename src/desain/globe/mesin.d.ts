@@ -74,6 +74,8 @@ export interface Globe {
   setOrder(urutan: string[]): void;
   fly(tujuan: TitikPandang): void;
   to(p: number): void;
+  /** Berhenti menggambar selama globe tertutup isi halaman. */
+  istirahat(ya: boolean): void;
   /** Mengganti satu tekstur, misalnya dengan versi yang lebih tajam. */
   pasang(nama: NamaTekstur, gambar: ImageBitmap): void;
   destroy(): void;

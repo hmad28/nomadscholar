@@ -519,6 +519,29 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Perbaikan UX Negara/Checklist/Tim, Kalkulator 15 Negara, Mobile 60 FPS & Meta OG per Halaman (`v2`)
+
+- **Tanggal:** 2026-12-29
+- **Catatan:** Menyelesaikan umpan balik pemakaian nyata (alur login pilih target negara, perbaikan sinkron dokumen Negara→Paspor, catatan isian otomatis di Checklist, tombol Keluar di Paspor, panduan & progres anggota Tim Belajar), mengintegrasikan kembali rumus Kalkulator Biaya Hidup buatan tim untuk 15 negara, menaikkan performa mobile (simulasi tanpa GPU: 4 → 60 FPS), serta menambahkan 5 gambar Meta OG per halaman + `apple-touch-icon.png` yang diinjeksi ke HTML statis saat build.
+
+### Perubahan yang Diterapkan
+1. **Alur Negara & sinkron Paspor (`HalamanNegara.tsx`, `Masuk.tsx`, `PerluAkun.tsx`, `rencana.ts`):** info tetap terbuka untuk tamu, pilih target wajib login dengan redirect balik otomatis; istilah "negara target" + penanda bendera target; perbaikan bug centang dokumen di Negara kini sinkron ke Paspor; tombol Keluar tersedia di Paspor.
+2. **Checklist & Tim Belajar (`Checklist.tsx`, `DetailLangkah.tsx`, `Catatan.tsx`, `CaraKerja.tsx`, `pertanyaan.ts`, `TimBelajar.tsx`):** kotak tulis catatan otomatis per langkah (pertanyaan + contoh jawaban, wajib login); panduan cara kerja & progres anggota + langkah berikutnya pada Tim Belajar.
+3. **Kalkulator Biaya Hidup (`HalamanBiaya.tsx`, `Kalkulator.tsx`, `biaya.ts`):** rute & menu Kalkulator + integrasi di tab Biaya Hidup menggunakan rumus `src/utils/cost.ts` buatan tim untuk 15 negara (RU & CO belum ikut karena data biaya belum lengkap).
+4. **Optimasi Mobile & Globe (`Beranda.tsx`, `HalamanNegara.tsx`, `mesin.js`, `gaya.css`):** 1 globe di Beranda, globe utuh di atas + bar bendera 1 baris geser horizontal di Negara mobile, adaptive resolution & auto-pause idle render pada perangkat lemah (4 → 60 FPS di simulasi tanpa GPU).
+5. **Meta OG per halaman (`public/og/*.jpg`, `public/apple-touch-icon.png`, `src/desain/data/meta.ts`, `skrip/meta-html.ts`, `vite.config.ts`):** 5 gambar 1200×630 (≤109 KB) untuk Beranda/Tentang, Negara, Checklist, Komunitas, dan Tim Belajar + X/Twitter card + judul tab per halaman + Apple Touch Icon.
+
+### Hasil Verifikasi Nyata (UX + Kalkulator + Mobile 60 FPS + OG)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` + `api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | 0 error, 3 warning non-blocking `react-refresh` |
+| `npm test` (`--maxWorkers=2`) | **LULUS** | **20 file, 113/113 tes lulus** (`desain.test.tsx` 26/26, 24,86s) |
+| `npm run build` | **LULUS** | `2,37s`; `HalamanNegara` 6,05 kB gzip, `Kalkulator` 28,62 kB gzip, `index` 126,47 kB gzip, `mesin` 132,39 kB gzip |
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { MAKS_FOKUS } from '../data/fokus';
 import { NEGARA, type Pasangan } from '../data/negara';
 import type { Globe } from '../globe/mesin.js';
 import { muatGlobe, muatTeksturTajam } from '../globe/muat';
+import { Kalkulator } from '../komponen/Kalkulator';
 import { Nav } from '../komponen/Nav';
+import { alamatMasuk } from '../komponen/PerluAkun';
 import { balik, pilihFokus, ubah, useRencana } from '../rencana';
 import { useBahasa } from '../bahasa';
 
@@ -32,18 +34,17 @@ const ab = (isi: Pasangan[]) => isi.map(([a, b]) => ({ a, b }));
 /** Di layar sempit kamera dimundurkan supaya negaranya tetap kelihatan utuh. */
 function pandang(globe: Globe, kode: string, lebar: number) {
   const p = globe.pose(kode);
+  if (lebar < 760) return { ...p, ox: 0, oy: -0.06, d: p.d * 1.45 };
   return lebar < 900 ? { ...p, ox: 0.1, oy: -0.2, d: p.d * 1.7 } : p;
 }
 
 export function HalamanNegara() {
-  const { tr, trs, locale } = useBahasa();
+  const { tr, trs } = useBahasa();
   const [cari] = useSearchParams();
-  const pergiKe = useNavigate();
-  const { fokus, dokNegara } = useRencana();
+  const { masuk, fokus, dokumen } = useRencana();
   const [at, setAt] = useState(() => NEGARA.find((x) => x.c === cari.get('negara'))?.c ?? 'JP');
   const [tab, setTab] = useState(() => TOPIK.find((t) => t[0] === cari.get('tab'))?.[0] ?? 'bea');
   const [g, setG] = useState('');
-  const [m, setM] = useState(1);
   const [live, setLive] = useState(false);
   const [ans, setAns] = useState(-1);
   const [kq, setKq] = useState('');
@@ -52,6 +53,14 @@ export function HalamanNegara() {
   const boxRef = useRef<HTMLElement>(null);
   const globe = useRef<Globe | null>(null);
   const atRef = useRef(at);
+  const jajarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Di HP benderanya satu baris yang bisa digeser, jadi yang terpilih dibawa ke tengah.
+    const baris = jajarRef.current;
+    const aktif = baris?.querySelector<HTMLElement>('[aria-pressed=true]');
+    if (baris && aktif) baris.scrollLeft = aktif.offsetLeft - (baris.clientWidth - aktif.offsetWidth) / 2;
+  }, [at, g]);
 
   useEffect(() => {
     let pergi = false;
@@ -98,10 +107,10 @@ export function HalamanNegara() {
     if (globe.current && cvRef.current) globe.current.fly(pandang(globe.current, c, cvRef.current.clientWidth));
   };
 
-  const n = trs(NEGARA.find((x) => x.c === at) ?? NEGARA[0]);
-  const saved = fokus.includes(at);
+  const asli = NEGARA.find((x) => x.c === at) ?? NEGARA[0];
+  const n = trs(asli);
+  const saved = masuk && fokus.includes(at);
   const penuh = !saved && fokus.length >= MAKS_FOKUS;
-  const kunci = (i: number) => at + i;
   const top = Math.max(...n.biaya.map((b) => b[3]));
   const o = n.opt[ans];
   const kata = kq.trim().toLowerCase();
@@ -139,11 +148,9 @@ export function HalamanNegara() {
       url,
     })),
     saved,
-    sTxt: tr(
-      saved ? 'Sudah masuk negara fokusmu' : penuh ? 'Fokusmu sudah tiga, atur di paspor' : 'Jadikan negara fokusku',
-    ),
-    sBg: saved ? '#62E6C3' : '#FF5A4A',
-    save: () => (penuh ? pergiKe('/dossier') : ubah((r) => ({ fokus: pilihFokus(r.fokus, at) }))),
+    penuh,
+    asal: `/explore?negara=${at}&tab=${tab}`,
+    balikTarget: () => ubah((r) => ({ fokus: pilihFokus(r.fokus, at) })),
     grps: SARING.map(([k, t]) => ({
       t: tr(t),
       on: g === k,
@@ -155,6 +162,7 @@ export function HalamanNegara() {
       name: tr(x.name),
       img: x.img,
       on: x.c === at,
+      target: masuk && fokus.includes(x.c),
       bg: x.c === at ? '#1B0814' : 'transparent',
       ring: x.c === at ? 'inset 0 0 0 3px #62E6C3' : 'none',
       pick: () => pilih(x.c),
@@ -178,24 +186,12 @@ export function HalamanNegara() {
       color: WARNA_BIAYA[i],
     })),
     hasTot: n.tot !== null,
-    m,
-    lama: tr(m === 1 ? 'Kalau tinggal 1 bulan, kamu butuh sekitar' : 'Kalau tinggal {m} bulan, kamu butuh sekitar', {
-      m,
-    }),
-    onM: (e: React.ChangeEvent<HTMLInputElement>) => setM(Number(e.target.value)),
-    total: tr('Rp{n} juta', {
-      n: (n.totN * m).toLocaleString(locale, {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1,
-        useGrouping: false,
-      }),
-    }),
     dok: n.dok.map((t, i) => ({
       t,
-      on: dokNegara.includes(kunci(i)),
-      tick: () => ubah((r) => ({ dokNegara: balik(r.dokNegara, kunci(i)) })),
+      on: dokumen.includes(asli.dk[i]),
+      tick: () => ubah((r) => ({ dokumen: balik(r.dokumen, asli.dk[i]) })),
     })),
-    dokN: n.dok.filter((_, i) => dokNegara.includes(kunci(i))).length,
+    dokN: asli.dk.filter((k) => dokumen.includes(k)).length,
     dokT: n.dok.length,
     syaN: `${at === 'JP' ? `${tr('Batas umur dan nilai memakai aturan angkatan 2024.')} ` : ''}${tr('Syarat bisa berubah tiap tahun, jadi cek lagi situs resminya sebelum daftar.')}`,
     situs: n.situs[0],
@@ -224,6 +220,7 @@ export function HalamanNegara() {
         <Nav active="negara" />
       </div>
       <section
+        className="negara-atas"
         aria-label={tr('Negara pilihan')}
         ref={v.boxRef}
         style={{ position: 'relative', overflow: 'hidden', background: '#1B0814', color: '#FFFFFF' }}
@@ -240,6 +237,7 @@ export function HalamanNegara() {
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', opacity: v.glow }}
         />
         <div
+          className="negara-isi"
           style={{
             position: 'relative',
             maxWidth: '1440px',
@@ -263,38 +261,61 @@ export function HalamanNegara() {
               textShadow: '0 1px 16px #1B0814, 0 0 4px #1B0814',
             }}
           >
-            <img className="fl" src={v.n.img} alt={`${tr('Bendera')} ${v.n.name}`} style={{ width: '72px' }} />
-            <h1
-              style={{
-                margin: 0,
-                fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
-                fontWeight: 800,
-                letterSpacing: '-0.03em',
-                fontSize: 'clamp(48px, 6.2vw, 88px)',
-                lineHeight: '1.02',
-              }}
-            >
-              {v.n.name}
-            </h1>
-            <p style={{ margin: 0, fontSize: '22px', lineHeight: '1.4', fontWeight: 500 }}>{v.n.ring}</p>
-            <button
-              className="btn"
-              type="button"
-              onClick={v.save}
-              aria-pressed={v.saved}
-              style={{
-                pointerEvents: 'auto',
-                minHeight: '52px',
-                padding: '0 26px',
-                border: 0,
-                borderRadius: '12px',
-                fontWeight: 700,
-                background: v.sBg,
-                color: '#2A0B20',
-              }}
-            >
-              {v.sTxt}
-            </button>
+            <div className="negara-nama">
+              <img className="fl" src={v.n.img} alt={`${tr('Bendera')} ${v.n.name}`} style={{ width: '72px' }} />
+              <h1
+                style={{
+                  margin: 0,
+                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(48px, 6.2vw, 88px)',
+                  lineHeight: '1.02',
+                }}
+              >
+                {v.n.name}
+              </h1>
+            </div>
+            <p className="negara-ring">{v.n.ring}</p>
+            <div className="target">
+              {!masuk && (
+                <>
+                  <Link className="btn cta tombol" to={alamatMasuk(v.asal, at)}>
+                    {tr('Masuk untuk pilih target')}
+                  </Link>
+                  <p>{tr('Baca info di bawah bebas, tanpa akun.')}</p>
+                </>
+              )}
+              {masuk && v.saved && (
+                <>
+                  <p className="tanda">{tr('{negara} sudah jadi targetmu', { negara: v.n.name })}</p>
+                  <div>
+                    <Link className="btn cta tombol" to="/dossier">
+                      {tr('Lihat persiapannya')}
+                    </Link>
+                    <button type="button" className="taut" onClick={v.balikTarget}>
+                      {tr('Hapus dari target')}
+                    </button>
+                  </div>
+                </>
+              )}
+              {masuk && !v.saved && !v.penuh && (
+                <>
+                  <button type="button" className="btn cta tombol" onClick={v.balikTarget}>
+                    {tr('Jadikan negara target')}
+                  </button>
+                  <p>{tr('Dokumennya nanti masuk ke daftar di paspormu. Maksimal {n} negara.', { n: MAKS_FOKUS })}</p>
+                </>
+              )}
+              {masuk && v.penuh && (
+                <>
+                  <p>{tr('Targetmu sudah {n} negara. Hapus satu dulu kalau mau ganti.', { n: MAKS_FOKUS })}</p>
+                  <Link className="btn cta tombol" to="/dossier">
+                    {tr('Atur target di paspor')}
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -310,7 +331,13 @@ export function HalamanNegara() {
             gap: '14px',
           }}
         >
-          <div role="group" aria-label={tr('Saring negara')} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <p style={{ margin: 0, fontSize: '20px', fontWeight: 700 }}>{tr('Mau baca tentang negara mana?')}</p>
+          <div
+            className="jajar"
+            role="group"
+            aria-label={tr('Saring negara')}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}
+          >
             {v.grps.map((g, i) => (
               <button
                 key={i}
@@ -333,6 +360,8 @@ export function HalamanNegara() {
             ))}
           </div>
           <div
+            ref={jajarRef}
+            className="jajar bendera"
             role="group"
             aria-label={tr('Pilih negara')}
             style={{
@@ -361,6 +390,7 @@ export function HalamanNegara() {
               >
                 <img className="fl" src={t.img} alt="" style={{ width: '60px', marginBottom: '9px' }} />
                 <span style={{ fontWeight: 700, fontSize: '15px', lineHeight: '1.2' }}>{t.name}</span>
+                {t.target && <span className="lencana">{tr('Target')}</span>}
               </button>
             ))}
           </div>
@@ -637,50 +667,15 @@ export function HalamanNegara() {
                   </div>
                 ))}
               </div>
-              {v.hasTot && (
-                <div
-                  style={{
-                    flex: '1 1 340px',
-                    background: '#3A0F2D',
-                    color: '#FFFFFF',
-                    borderRadius: '18px',
-                    padding: '28px 30px 30px',
-                    boxSizing: 'border-box',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '16px',
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: '18px' }}>{v.lama}</div>
-                    <div
-                      aria-live="polite"
-                      style={{
-                        fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
-                        fontWeight: 800,
-                        letterSpacing: '-0.03em',
-                        fontSize: 'clamp(38px, 4vw, 54px)',
-                        lineHeight: '1.15',
-                      }}
-                    >
-                      {v.total}
-                    </div>
-                  </div>
-                  <label style={{ display: 'flex', flexDirection: 'column', fontWeight: 600 }}>
-                    <span>{tr('Geser lama tinggalnya')}</span>
-                    <input
-                      type="range"
-                      min={1}
-                      max={12}
-                      step={1}
-                      value={v.m}
-                      onChange={v.onM}
-                      style={{ width: '100%', height: '44px', margin: 0, accentColor: '#62E6C3' }}
-                    />
-                  </label>
-                </div>
-              )}
             </div>
+            {v.hasTot && (
+              <div>
+                <h3 style={{ margin: '0 0 16px', fontSize: '26px', lineHeight: 1.2 }}>
+                  {tr('Hitung sesuai kebutuhanmu')}
+                </h3>
+                <Kalkulator key={at} kode={at} />
+              </div>
+            )}
             <p
               style={{
                 margin: 0,
@@ -756,7 +751,11 @@ export function HalamanNegara() {
               >
                 <h3 style={{ margin: '0 0 6px', fontSize: '23px' }}>{tr('Dokumen yang disiapkan')}</h3>
                 <p style={{ margin: '0 0 10px', color: '#43209F', fontWeight: 600 }}>
-                  {v.dokN} {tr('dari')} {v.dokT} {tr('sudah ada')}
+                  {masuk ? (
+                    tr('{a} dari {b} sudah ada. Centangmu ikut masuk ke paspor.', { a: v.dokN, b: v.dokT })
+                  ) : (
+                    <Link to={alamatMasuk(v.asal, at)}>{tr('Masuk untuk mencentang yang sudah kamu punya')}</Link>
+                  )}
                 </p>
                 {v.dok.map((d, i) => (
                   <label
@@ -770,15 +769,17 @@ export function HalamanNegara() {
                       borderTop: '1px solid #C4B0EE',
                       fontSize: '18px',
                       lineHeight: '1.3',
-                      cursor: 'pointer',
+                      cursor: masuk ? 'pointer' : 'default',
                     }}
                   >
-                    <input
-                      type="checkbox"
-                      checked={d.on}
-                      onChange={d.tick}
-                      style={{ flex: 'none', width: '24px', height: '24px', margin: 0, accentColor: '#0B6E57' }}
-                    />
+                    {masuk && (
+                      <input
+                        type="checkbox"
+                        checked={d.on}
+                        onChange={d.tick}
+                        style={{ flex: 'none', width: '24px', height: '24px', margin: 0, accentColor: '#0B6E57' }}
+                      />
+                    )}
                     <span>{d.t}</span>
                   </label>
                 ))}

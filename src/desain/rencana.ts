@@ -11,12 +11,12 @@ export interface Rencana {
   masuk: boolean;
   fokus: string[];
   dokumen: string[];
-  /** Centang dokumen di halaman Negara, contoh kunci: "JP0". */
-  dokNegara: string[];
   /** Kode langkah dan tanggal selesainya. */
   selesai: Record<string, string>;
   /** Centang kecil di dalam tiap langkah, contoh kunci: "paspor0". */
   centang: string[];
+  /** Tulisan pengguna di tiap langkah checklist, kuncinya id langkah. */
+  catatan: Record<string, string>;
   tim: number | null;
   utas: { id: number; j: string; i: string; c: string; t: string; pada: string }[];
   balasan: { utas: number; i: string; pada: string }[];
@@ -24,6 +24,7 @@ export interface Rencana {
   lapor: number[];
 }
 
+export const MAKS_CATATAN = 3000;
 export const KUNCI = 'nomadscholar_rencana_v1';
 
 export const KOSONG: Rencana = {
@@ -32,9 +33,9 @@ export const KOSONG: Rencana = {
   masuk: false,
   fokus: [],
   dokumen: [],
-  dokNegara: [],
   selesai: {},
   centang: [],
+  catatan: {},
   tim: null,
   utas: [],
   balasan: [],
@@ -67,6 +68,17 @@ export function periksa(x: unknown): Rencana {
       if (tanggal(pada)) selesai[l.id] = pada;
     }
   }
+  const catatan: Record<string, string> = {};
+  if (objek(x.catatan)) {
+    for (const l of LANGKAH) {
+      const isi = teks(x.catatan[l.id], MAKS_CATATAN);
+      if (isi) catatan[l.id] = isi;
+    }
+  }
+  // Versi lama menyimpan centang dokumen di halaman Negara terpisah, contoh "JP0". Sekarang satu daftar.
+  const dokLama = daftarTeks(x.dokNegara).map(
+    (k) => NEGARA_FOKUS.find((n) => n.c === k.slice(0, 2))?.d[Number(k.slice(2))],
+  );
   return {
     bahasa: x.bahasa === 'en' ? 'en' : 'id',
     akun,
@@ -74,10 +86,10 @@ export function periksa(x: unknown): Rencana {
     fokus: daftarTeks(x.fokus)
       .filter((c) => NEGARA_FOKUS.some((n) => n.c === c))
       .slice(0, MAKS_FOKUS),
-    dokumen: daftarTeks(x.dokumen).filter((k) => Object.hasOwn(DOKUMEN, k)),
-    dokNegara: daftarTeks(x.dokNegara),
+    dokumen: daftarTeks([...daftar(x.dokumen), ...dokLama]).filter((k) => Object.hasOwn(DOKUMEN, k)),
     selesai,
     centang: daftarTeks(x.centang),
+    catatan,
     tim: Number.isInteger(x.tim) && Number(x.tim) >= 0 && Number(x.tim) < 5 ? Number(x.tim) : null,
     utas: daftar(x.utas).flatMap((u) =>
       objek(u) && Number.isInteger(u.id) && teks(u.j, 120) && tanggal(u.pada)

@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { FASE, JENIS, LANGKAH, TINGKAT, type Langkah } from '../data/langkah';
+import { CaraKerja } from '../komponen/CaraKerja';
+import { Catatan } from '../komponen/Catatan';
 import { Nav } from '../komponen/Nav';
+import { PerluAkun } from '../komponen/PerluAkun';
 import { jumlahSelesai, ubah, useRencana } from '../rencana';
 import { useBahasa } from '../bahasa';
 
@@ -28,9 +31,10 @@ export function Checklist() {
   const [q, setQ] = useState('');
   const [lv, setLv] = useState('0');
   const [sisa, setSisa] = useState(false);
+  const [tulis, setTulis] = useState('');
 
   const kata = q.trim().toLowerCase();
-  const beres = (l: Langkah) => Boolean(rencana.selesai[l.id]);
+  const beres = (l: Langkah) => rencana.masuk && Boolean(rencana.selesai[l.id]);
   const cocok = (l: Langkah) =>
     (!k || l.k === k) &&
     (lv === '0' || l.lv === Number(lv)) &&
@@ -44,6 +48,8 @@ export function Checklist() {
       w: tr(w),
       c: tr('{a} dari {b} beres', { a: semua.filter(beres).length, b: semua.length }),
       rows: semua.filter(cocok).map((l) => ({
+        id: l.id,
+        isi: rencana.catatan[l.id] ?? '',
         t: tr(l.t),
         why: tr(l.why),
         w: tr(l.w),
@@ -59,7 +65,7 @@ export function Checklist() {
       })),
     };
   }).filter((f) => f.rows.length > 0);
-  const n = jumlahSelesai(rencana);
+  const n = rencana.masuk ? jumlahSelesai(rencana) : 0;
   const v = {
     n,
     pc: `${(n / LANGKAH.length) * 100}%`,
@@ -128,38 +134,42 @@ export function Checklist() {
               {tr('Checklist persiapan')}
             </h1>
             <p style={{ margin: '12px 0 0', maxWidth: '620px', fontSize: '20px', color: '#F7E4EE' }}>
-              {tr('Kerjakan dari atas ke bawah. Centang kalau sudah beres, nanti stempelnya masuk ke paspormu.')}
+              {tr(
+                '16 langkah dari sekarang sampai berangkat. Tiap langkah ada panduannya dan tempat buat menulis hasilmu.',
+              )}
             </p>
           </div>
-          <div style={{ flex: '0 1 340px' }}>
-            <div style={{ fontSize: '20px' }}>
-              <b
+          {rencana.masuk && (
+            <div style={{ flex: '0 1 340px' }}>
+              <div style={{ fontSize: '20px' }}>
+                <b
+                  style={{
+                    fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                    fontWeight: 800,
+                    letterSpacing: '-0.03em',
+                    fontSize: '44px',
+                  }}
+                >
+                  {v.n}
+                </b>{' '}
+                {tr('dari 16 sudah beres')}
+              </div>
+              <div
                 style={{
-                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
-                  fontWeight: 800,
-                  letterSpacing: '-0.03em',
-                  fontSize: '44px',
+                  height: '16px',
+                  marginTop: '8px',
+                  borderRadius: '5px',
+                  background: '#6E3F5C',
+                  overflow: 'hidden',
                 }}
               >
-                {v.n}
-              </b>{' '}
-              {tr('dari 16 sudah beres')}
+                <div
+                  className="bar"
+                  style={{ width: v.pc, height: '100%', background: '#62E6C3', transition: 'width 0.4s' }}
+                />
+              </div>
             </div>
-            <div
-              style={{
-                height: '16px',
-                marginTop: '8px',
-                borderRadius: '5px',
-                background: '#6E3F5C',
-                overflow: 'hidden',
-              }}
-            >
-              <div
-                className="bar"
-                style={{ width: v.pc, height: '100%', background: '#62E6C3', transition: 'width 0.4s' }}
-              />
-            </div>
-          </div>
+          )}
         </div>
       </section>
       <section
@@ -173,6 +183,23 @@ export function Checklist() {
           gap: '44px',
         }}
       >
+        {n === 0 && (
+          <CaraKerja
+            judul="Cara pakainya"
+            langkah={[
+              ['Baca caranya', 'Tekan Lihat caranya. Di situ ada penjelasan apa saja yang harus kamu lakukan.'],
+              ['Tulis hasilmu', 'Tekan Tulis jawaban. Tulisanmu tersimpan di sini, jadi nggak perlu buku lain.'],
+              ['Centang kalau beres', 'Kamu dapat stempel di paspor, dan poin buat timmu.'],
+            ]}
+          />
+        )}
+        {!rencana.masuk && (
+          <PerluAkun
+            judul="Mau mulai mengisi?"
+            isi="Masuk dulu supaya tulisan dan centangmu tersimpan. Kalau cuma mau baca, langsung saja ke bawah."
+            asal="/checklist"
+          />
+        )}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
           <input
             type="search"
@@ -192,7 +219,12 @@ export function Checklist() {
               color: '#2A0B20',
             }}
           />
-          <div role="group" aria-label={tr('Jenis')} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div
+            className="jajar"
+            role="group"
+            aria-label={tr('Jenis')}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}
+          >
             {v.cats.map((c, i) => (
               <button
                 key={i}
@@ -232,15 +264,17 @@ export function Checklist() {
             <option value="2">{tr('Sedang')}</option>
             <option value="3">{tr('Menantang')}</option>
           </select>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: '50px', fontWeight: 600 }}>
-            <input
-              type="checkbox"
-              checked={v.sisa}
-              onChange={v.onSisa}
-              style={{ width: '22px', height: '22px', margin: 0, accentColor: '#0B6E57' }}
-            />
-            {tr('Yang belum saja')}
-          </label>
+          {rencana.masuk && (
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: '50px', fontWeight: 600 }}>
+              <input
+                type="checkbox"
+                checked={v.sisa}
+                onChange={v.onSisa}
+                style={{ width: '22px', height: '22px', margin: 0, accentColor: '#0B6E57' }}
+              />
+              {tr('Yang belum saja')}
+            </label>
+          )}
         </div>
         {v.fase.map((f, i) => (
           <section key={i} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 56px' }}>
@@ -258,13 +292,13 @@ export function Checklist() {
                 {f.no}. {f.t}
               </h2>
               <p style={{ margin: '6px 0 0', color: '#6B4A60' }}>{f.w}</p>
-              <p style={{ margin: '2px 0 0', fontWeight: 700, color: '#0B6E57' }}>{f.c}</p>
+              {rencana.masuk && <p style={{ margin: '2px 0 0', fontWeight: 700, color: '#0B6E57' }}>{f.c}</p>}
             </div>
             <ul style={{ flex: '999 1 560px', minWidth: '0', margin: 0, padding: 0, listStyle: 'none' }}>
-              {f.rows.map((r, i) => (
+              {f.rows.map((r) => (
                 <li
-                  key={i}
-                  className="row"
+                  key={r.id}
+                  className="row langkah"
                   style={{
                     display: 'flex',
                     alignItems: 'flex-start',
@@ -273,13 +307,15 @@ export function Checklist() {
                     borderTop: '1.5px solid #E3CDDB',
                   }}
                 >
-                  <input
-                    type="checkbox"
-                    checked={r.on}
-                    onChange={r.tick}
-                    aria-label={r.t}
-                    style={{ flex: 'none', width: '28px', height: '28px', margin: '1px 0 0', accentColor: '#0B6E57' }}
-                  />
+                  {rencana.masuk && (
+                    <input
+                      type="checkbox"
+                      checked={r.on}
+                      onChange={r.tick}
+                      aria-label={r.t}
+                      style={{ flex: 'none', width: '28px', height: '28px', margin: '1px 0 0', accentColor: '#0B6E57' }}
+                    />
+                  )}
                   <div style={{ flex: 1, minWidth: '0' }}>
                     <h3
                       style={{ margin: 0, fontSize: '20px', lineHeight: '1.35', color: r.ink, textDecoration: r.deco }}
@@ -300,8 +336,22 @@ export function Checklist() {
                       <span>{r.lv}</span>
                       <span>{r.w}</span>
                     </div>
+                    {rencana.masuk && r.isi && tulis !== r.id && <p className="kutip">{r.isi}</p>}
+                    {rencana.masuk && tulis === r.id && <Catatan id={r.id} fokus />}
+                    {rencana.masuk && (
+                      <button
+                        type="button"
+                        className="taut"
+                        aria-expanded={tulis === r.id}
+                        aria-label={`${tr(tulis === r.id ? 'Tutup' : r.isi ? 'Ubah jawaban' : 'Tulis jawaban')}: ${r.t}`}
+                        onClick={() => setTulis(tulis === r.id ? '' : r.id)}
+                      >
+                        {tr(tulis === r.id ? 'Tutup' : r.isi ? 'Ubah jawaban' : 'Tulis jawaban')}
+                      </button>
+                    )}
                   </div>
                   <Link
+                    className="caranya"
                     to={r.url}
                     aria-label={`${tr('Lihat caranya:')} ${r.t}`}
                     style={{ flex: 'none', minHeight: '44px', display: 'flex', alignItems: 'center', fontWeight: 700 }}
