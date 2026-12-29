@@ -290,6 +290,66 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `S3` — Culture Coach & Halaman Beranda (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Shilah
+- **PR / Commit:** #11 (`4afbdd7`, memuat `3b6c145` + sinkron `71d3bcd` + revisi `c023a1d`)
+
+### Perubahan yang Diterapkan
+1. **Komponen Culture Coach (`src/components/culture/*`):** `ScenarioCard` (tombol keyboard-accessible `aria-pressed`, umpan balik ikon + teks `role="status" aria-live="polite"`, nol klaim AI), `CultureCoach` (mendukung prop opsional `countryCode?: CountryCode` + fallback aman), `PhraseList` (mendukung prop opsional `countryCode?: CountryCode`), dan `DailyPhrase` (rotasi harian + tombol *Frasa lain* dengan `flex-wrap`).
+2. **Halaman Beranda & kamus UI (`src/pages/HomePage.tsx`, `src/data/translations.ts`):** hero dwibahasa dengan CTA ganda (`/explore` & `/dossier`), `<OpportunityMap />` interaktif dari `M3`, 3 kartu masalah → solusi, `CultureCoach` + `DailyPhrase`, dan alur 5 langkah; seluruh token warna memakai `text-teal-ink` & `text-amber-ink` berkontras WCAG AA.
+3. **Unit/component test:** 6 tes baru (`culture.test.tsx` 4 tes termasuk filter `countryCode="JP"`, `HomePage.test.tsx` 2 tes termasuk verifikasi `<OpportunityMap />`).
+
+### Hasil Verifikasi Nyata (`S3`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing `react-refresh/only-export-components`) |
+| `npm test` | **LULUS** | 16 file, 80/80 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 109.96 kB gzip, CSS 6.10 kB gzip |
+
+### Keterbatasan yang Diketahui
+- `<HomePage />` belum disambungkan ke rute `/` di `src/App.tsx` dan `<CultureCoach countryCode={country.code} />` belum menggantikan kartu sementara di `TrackDetailPage` (area kepemilikan Malik, disambungkan setelah `M4`/`S4` pada `M5`).
+
+---
+
+## Tugas `H3` — ACC Tahap 3 (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Hammad (Tech Lead / Pengawas)
+- **Hasil:** Seluruh Tahap 3 (`A3` PR #8 `e427f91`, `M3` PR #9 `0eddb1c`, `S3` PR #11 `4afbdd7`) lulus verifikasi lokal (16 file, 80/80 tes) dan merge ke `main`. Membuka `S4` (`🟡 SIAP DIKERJAKAN`) sehingga seluruh tugas Tahap 4 aktif (`A4` ✅, `M4` `🔴 REVISI`, `S4` `🟡 SIAP`).
+
+---
+
+## Tugas `S4` — Onboarding Profil & Halaman Tentang YEN (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Shilah
+- **PR / Commit:** #13 (`56cec9d`, memuat `19b45ca`)
+
+### Perubahan yang Diterapkan
+1. **Onboarding profil (`src/components/profile/ProfileForm.tsx`, `ProfilePrompt.tsx`, `index.ts`):** form nama (`maxLength` 40), sekolah (`maxLength` 60), bahasa (`id`/`en`), minat (min. 1) dengan validasi error `role="alert"` dan pemindahan fokus otomatis ke field kosong pertama; `ProfilePrompt` reusable (mode callback `onEdit` atau tautan ke `/about`).
+2. **Halaman Tentang YEN (`src/pages/AboutPage.tsx`):** latar YEN, 3 tantangan utama, tabel pemetaan 5 fitur wajib brief (`overflow-x-auto`), 3 kartu tema/sub-tema, penjelasan privasi `localStorage`, form profil + toast konfirmasi, dan kredit tim.
+3. **Kerangka riset & unit test (`docs/proposal/riset.md`, `profile.test.tsx`, `AboutPage.test.tsx`):** metode wawancara 3–5 pelajar & template pembanding (nol angka fiktif) + 3 tes komponen/halaman baru.
+
+### Hasil Verifikasi Nyata (`S4`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing `react-refresh/only-export-components`) |
+| `npm test` | **LULUS** | 18 file, 83/83 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 109.96 kB gzip, CSS 6.21 kB gzip |
+
+### Keterbatasan yang Diketahui (Dicatat untuk `S5` & `M5`)
+- Hammad tidak mengedit `src/` sesuai kontrak `AGENTS.md`, sehingga 2 perbaikan minor dicatat sebagai tindak lanjut wajib Shilah di `S5`: (1) `ProfileForm.tsx:46,73,130` memakai `L(...)` dari `useApp()` agar sinkron real-time saat toggle Navbar + hapus `as Language`; (2) 3 kartu sub-tema di `AboutPage.tsx:157-182` diselaraskan ke **Technology**, **Language**, **Leadership** (dok. 01 bag. 4).
+- `docs/proposal/riset.md` masih berupa kerangka wawancara & pembanding generik; wajib diisi catatan wawancara nyata + 2 pembanding resmi sebelum `S6`.
+- Wiring rute `/about` ke `<AboutPage />` di `src/App.tsx` dilakukan Malik di `M5`.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

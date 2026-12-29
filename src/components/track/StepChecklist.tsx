@@ -47,7 +47,7 @@ export function StepChecklist({
             <li key={step.id}>
               <label
                 className={[
-                  'flex min-h-11 cursor-pointer items-start gap-3 rounded-control border p-3 transition-colors motion-reduce:transition-none',
+                  'flex min-h-11 cursor-pointer items-start gap-3 rounded-control border p-3 transition-colors motion-reduce:transition-none focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-sky',
                   isChecked
                     ? 'border-teal-border bg-teal-light/60'
                     : 'border-line bg-paper hover:border-navy/35 hover:bg-surface-muted',

@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (28 Desember 2026 — H-2 Deadline 30 Des):** Tahap 1 (`H1`), Tahap 2 (`H2`), **`M3` (PR #9: `OpportunityMap` + `ExplorePage` + `/squads`)**, **`A3` (PR #8)**, dan **`A4` (PR #10: `DossierPage`, `VisaStamp`, `ReadinessRing`, `GlobalChecklist`)** sudah masuk `main` (**14 file, 74/74 tes lulus**). Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M4`** Detail Track + pasang `/dossier` (Malik), **`S3`** `CultureCoach` & `HomePage` (Shilah — **prioritas mendesak**), dan `A5` menunggu `M4` + `S4` (Alghifary).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** Tahap 1–3 (`H1–H3`), **`A4` (PR #10)**, dan **`S4` (PR #13: `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md`)** sudah masuk `main` (**18 file, 83/83 tes lulus**). Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M4`** `🔴 REVISI` cepat PR #12 (Malik: 2 poin — penentu tutup `H4` & buka `M5`/`A5`), **`S5`** `🟡 SIAP DIKERJAKAN` (Shilah: 2 perbaikan `S4` + polishing + audit copy ID/EN), dan `A5` menunggu `M4` (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 3–4 · `M1–M3`, `S1–S2`, `A1–A4` ✅ (74/74 tes) · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 4–5 · `H1–H3` ✅ · `M1–M3`, `S1–S4`, `A1–A4` ✅ (83/83 tes) · `M4` `🔴 REVISI`, `S5` `🟡 SIAP` · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H3` & `H4`** `🔵 SEDANG DIKERJAKAN` *(`M3` ✅, `A4` ✅)* | `M3` (`0eddb1c`) dan `A4` (`b8ac02d`, 74/74 tes) sudah merge. Menunggu PR `M4` (Malik) dan follow up mendesak `S3` → `S4` (Shilah) agar seluruh 6 halaman selesai sebelum uji/deploy 29 Des. |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M4`** `🟡 SIAP DIKERJAKAN` *(`M3` ✅)* | `git pull origin main`, bangun `TrackDetailPage`, `StepChecklist`, `ClaimPanel` (pakai `<CostCalculator />` & `<VisaStamp />`), dan sambungkan `<DossierPage />` pada `/dossier` di `src/App.tsx` (`feat/malik-m4-track-detail`). |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S3`** `🟡 SIAP DIKERJAKAN` *(`S2` ✅ — prioritas mendesak)* | `git pull origin main`, bangun `CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, dan `HomePage.tsx` (komponen `<OpportunityMap />` sudah tersedia di `main`; jangan edit `src/App.tsx`). |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `✅ DISETUJUI HAMMAD` *(tunggu `M4` & `S4` untuk `A5`)* | `A1–A4` tuntas (`b8ac02d`, 74/74 tes). `A5` (polishing + uji lintas browser `docs/TEST_REPORT.md`) dibuka begitu `M4` & `S4` masuk `main`. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H4`** `🔵 SEDANG DIKERJAKAN` *(`A4` ✅, `S4` ✅)* | `S4` (PR #13 `56cec9d`, 83/83 tes) sudah merge. Tinggal menunggu push revisi 2 menit `M4` (PR #12) untuk menutup `H4` dan membuka `M5` (wiring semua rute + deploy Vercel) serta `A5` (QA lintas browser). |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M4`** `🔴 REVISI` *(PR #12 — prioritas mendesak)* | Perbaiki 2 poin cepat di `feat/malik-m4-track-detail`: tambah `focus-within:outline` pada `<label>` di `StepChecklist.tsx` dan hapus 1 baris kosong di tabel `docs/AI_USAGE.md`. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🟡 SIAP DIKERJAKAN` *(`S4` ✅)* | `git pull origin main`, buat `feat/shilah-s5-polish`: bereskan 2 catatan `S4` (`L(...)` + nol `as` di `ProfileForm.tsx`, 3 sub-tema `Technology/Language/Leadership` di `AboutPage.tsx`), audit copy ID/EN + unslop, dan lengkapi `docs/proposal/riset.md` (screenshot tunggu live URL `M5`). |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `✅ DISETUJUI HAMMAD` *(tunggu `M4` untuk `A5`)* | `A1–A4` tuntas (`b8ac02d`). `A5` (polishing + integrasi `<ProfilePrompt />` + uji lintas browser `docs/TEST_REPORT.md`) dibuka begitu `M4` (PR #12) merge ke `main`. |
 
 ---
 
