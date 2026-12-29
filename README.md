@@ -295,29 +295,33 @@ erDiagram
 
 ```text
 nomadscholar/
-├── docs/                 # Dokumen 00–10: konsep, PRD, flow, desain, pembagian tugas
+├── docs/                 # Dokumen 00–10: konsep, PRD, flow, desain, pembagian tugas, proposal
 ├── prototype/            # Prototipe klik awal (konsep lama), referensi saja
-├── public/               # (Hari 1, Malik) aset statis
-├── src/                  # (Hari 1, Malik) aplikasi React; lihat docs/05
-│   ├── components/{ui,layout,explore,track,dossier,squad,culture}/
+├── public/               # Aset statis (favicon.svg)
+├── src/                  # Aplikasi React + TypeScript
+│   ├── components/{ui,layout,explore,track,dossier,squad,culture,profile}/
 │   ├── context/AppContext.tsx
 │   ├── data/{opportunities,tracks,countries,culture,squads,checklist,translations}.ts
-│   ├── pages/            # 6 halaman
+│   ├── hooks/useApp.ts
+│   ├── pages/{HomePage,ExplorePage,TrackDetailPage,DossierPage,SquadsPage,AboutPage,NotFoundPage}.tsx
 │   ├── types/index.ts
-│   └── utils/
-├── DESIGN.md             # (Hari 2, Shilah) arah desain untuk anti-slop
+│   └── utils/{cost,format,progress,squads,storage}.ts
+├── DESIGN.md             # Arah desain untuk anti-slop
+├── vercel.json           # Rewrite SPA ke index.html untuk routing client-side
 └── README.md
 ```
 
 ## 9. Menjalankan secara lokal
 
-**Aplikasi utama** (setelah setup hari pertama):
+**Aplikasi utama:**
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # hasil build di dist/
-npm test         # unit test utils
+npm run dev        # http://localhost:5173
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint .
+npm test           # vitest run (unit & integration tests)
+npm run build      # hasil build di dist/
 ```
 
 **Prototipe referensi** (tanpa install):
