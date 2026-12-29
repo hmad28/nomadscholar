@@ -15,13 +15,15 @@ Dokumen ini menjadi bahan Bab 2 proposal. Temuan berikut belum diklaim sebagai s
 
 ## Catatan Wawancara
 
-| Peserta | Konteks sekolah | Informasi yang perlu dicatat |
-| :--- | :--- | :--- |
-| Pelajar 1 | Isi saat wawancara | Asal informasi peluang, hambatan, kebutuhan fitur |
-| Pelajar 2 | Isi saat wawancara | Asal informasi peluang, hambatan, kebutuhan fitur |
-| Pelajar 3 | Isi saat wawancara | Asal informasi peluang, hambatan, kebutuhan fitur |
-| Pelajar 4 | Opsional | Asal informasi peluang, hambatan, kebutuhan fitur |
-| Pelajar 5 | Opsional | Asal informasi peluang, hambatan, kebutuhan fitur |
+Status pengumpulan: **belum selesai**. Kolom berikut hanya struktur pencatatan dan bukan temuan yang sudah dibuktikan.
+
+| Peserta | Tingkatan/konteks | Temuan singkat | Bukti/catatan |
+| :--- | :--- | :--- | :--- |
+| Pelajar 1 | Belum diisi setelah persetujuan | Belum diisi | Lampiran izin, catatan wawancara |
+| Pelajar 2 | Belum diisi setelah persetujuan | Belum diisi | Lampiran izin, catatan wawancara |
+| Pelajar 3 | Belum diisi setelah persetujuan | Belum diisi | Lampiran izin, catatan wawancara |
+| Pelajar 4 (opsional) | Belum diisi | Belum diisi | Lampiran izin, catatan wawancara |
+| Pelajar 5 (opsional) | Belum diisi | Belum diisi | Lampiran izin, catatan wawancara |
 
 Gunakan persetujuan pelajar/guru pendamping sebelum mencatat identitas. Catatan proposal tidak menyertakan nama atau data pribadi.
 
@@ -32,4 +34,7 @@ Gunakan persetujuan pelajar/guru pendamping sebelum mencatat identitas. Catatan 
 | Pencarian beasiswa umum | Menyediakan daftar peluang dan persyaratan | NomadScholar mengurutkan persiapan menjadi Action Track dan memvisualkan progres. |
 | Platform komunitas pelajar | Memfasilitasi diskusi lintas anggota | NomadScholar menambahkan squad, leaderboard, dan dossier kesiapan dalam satu alur. |
 
-Nama dan fitur pembanding harus dicentang ulang dari situs resmi pada tahap revisi proposal agar tanggal akses dan pernyataan akurat.
+| Nama pembanding rencana | Status verifikasi |
+| :--- | :--- |
+| Schoters | Perlu pencentangan fitur, tanggal akses, dan tautan resmi |
+| Platform komunitas/pencarian beasiswa resmi yang dipilih tim | Perlu nama, fitur, dan tautan resmi sebelum dimasukkan ke Bab 2 |

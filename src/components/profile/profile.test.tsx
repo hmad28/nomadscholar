@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '../../context/AppContext';
+import { useApp } from '../../hooks/useApp';
 import { ProfileForm } from './ProfileForm';
 import { ProfilePrompt } from './ProfilePrompt';
 
@@ -28,6 +29,15 @@ function renderProfile(ui: React.ReactNode) {
   );
 }
 
+function LanguageControl() {
+  const { setLanguage } = useApp();
+  return (
+    <button type="button" onClick={() => setLanguage('en')}>
+      Switch language
+    </button>
+  );
+}
+
 beforeEach(() => {
   vi.stubGlobal('localStorage', createMemoryStorage());
   document.documentElement.lang = 'id';
@@ -39,6 +49,25 @@ afterEach(() => {
 });
 
 describe('Profile components (S4)', () => {
+  it('updates profile copy when the app language changes', () => {
+    renderProfile(
+      <>
+        <LanguageControl />
+        <ProfileForm />
+      </>,
+    );
+
+    expect(
+      screen.getByRole('heading', { name: 'Lengkapi profil penjelajah' }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language' }));
+
+    expect(
+      screen.getByRole('heading', { name: 'Complete your explorer profile' }),
+    ).toBeInTheDocument();
+  });
+
   it('rejects empty required fields and focuses the name field', () => {
     renderProfile(<ProfileForm />);
 

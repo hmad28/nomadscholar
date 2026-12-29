@@ -156,26 +156,26 @@ export function AboutPage() {
       <section className="grid gap-4 md:grid-cols-3" aria-label={L({ id: 'Tiga sub-tema', en: 'Three subthemes' })}>
         {[
           {
-            title: L({ id: 'Young Innovators', en: 'Young Innovators' }),
+            title: L({ id: 'Technology', en: 'Technology' }),
             text: L({
-              id: 'Belajar mengubah masalah nyata menjadi produk yang teruji.',
-              en: 'Turn real problems into a product that can be demonstrated.',
+              id: 'Website ringan dan responsif, peta peluang interaktif, serta kalkulator biaya hidup.',
+              en: 'A lightweight responsive website, interactive opportunity map, and cost calculator.',
             }),
             accent: 'technology' as const,
           },
           {
-            title: L({ id: 'Global Explorers', en: 'Global Explorers' }),
+            title: L({ id: 'Language', en: 'Language' }),
             text: L({
-              id: 'Mengenal peluang, budaya, bahasa, dan konteks lintas negara.',
-              en: 'Explore opportunities, culture, language, and cross-country context.',
+              id: 'Sistem dwibahasa ID/EN dan Culture Coach untuk skenario budaya serta frasa lokal.',
+              en: 'A bilingual ID/EN system and Culture Coach for social scenarios and local phrases.',
             }),
             accent: 'language' as const,
           },
           {
-            title: L({ id: 'Kesiapan bersama', en: 'Shared readiness' }),
+            title: L({ id: 'Leadership', en: 'Leadership' }),
             text: L({
-              id: 'Mengubah langkah kecil menjadi progres yang dapat dilihat bersama.',
-              en: 'Turn small steps into progress the community can see.',
+              id: 'Study Squad lintas sekolah, Action Track kepemimpinan, dan kontribusi yang tercatat.',
+              en: 'Cross-school Study Squads, leadership action tracks, and visible recorded contributions.',
             }),
             accent: 'leadership' as const,
           },
