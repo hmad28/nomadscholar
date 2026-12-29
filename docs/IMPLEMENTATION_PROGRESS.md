@@ -323,6 +323,33 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `S4` — Onboarding Profil & Halaman Tentang YEN (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Shilah
+- **PR / Commit:** #13 (`56cec9d`, memuat `19b45ca`)
+
+### Perubahan yang Diterapkan
+1. **Onboarding profil (`src/components/profile/ProfileForm.tsx`, `ProfilePrompt.tsx`, `index.ts`):** form nama (`maxLength` 40), sekolah (`maxLength` 60), bahasa (`id`/`en`), minat (min. 1) dengan validasi error `role="alert"` dan pemindahan fokus otomatis ke field kosong pertama; `ProfilePrompt` reusable (mode callback `onEdit` atau tautan ke `/about`).
+2. **Halaman Tentang YEN (`src/pages/AboutPage.tsx`):** latar YEN, 3 tantangan utama, tabel pemetaan 5 fitur wajib brief (`overflow-x-auto`), 3 kartu tema/sub-tema, penjelasan privasi `localStorage`, form profil + toast konfirmasi, dan kredit tim.
+3. **Kerangka riset & unit test (`docs/proposal/riset.md`, `profile.test.tsx`, `AboutPage.test.tsx`):** metode wawancara 3–5 pelajar & template pembanding (nol angka fiktif) + 3 tes komponen/halaman baru.
+
+### Hasil Verifikasi Nyata (`S4`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing `react-refresh/only-export-components`) |
+| `npm test` | **LULUS** | 18 file, 83/83 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 109.96 kB gzip, CSS 6.21 kB gzip |
+
+### Keterbatasan yang Diketahui (Dicatat untuk `S5` & `M5`)
+- Hammad tidak mengedit `src/` sesuai kontrak `AGENTS.md`, sehingga 2 perbaikan minor dicatat sebagai tindak lanjut wajib Shilah di `S5`: (1) `ProfileForm.tsx:46,73,130` memakai `L(...)` dari `useApp()` agar sinkron real-time saat toggle Navbar + hapus `as Language`; (2) 3 kartu sub-tema di `AboutPage.tsx:157-182` diselaraskan ke **Technology**, **Language**, **Leadership** (dok. 01 bag. 4).
+- `docs/proposal/riset.md` masih berupa kerangka wawancara & pembanding generik; wajib diisi catatan wawancara nyata + 2 pembanding resmi sebelum `S6`.
+- Wiring rute `/about` ke `<AboutPage />` di `src/App.tsx` dilakukan Malik di `M5`.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

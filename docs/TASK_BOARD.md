@@ -42,8 +42,8 @@ flowchart TD
 | **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `✅ DISETUJUI HAMMAD` — Tahap 1 tuntas (`main` terproteksi, 4 collaborator, `M1`/`A1`/`S1` ✅) | **`M1`** `✅ DISETUJUI HAMMAD` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `✅ DISETUJUI HAMMAD` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` (PR #4) | **`A1`** `✅ DISETUJUI HAMMAD` — `types/` (PR #1) + `utils/` & unit test (PR #3) |
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
-| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔵 SEDANG DIKERJAKAN` — `A4` ✅ (PR #10); `M4` `🔴 REVISI` (PR #12); `S4` `🟡 SIAP DIKERJAKAN` | **`M4`** `🔴 REVISI` — Detail Action Track + ClaimPanel + `/dossier` (PR #12: `focus-within:outline` & `AI_USAGE.md`) | **`S4`** `🟡 SIAP DIKERJAKAN` — Onboarding profil + Tentang YEN + `riset.md` *(prioritas hari ini)* | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
-| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔒 TERKUNCI` — ACC rilis, demo end-to-end di live URL | **`M5`** `🔒 TERKUNCI` — Polishing + deploy Vercel + README | **`S5`** `🔒 TERKUNCI` — Polishing + audit copy ID/EN + screenshot | **`A5`** `🔒 TERKUNCI` — Polishing + uji lintas browser + `TEST_REPORT.md` |
+| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔵 SEDANG DIKERJAKAN` — `A4` ✅ (PR #10), `S4` ✅ (PR #13); tinggal `M4` `🔴 REVISI` (PR #12) | **`M4`** `🔴 REVISI` — Detail Action Track + ClaimPanel + `/dossier` (PR #12: `focus-within:outline` & `AI_USAGE.md`) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
+| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔒 TERKUNCI` — ACC rilis, demo end-to-end di live URL | **`M5`** `🔒 TERKUNCI` — Polishing + deploy Vercel + README *(menunggu `M4`)* | **`S5`** `🟡 SIAP DIKERJAKAN` — Polishing + 2 perbaikan `S4` + audit copy ID/EN *(screenshot tunggu live URL `M5`)* | **`A5`** `🔒 TERKUNCI` — Polishing + uji lintas browser + `TEST_REPORT.md` *(menunggu `M4`)* |
 | **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
 
 ---
@@ -75,7 +75,7 @@ flowchart TD
 - **Langkah:** klik negara di peta Beranda → Explore terfilter; kombinasi filter + search; gabung/keluar squad; kalkulator menghitung benar *(terverifikasi 16 file, 80/80 tes lulus di `main`)*.
 
 ### Tugas `H4` — ACC Tahap 4 & Pendaftaran Lomba
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(`A4` ✅ PR #10 `b8ac02d`; `M4` PR #12 `🔴 REVISI`; `S4` `🟡 SIAP DIKERJAKAN`)* · **Membuka kunci:** `M5`, `S5`, `A5`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(`A4` ✅ PR #10 `b8ac02d`, `S4` ✅ PR #13 `56cec9d`; tinggal `M4` PR #12 `🔴 REVISI`)* · **Membuka kunci:** `M5`, `S5` *(sudah dibuka paralel untuk polishing/copy)*, `A5`
 - **Langkah:**
   1. **Pastikan ketua tim sudah mendaftar di itfest.idn.sch.id dan berstatus "Terverifikasi" paling lambat 25 Des.**
   2. Jalankan alur demo lengkap (dok. 04 bagian 2) di `npm run dev`: profil → peta → track → claim → dossier → squad.
@@ -235,27 +235,28 @@ flowchart TD
   - [x] Beranda rapi di 360px dan 1440px, CTA berfungsi *(+ `<OpportunityMap />`, token `text-teal-ink`/`text-amber-ink`, dan `flex-wrap` di `DailyPhrase`)*
   - [x] `typecheck`, `lint`, `build` lulus *(+ 16 file, 80/80 tes lulus di lokal)*
 
-### Tugas `S4` — Onboarding Profil & Halaman Tentang YEN
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `S3` ACC — prioritas hari ini, H-1 deadline 30 Des; jangan edit `src/App.tsx`, routing `/about` dan integrasi `<ProfilePrompt />` disambungkan Malik/Alghifary)*
-- **Branch:** `feat/shilah-s4-profile-about`
-- **File:** `src/components/profile/**` (`ProfileForm`, `ProfilePrompt`), `src/pages/AboutPage.tsx`
+### Tugas `S4` — Onboarding Profil & Halaman Tentang YEN *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #13 `56cec9d`, memuat `19b45ca`; 2 catatan kecil & pengisian `riset.md` dilanjutkan di `S5`)
+- **Branch:** `feat/shilah-s4-profile-about` *(merged & deleted)*
+- **File:** `src/components/profile/**` (`ProfileForm`, `ProfilePrompt`, `index.ts`, `profile.test.tsx`), `src/pages/AboutPage.tsx`, `src/pages/AboutPage.test.tsx`, `docs/proposal/riset.md`
 - **Langkah konkret:**
   1. `ProfileForm` (modal/halaman): nama (`maxLength` 40), sekolah (60), bahasa, minat (min. 1). Validasi dengan pesan error jelas, fokus ke field yang salah. Simpan via `setProfile()`.
   2. `ProfilePrompt`: kartu ajakan isi profil, dipakai Malik di Detail Track dan Alghifary di Dossier.
   3. `AboutPage`: latar YEN, 3 masalah, **tabel pemetaan fitur brief** (dok. 03 bagian 2), 3 sub-tema, privasi data, kredit tim.
   4. Kumpulkan riset singkat 3–5 pelajar + 2 aplikasi sejenis (bahan Bab 2) di `docs/proposal/riset.md`.
 - **Checklist ACC Hammad:**
-  - [ ] Form menolak input kosong dengan pesan yang jelas
-  - [ ] Tabel pemetaan fitur brief tampil di halaman Tentang
-  - [ ] `typecheck`, `lint`, `build` lulus
+  - [x] Form menolak input kosong dengan pesan yang jelas *(teruji di `profile.test.tsx`, fokus ke field kosong)*
+  - [x] Tabel pemetaan fitur brief tampil di halaman Tentang *(5 baris fitur wajib teruji di `AboutPage.test.tsx`)*
+  - [x] `typecheck`, `lint`, `build` lulus *(+ 18 file, 83/83 tes lulus di lokal)*
 
 ### Tugas `S5` — Polishing, Audit Copy & Screenshot
-- **Status:** `🔒 TERKUNCI` *(menunggu `S4`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `S4` ACC — selesaikan 2 tindak lanjut `S4` + audit copy ID/EN + polishing dulu; screenshot live URL menyusul begitu `M5` deploy)*
 - **Branch:** `feat/shilah-s5-polish`
 - **Langkah konkret:**
-  1. **unslop** + **anti-slop** di Beranda, Tentang, Culture Coach.
-  2. Baca ulang **semua** teks ID & EN di semua halaman. Kirim catatan typo ke pemilik file lain lewat Permintaan Serah Terima.
-  3. Ambil screenshot asli semua halaman (375px & 1280px) dari live URL untuk proposal Bab 6 → `docs/proposal/screenshots/`.
+  1. **Tindak lanjut wajib `S4`:** (a) ganti kondisi state lokal `language === 'id'` di `src/components/profile/ProfileForm.tsx:46,73` ke `L(...)` dari `useApp()` agar ikut berubah saat toggle Navbar + hapus cast `as Language` (`:130`); (b) selaraskan 3 kartu sub-tema `src/pages/AboutPage.tsx:157-182` dengan dok. 01 bagian 4 (**Technology**, **Language**, **Leadership**); (c) lengkapi wawancara nyata 3–5 pelajar & 2 nama pembanding asli di `docs/proposal/riset.md` sebelum `S6`.
+  2. **unslop** + **anti-slop** di Beranda, Tentang, Culture Coach.
+  3. Baca ulang **semua** teks ID & EN di semua halaman. Kirim catatan typo ke pemilik file lain lewat Permintaan Serah Terima.
+  4. Ambil screenshot asli semua halaman (375px & 1280px) dari live URL untuk proposal Bab 6 → `docs/proposal/screenshots/`.
 
 ### Tugas `S6` — Proposal PDF & Naskah Video
 - **Status:** `🔒 TERKUNCI` *(menunggu `S5`)*
