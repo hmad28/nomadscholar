@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Seluruh Tahap 1–4 (`H1–H4`, `M1–M4`, `S1–S4`, `A1–A4`) resmi tuntas di `main` (19 file, 86/86 tes lulus)!** Tim masuk **Tahap 5 (Integrasi Akhir, Polishing, Uji & Deploy Vercel)** di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M5`** (Malik — prioritas wiring 6 rute + deploy Vercel), **`S5`** (Shilah — 2 perbaikan `S4` + audit copy ID/EN + screenshot live URL), dan **`A5`** (Alghifary — `<ProfilePrompt />` + QA lintas browser `docs/TEST_REPORT.md`).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Seluruh 6 halaman nyata + `vercel.json` + polishing `ProfileForm`/`AboutPage` sudah hidup di `main` (PR #14 `M5` bag. 1 & PR #15 `S5` bag. 1 — 19 file, 87/87 tes lulus)!** Sisa Tahap 5 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M5` bag. 2** (deploy live URL Vercel + pasang URL/screenshot di `README.md`), **`A5`** (Alghifary — `<ProfilePrompt />` + QA lintas browser `docs/TEST_REPORT.md`), dan **`S5` bag. 2** (screenshot 375px/1280px live URL + lengkapi `riset.md`).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 5 · `H1–H4` ✅ · `M1–M4`, `S1–S4`, `A1–A4` ✅ (86/86 tes) · `M5`, `S5`, `A5` `🟡 SIAP` · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 5 · `H1–H4` ✅ · 6 halaman live di `main` (87/87 tes) · `M5` & `S5` bag. 1 ✅ · `A5` `🟡 SIAP` · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(`H1–H4` ✅)* | Seluruh Tahap 4 (`M4` PR #12 `51869fa`, `S4` PR #13, `A4` PR #10 — 86/86 tes) tuntas! Memantau `M5` (wiring semua 6 rute + deploy Vercel), `S5` (polishing + audit copy + screenshot), dan `A5` (QA lintas browser) agar `M6`/`S6`/`A6` siap besok 30 Des. |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M5`** `🟡 SIAP DIKERJAKAN` *(`M4` ✅ — prioritas pertama)* | `git pull origin main`, buat `feat/malik-m5-deploy`: sambungkan `<HomePage />` (`/`) & `<AboutPage />` (`/about`) di `src/App.tsx`, pasang `<CultureCoach countryCode={country.code} />`, `<PhraseList />` & `<ProfilePrompt />` di `TrackDetailPage.tsx`, tambah `vercel.json`, deploy Vercel, dan perbarui `README.md`. |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🟡 SIAP DIKERJAKAN` *(`S4` ✅)* | `git pull origin main`, buat `feat/shilah-s5-polish`: bereskan 2 catatan `S4` (`L(...)` + nol `as` di `ProfileForm.tsx`, 3 sub-tema `Technology/Language/Leadership` di `AboutPage.tsx`), audit copy ID/EN + unslop, lengkapi `docs/proposal/riset.md`, dan ambil screenshot 375px/1280px dari live URL `M5`. |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🟡 SIAP DIKERJAKAN` *(`A4` ✅)* | `git pull origin main`, buat `feat/alghifary-a5-qa`: ganti ajakan profil inline di `DossierPage` & `SquadsPage` memakai `<ProfilePrompt />`, jalankan audit unslop/anti-slop + QA 3 browser × 3 viewport (Chrome/Edge/Firefox × 375/768/1280px), dan tulis `docs/TEST_REPORT.md`. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(`M5` & `S5` bag. 1 ✅)* | PR #14 (`bdb676d`, 6 rute + `vercel.json`) & PR #15 (`315093b`, polishing `ProfileForm`/`AboutPage`) sudah merge (87/87 tes lulus). Menunggu deploy live URL Vercel, `A5` QA lintas browser, dan screenshot `S5` untuk tutup `H5` & buka Tahap 6. |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #14)* | Wiring 6 rute, `<CultureCoach />`, `<PhraseList />`, `<ProfilePrompt />`, & `vercel.json` selesai. Sisa Bag. 2: deploy ke live URL Vercel, perbarui `README.md` (live URL + screenshot asli), dan bereskan temuan `A5` bila ada. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #15)* | Perbaikan `ProfileForm` (`L(...)`, nol `as`), 3 sub-tema `AboutPage`, & transparansi `riset.md` selesai. Sisa Bag. 2: ambil screenshot 375px & 1280px dari live URL ke `docs/proposal/screenshots/` dan lengkapi wawancara nyata di `riset.md`. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🟡 SIAP DIKERJAKAN` *(`A4` ✅ — seluruh 6 rute sudah aktif)* | `git pull origin main`, buat `feat/alghifary-a5-qa`: ganti ajakan profil inline di `DossierPage` & `SquadsPage` memakai `<ProfilePrompt />`, jalankan QA 3 browser × 3 viewport (Chrome/Edge/Firefox × 375/768/1280px) di seluruh 6 halaman nyata, dan tulis `docs/TEST_REPORT.md`. |
 
 ---
 

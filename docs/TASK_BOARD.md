@@ -43,7 +43,7 @@ flowchart TD
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `✅ DISETUJUI HAMMAD` — Tahap 4 tuntas (`M4`/`S4`/`A4` ✅) | **`M4`** `✅ DISETUJUI HAMMAD` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
-| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — Pantau integrasi akhir, deploy Vercel & QA (`M5`/`S5`/`A5` aktif) | **`M5`** `🟡 SIAP DIKERJAKAN` — Wiring `/`, `/about`, `<CultureCoach />`, `<ProfilePrompt />` + deploy Vercel + README | **`S5`** `🟡 SIAP DIKERJAKAN` — Polishing + 2 perbaikan `S4` + audit copy ID/EN + screenshot live URL | **`A5`** `🟡 SIAP DIKERJAKAN` — Polishing + `<ProfilePrompt />` (Dossier/Squads) + QA lintas browser + `TEST_REPORT.md` |
+| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — 6 rute nyata sudah hidup di `main` (87/87 tes); tunggu live URL Vercel, `A5` QA, & screenshot `S5` | **`M5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #14: 6 rute, `CultureCoach`, `ProfilePrompt`, `vercel.json`); sisa: deploy live URL Vercel + README | **`S5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #15: 2 fix `S4` + copy); sisa: screenshot live URL & data `riset.md` | **`A5`** `🟡 SIAP DIKERJAKAN` — Polishing + `<ProfilePrompt />` (Dossier/Squads) + QA lintas browser + `TEST_REPORT.md` |
 | **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
 
 ---
@@ -81,7 +81,7 @@ flowchart TD
   2. Jalankan alur demo lengkap (dok. 04 bagian 2) segera setelah `M5` menyambungkan seluruh 6 rute & deploy Vercel.
 
 ### Tugas `H5` — ACC Rilis
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-29 pasca `H4` tuntas; `M5`, `S5`, `A5` semua aktif paralel)* · **Membuka kunci:** `M6`, `S6`, `A6`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-29; `M5` bag. 1 PR #14 `bdb676d` & `S5` bag. 1 PR #15 `315093b` sudah merge — 19 file, 87/87 tes; tunggu deploy live URL Vercel, `A5` QA, & screenshot `S5`)* · **Membuka kunci:** `M6`, `S6`, `A6`
 - **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
 
 ### Tugas `H6` — Submission Final
@@ -162,18 +162,18 @@ flowchart TD
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(19 file, 86/86 tes lulus di lokal)*
 
 ### Tugas `M5` — Polishing, Deploy Vercel & README
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `M4`/`S4`/`A4` ACC — prioritas hari ini agar live URL segera siap untuk screenshot `S5` & QA `A5`)*
-- **Branch:** `feat/malik-m5-deploy`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #14 `bdb676d`: seluruh 6 rute nyata, `<CultureCoach />`, `<PhraseList />`, `<ProfilePrompt />`, `vercel.json`, & struktur `README.md`; sisa Bag. 2: deploy live URL Vercel, tambah live URL + screenshot asli di `README.md`, dan perbaiki bug milik Malik dari `A5`)*
+- **Branch:** `feat/malik-m5-deploy` *(Bag. 1 merged & deleted; buka branch baru untuk Bag. 2 setelah live URL & `A5` siap)*
 - **File:** halaman & komponen milik Malik (`src/App.tsx`, `src/pages/TrackDetailPage.tsx`, `src/pages/ExplorePage.tsx`, `src/components/explore/**`), `vercel.json` (rewrite SPA ke `index.html`), `README.md`
 - **Langkah konkret:**
-  1. **Integrasi final lintas tugas:** (a) sambungkan `<HomePage />` pada `/` dan `<AboutPage />` pada `/about` di `src/App.tsx`; (b) pasang `<CultureCoach countryCode={country.code} />` + `<PhraseList countryCode={country.code} />` (dari `src/components/culture`) untuk `widget === 'culture-coach'` dan ganti ajakan profil inline dengan `<ProfilePrompt />` (dari `src/components/profile`) di `src/pages/TrackDetailPage.tsx`.
-  2. Jalankan **unslop** + **anti-slop** di Explore & Detail Track, perbaiki semua FAIL.
-  3. Deploy ke Vercel (import repo GitHub). Tambah `vercel.json` agar refresh di `/tracks/xyz` tidak 404.
-  4. Perbarui `README.md`: live URL, screenshot asli, cara run, struktur folder final.
+  1. ~~**Integrasi final lintas tugas:** (a) sambungkan `<HomePage />` pada `/` dan `<AboutPage />` pada `/about` di `src/App.tsx`; (b) pasang `<CultureCoach countryCode={country.code} />` + `<PhraseList countryCode={country.code} />` (dari `src/components/culture`) untuk `widget === 'culture-coach'` dan ganti ajakan profil inline dengan `<ProfilePrompt />` (dari `src/components/profile`) di `src/pages/TrackDetailPage.tsx`.~~ *(Selesai di PR #14)*
+  2. ~~Tambah `vercel.json` agar refresh di `/tracks/xyz` tidak 404.~~ *(Selesai di PR #14)*
+  3. Deploy ke Vercel (import repo GitHub) dan verifikasi live URL publik + refresh semua rute tidak 404.
+  4. Perbarui `README.md`: live URL dan screenshot asli.
   5. Perbaiki bug yang dilaporkan Alghifary di `TEST_REPORT.md` untuk file milik Malik.
 - **Checklist ACC Hammad:**
   - [ ] Live URL bisa dibuka publik, refresh di semua rute tidak 404
-  - [ ] Laporan anti-slop PASS untuk halaman Malik
+  - [x] Laporan anti-slop PASS untuk halaman Malik *(PR #14: seluruh 6 rute + `CultureCoach`/`ProfilePrompt` teruji 87/87 tes)*
   - [ ] README berisi live URL + screenshot asli
 
 ### Tugas `M6` — Proposal Bab 4–5 & Edit Video
@@ -251,11 +251,11 @@ flowchart TD
   - [x] `typecheck`, `lint`, `build` lulus *(+ 18 file, 83/83 tes lulus di lokal)*
 
 ### Tugas `S5` — Polishing, Audit Copy & Screenshot
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `S4` ACC — selesaikan 2 tindak lanjut `S4` + audit copy ID/EN + polishing dulu; screenshot live URL menyusul begitu `M5` deploy)*
-- **Branch:** `feat/shilah-s5-polish`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #15 `315093b`: `ProfileForm` pakai `L(...)` + nol `as` + tes bilingual, 3 sub-tema `AboutPage` selaras dok. 01, & `riset.md` transparan; sisa Bag. 2: screenshot 375px/1280px dari live URL ke `docs/proposal/screenshots/` + data wawancara nyata sebelum `S6`)*
+- **Branch:** `feat/shilah-s5-polish` *(Bag. 1 merged & deleted; buka branch baru untuk Bag. 2 saat live URL aktif)*
 - **Langkah konkret:**
-  1. **Tindak lanjut wajib `S4`:** (a) ganti kondisi state lokal `language === 'id'` di `src/components/profile/ProfileForm.tsx:46,73` ke `L(...)` dari `useApp()` agar ikut berubah saat toggle Navbar + hapus cast `as Language` (`:130`); (b) selaraskan 3 kartu sub-tema `src/pages/AboutPage.tsx:157-182` dengan dok. 01 bagian 4 (**Technology**, **Language**, **Leadership**); (c) lengkapi wawancara nyata 3–5 pelajar & 2 nama pembanding asli di `docs/proposal/riset.md` sebelum `S6`.
-  2. **unslop** + **anti-slop** di Beranda, Tentang, Culture Coach.
+  1. ~~**Tindak lanjut wajib `S4`:** (a) ganti kondisi state lokal `language === 'id'` di `src/components/profile/ProfileForm.tsx:46,73` ke `L(...)` dari `useApp()` agar ikut berubah saat toggle Navbar + hapus cast `as Language` (`:130`); (b) selaraskan 3 kartu sub-tema `src/pages/AboutPage.tsx:157-182` dengan dok. 01 bagian 4 (**Technology**, **Language**, **Leadership**).~~ *(Selesai di PR #15)*
+  2. Lengkapi wawancara nyata 3–5 pelajar & 2 nama pembanding resmi di `docs/proposal/riset.md` sebelum `S6`.
   3. Baca ulang **semua** teks ID & EN di semua halaman. Kirim catatan typo ke pemilik file lain lewat Permintaan Serah Terima.
   4. Ambil screenshot asli semua halaman (375px & 1280px) dari live URL untuk proposal Bab 6 → `docs/proposal/screenshots/`.
 

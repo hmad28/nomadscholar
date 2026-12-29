@@ -382,6 +382,31 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `M5` (Bagian 1) & `S5` (Bagian 1) — Integrasi 6 Rute, `vercel.json` & Polishing Copy (`🔵 SEDANG DIKERJAKAN`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Malik Ibrahim (`M5` PR #14 `bdb676d`, memuat `c616033`) & Shilah (`S5` PR #15 `315093b`, memuat `72caf2d`)
+
+### Perubahan yang Diterapkan
+1. **Integrasi penuh 6 halaman & SPA rewrite (`M5` PR #14):** `src/App.tsx` kini merender `<HomePage />` (`/`), `<ExplorePage />` (`/explore`), `<TrackDetailPage />` (`/tracks/:id`), `<DossierPage />` (`/dossier`), `<SquadsPage />` (`/squads`), `<AboutPage />` (`/about`), dan `<NotFoundPage />` (`*`); `src/pages/TrackDetailPage.tsx` memakai `<ProfilePrompt />`, `<CultureCoach countryCode={country.code} />`, dan `<PhraseList countryCode={country.code} />`; menambah `vercel.json` rewrite SPA (`/(.*) -> /index.html`); memperbarui struktur folder & perintah lokal `README.md` serta tes integrasi `TrackDetailPage.test.tsx`.
+2. **Polishing & konsistensi copy (`S5` PR #15):** `src/components/profile/ProfileForm.tsx` kini memakai `L(...)` dari `useApp()` agar ikut berubah real-time saat toggle bahasa Navbar dan menghapus cast `as Language` (ditambah tes bilingual di `profile.test.tsx`); `src/pages/AboutPage.tsx` menyelaraskan 3 sub-tema resmi (**Technology**, **Language**, **Leadership**); `docs/proposal/riset.md` mencantumkan status pengumpulan data wawancara & pembanding secara transparan.
+
+### Hasil Verifikasi Nyata (Gabungan PR #14 + PR #15)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing `react-refresh/only-export-components`) |
+| `npm test` | **LULUS** | 19 file, 87/87 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 128.51 kB gzip, CSS 6.29 kB gzip |
+
+### Sisa Pekerjaan Tahap 5 (`M5` Bag. 2, `S5` Bag. 2, `A5`)
+- **Malik (`M5` Bag. 2):** deploy publik ke Vercel, verifikasi refresh rute SPA di live URL, pasang live URL + screenshot asli di `README.md`, dan perbaiki bug milik Malik dari `A5` bila ada.
+- **Shilah (`S5` Bag. 2):** ambil screenshot 375px & 1280px dari live URL ke `docs/proposal/screenshots/` dan lengkapi catatan wawancara 3–5 pelajar + verifikasi 2 pembanding resmi di `docs/proposal/riset.md` sebelum `S6`.
+- **Alghifary (`A5`):** pasang `<ProfilePrompt />` di `DossierPage`/`SquadsPage`, jalankan QA 3 browser × 3 ukuran di seluruh 6 halaman nyata, dan susun `docs/TEST_REPORT.md`.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
