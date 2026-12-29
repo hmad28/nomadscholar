@@ -1,0 +1,958 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { MAKS_FOKUS } from '../data/fokus';
+import { NEGARA, type Pasangan } from '../data/negara';
+import type { Globe } from '../globe/mesin.js';
+import { Nav } from '../komponen/Nav';
+import { balik, pilihFokus, ubah, useRencana } from '../rencana';
+
+const TOPIK = [
+  ['bea', 'Beasiswa'],
+  ['kam', 'Kampus'],
+  ['bia', 'Biaya hidup'],
+  ['sya', 'Syarat dan dokumen'],
+  ['car', 'Cara daftar'],
+  ['bah', 'Bahasa dan budaya'],
+];
+const SARING = [
+  ['', 'Semua 17 negara'],
+  ['buka', 'Pendaftaran sudah dekat'],
+  ['gratis', 'Kuliah gratis'],
+  ['sebagian', 'Bantuan sebagian'],
+  ['s2', 'Setelah lulus S1'],
+];
+const WARNA_BIAYA = ['#FF5A4A', '#7C4DFF', '#12A583'];
+const KAMPUS_AWAL = 12;
+const FOTO_SEBARIS = 5;
+
+const ab = (isi: Pasangan[]) => isi.map(([a, b]) => ({ a, b }));
+
+/** Di layar sempit kamera dimundurkan supaya negaranya tetap kelihatan utuh. */
+function pandang(globe: Globe, kode: string, lebar: number) {
+  const p = globe.pose(kode);
+  return lebar < 900 ? { ...p, ox: 0.1, oy: -0.2, d: p.d * 1.7 } : p;
+}
+
+export function HalamanNegara() {
+  const [cari] = useSearchParams();
+  const pergiKe = useNavigate();
+  const { fokus, dokNegara } = useRencana();
+  const [at, setAt] = useState(() => NEGARA.find((x) => x.c === cari.get('negara'))?.c ?? 'JP');
+  const [tab, setTab] = useState(() => TOPIK.find((t) => t[0] === cari.get('tab'))?.[0] ?? 'bea');
+  const [g, setG] = useState('');
+  const [m, setM] = useState(1);
+  const [live, setLive] = useState(false);
+  const [ans, setAns] = useState(-1);
+  const [kq, setKq] = useState('');
+  const [kAll, setKAll] = useState(false);
+  const cvRef = useRef<HTMLCanvasElement>(null);
+  const boxRef = useRef<HTMLElement>(null);
+  const globe = useRef<Globe | null>(null);
+  const atRef = useRef(at);
+
+  useEffect(() => {
+    let pergi = false;
+    import('../globe/mesin.js')
+      .then(({ mount }) => {
+        const cv = cvRef.current;
+        if (pergi || !cv) return;
+        const awal = { lat: 14, lon: 96, tr: 0, d: 4.4, pitch: 0, ox: 0.18 };
+        globe.current = mount(cv, {
+          stops: [awal, awal],
+          route: false,
+          speed: 2.6,
+          dragOn: boxRef.current,
+          onReady: () => {
+            setLive(true);
+            if (globe.current) globe.current.fly(pandang(globe.current, atRef.current, cv.clientWidth));
+          },
+        });
+      })
+      .catch(() => undefined); // Tanpa WebGL, foto negaranya tetap tampil.
+    return () => {
+      pergi = true;
+      globe.current?.destroy();
+      globe.current = null;
+    };
+  }, []);
+
+  const pilih = (c: string) => {
+    if (c === at) return;
+    atRef.current = c;
+    setAt(c);
+    setAns(-1);
+    setKq('');
+    setKAll(false);
+    if (globe.current && cvRef.current) globe.current.fly(pandang(globe.current, c, cvRef.current.clientWidth));
+  };
+
+  const n = NEGARA.find((x) => x.c === at) ?? NEGARA[0];
+  const saved = fokus.includes(at);
+  const penuh = !saved && fokus.length >= MAKS_FOKUS;
+  const kunci = (i: number) => at + i;
+  const top = Math.max(...n.biaya.map((b) => b[3]));
+  const o = n.opt[ans];
+  const kata = kq.trim().toLowerCase();
+  const cocok = n.kampus.filter((k) => !kata || `${k[0]} ${k[1]}`.toLowerCase().includes(kata));
+  const tampil = kAll || kata ? cocok : cocok.slice(0, KAMPUS_AWAL);
+  const baris = Math.ceil(n.fotoN / FOTO_SEBARIS);
+  const v = {
+    cvRef,
+    boxRef,
+    n,
+    glow: live ? 1 : 0,
+    is: {
+      bea: tab === 'bea',
+      kam: tab === 'kam',
+      bia: tab === 'bia',
+      sya: tab === 'sya',
+      car: tab === 'car',
+      bah: tab === 'bah',
+    },
+    kq,
+    onKq: (e: React.ChangeEvent<HTMLInputElement>) => setKq(e.target.value),
+    kLagi: tampil.length < cocok.length,
+    kNihil: cocok.length === 0,
+    kSemua: () => setKAll(true),
+    kTombol: `Lihat semua ${cocok.length} kampus`,
+    kampus: tampil.map(([a, b, i, kred = '', url = '']) => ({
+      a,
+      b,
+      kota: b.split(',')[0],
+      ada: i >= 0,
+      kosong: i < 0,
+      bs: `${FOTO_SEBARIS * 100}% ${baris * 100}%`,
+      bp: `${(i % FOTO_SEBARIS) * 25}% ${baris > 1 ? (Math.floor(i / FOTO_SEBARIS) / (baris - 1)) * 100 : 0}%`,
+      kred,
+      url,
+    })),
+    saved,
+    sTxt: saved
+      ? 'Sudah masuk negara fokusmu'
+      : penuh
+        ? 'Fokusmu sudah tiga, atur di paspor'
+        : 'Jadikan negara fokusku',
+    sBg: saved ? '#62E6C3' : '#FF5A4A',
+    save: () => (penuh ? pergiKe('/dossier') : ubah((r) => ({ fokus: pilihFokus(r.fokus, at) }))),
+    grps: SARING.map(([k, t]) => ({
+      t,
+      on: g === k,
+      bg: g === k ? '#62E6C3' : '#4A1A3A',
+      ink: g === k ? '#2A0B20' : '#FFFFFF',
+      pick: () => setG(k),
+    })),
+    tiles: NEGARA.filter((x) => !g || (g === 'buka' ? x.buka : x.grp === g)).map((x) => ({
+      name: x.name,
+      img: x.img,
+      on: x.c === at,
+      bg: x.c === at ? '#1B0814' : 'transparent',
+      ring: x.c === at ? 'inset 0 0 0 3px #62E6C3' : 'none',
+      pick: () => pilih(x.c),
+    })),
+    tabs: TOPIK.map(([k, t]) => ({
+      t,
+      on: tab === k,
+      ink: tab === k ? '#2A0B20' : '#6B4A60',
+      line: tab === k ? 'inset 0 -5px 0 #FF5A4A' : 'none',
+      pick: () => setTab(k),
+    })),
+    dapat: ab(n.dapat),
+    syarat: ab(n.syarat),
+    cara: ab(n.cara),
+    frasa: ab(n.frasa),
+    biaya: n.biaya.map(([a, loc, idr, nilai], i) => ({
+      a,
+      loc,
+      idr,
+      w: `${top ? (nilai / top) * 100 : 0}%`,
+      color: WARNA_BIAYA[i],
+    })),
+    hasTot: n.tot !== null,
+    m,
+    onM: (e: React.ChangeEvent<HTMLInputElement>) => setM(Number(e.target.value)),
+    total: `Rp${(n.totN * m).toFixed(1).replace('.', ',')} juta`,
+    dok: n.dok.map((t, i) => ({
+      t,
+      on: dokNegara.includes(kunci(i)),
+      tick: () => ubah((r) => ({ dokNegara: balik(r.dokNegara, kunci(i)) })),
+    })),
+    dokN: n.dok.filter((_, i) => dokNegara.includes(kunci(i))).length,
+    dokT: n.dok.length,
+    syaN: `${at === 'JP' ? 'Batas umur dan nilai memakai aturan angkatan 2024. ' : ''}Syarat bisa berubah tiap tahun, jadi cek lagi situs resminya sebelum daftar.`,
+    situs: n.situs[0],
+    url: n.situs[1],
+    opt: n.opt.map(([t, benar], i) => ({
+      t,
+      on: ans === i,
+      bg: '#FFFFFF',
+      bd: ans === i ? (benar ? '#0B6E57' : '#B3261A') : '#8FCFBC',
+      pick: () => setAns(i),
+    })),
+    hasil: o ? (o[1] ? 'Betul. ' : 'Kurang tepat. ') + n.why : 'Pilih satu jawaban.',
+  };
+  return (
+    <div
+      style={{
+        background: '#FDF6FA',
+        color: '#2A0B20',
+        fontFamily: "'Figtree', system-ui, sans-serif",
+        fontSize: '17px',
+        lineHeight: '1.55',
+        minHeight: '100vh',
+      }}
+    >
+      <div style={{ position: 'sticky', top: 0, zIndex: 5 }}>
+        <Nav active="negara" />
+      </div>
+      <section
+        aria-label="Negara pilihan"
+        ref={v.boxRef}
+        style={{ position: 'relative', overflow: 'hidden', background: '#1B0814', color: '#FFFFFF' }}
+      >
+        <img
+          src={v.n.big}
+          alt=""
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+        <canvas
+          ref={v.cvRef}
+          role="img"
+          aria-label="Globe 3D yang menyorot negara pilihan"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', opacity: v.glow }}
+        />
+        <div
+          style={{
+            position: 'relative',
+            maxWidth: '1440px',
+            margin: '0 auto',
+            boxSizing: 'border-box',
+            padding: '44px clamp(20px, 5.5vw, 80px)',
+            minHeight: '470px',
+            display: 'flex',
+            alignItems: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          <div
+            style={{
+              width: 'min(500px, 100%)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: '16px',
+              textShadow: '0 1px 16px #1B0814, 0 0 4px #1B0814',
+            }}
+          >
+            <img className="fl" src={v.n.img} alt={`Bendera ${v.n.name}`} style={{ width: '72px' }} />
+            <h1
+              style={{
+                margin: 0,
+                fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                fontWeight: 800,
+                letterSpacing: '-0.03em',
+                fontSize: 'clamp(48px, 6.2vw, 88px)',
+                lineHeight: '1.02',
+              }}
+            >
+              {v.n.name}
+            </h1>
+            <p style={{ margin: 0, fontSize: '22px', lineHeight: '1.4', fontWeight: 500 }}>{v.n.ring}</p>
+            <button
+              className="btn"
+              type="button"
+              onClick={v.save}
+              aria-pressed={v.saved}
+              style={{
+                pointerEvents: 'auto',
+                minHeight: '52px',
+                padding: '0 26px',
+                border: 0,
+                borderRadius: '12px',
+                fontWeight: 700,
+                background: v.sBg,
+                color: '#2A0B20',
+              }}
+            >
+              {v.sTxt}
+            </button>
+          </div>
+        </div>
+      </section>
+      <div style={{ background: '#2A0B20', color: '#FFFFFF' }}>
+        <div
+          style={{
+            maxWidth: '1440px',
+            margin: '0 auto',
+            boxSizing: 'border-box',
+            padding: '22px clamp(20px, 5.5vw, 80px)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '14px',
+          }}
+        >
+          <div role="group" aria-label="Saring negara" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {v.grps.map((g, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={g.pick}
+                aria-pressed={g.on}
+                style={{
+                  minHeight: '44px',
+                  padding: '0 16px',
+                  border: 0,
+                  borderRadius: '11px',
+                  background: g.bg,
+                  color: g.ink,
+                  fontWeight: 600,
+                  fontSize: '16px',
+                }}
+              >
+                {g.t}
+              </button>
+            ))}
+          </div>
+          <div
+            role="group"
+            aria-label="Pilih negara"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(112px, 29%), 1fr))',
+              gap: '6px',
+            }}
+          >
+            {v.tiles.map((t, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={t.pick}
+                aria-pressed={t.on}
+                style={{
+                  padding: '14px 4px 11px',
+                  border: 0,
+                  borderRadius: '14px',
+                  boxShadow: t.ring,
+                  background: t.bg,
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                }}
+              >
+                <img className="fl" src={t.img} alt="" style={{ width: '60px', marginBottom: '9px' }} />
+                <span style={{ fontWeight: 700, fontSize: '15px', lineHeight: '1.2' }}>{t.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div style={{ background: '#FFFFFF', borderBottom: '1.5px solid #E3CDDB' }}>
+        <div
+          role="tablist"
+          aria-label="Topik"
+          style={{
+            maxWidth: '1440px',
+            margin: '0 auto',
+            boxSizing: 'border-box',
+            padding: '0 clamp(20px, 5.5vw, 80px)',
+            display: 'flex',
+            overflowX: 'auto',
+            gap: '30px',
+          }}
+        >
+          {v.tabs.map((t, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              onClick={t.pick}
+              aria-selected={t.on}
+              style={{
+                flex: 'none',
+                minHeight: '66px',
+                padding: 0,
+                border: 0,
+                background: 'transparent',
+                color: t.ink,
+                fontWeight: 700,
+                fontSize: '18px',
+                boxShadow: t.line,
+              }}
+            >
+              {t.t}
+            </button>
+          ))}
+        </div>
+      </div>
+      <section
+        style={{
+          maxWidth: '1440px',
+          margin: '0 auto',
+          boxSizing: 'border-box',
+          padding: '56px clamp(20px, 5.5vw, 80px)',
+          minHeight: '620px',
+        }}
+      >
+        {v.is.bea && (
+          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <div style={{ maxWidth: '720px' }}>
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(28px, 3.1vw, 44px)',
+                  lineHeight: '1.1',
+                }}
+              >
+                {v.n.bea}
+              </h2>
+              <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>{v.n.beaK}</p>
+            </div>
+            <div>
+              <h3 style={{ margin: '0 0 14px', fontSize: '21px' }}>Yang kamu dapat</h3>
+              <dl style={{ margin: 0 }}>
+                {v.dapat.map((d, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
+                      gap: '4px 32px',
+                      padding: '18px 0',
+                      borderTop: '1.5px solid #E3CDDB',
+                    }}
+                  >
+                    <dt style={{ fontWeight: 700, fontSize: '19px' }}>{d.a}</dt>
+                    <dd style={{ margin: 0, gridColumn: 'span 2', fontSize: '18px' }}>{d.b}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        )}
+        {v.is.kam && (
+          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '18px 40px',
+              }}
+            >
+              <div style={{ maxWidth: '720px' }}>
+                <h2
+                  style={{
+                    margin: 0,
+                    fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                    fontWeight: 800,
+                    letterSpacing: '-0.03em',
+                    fontSize: 'clamp(28px, 3.1vw, 44px)',
+                    lineHeight: '1.1',
+                  }}
+                >
+                  Kampus yang bisa kamu pilih
+                </h2>
+                <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>{v.n.kamK}</p>
+              </div>
+              <input
+                type="search"
+                aria-label="Cari kampus"
+                placeholder="Cari kampus atau kota"
+                value={v.kq}
+                onChange={v.onKq}
+                style={{
+                  flex: '0 1 300px',
+                  minWidth: '0',
+                  minHeight: '50px',
+                  boxSizing: 'border-box',
+                  padding: '0 16px',
+                  border: '1.5px solid #8F6A82',
+                  borderRadius: '12px',
+                  background: '#FFFFFF',
+                  color: '#2A0B20',
+                }}
+              />
+            </div>
+            <ul
+              style={{
+                margin: 0,
+                padding: 0,
+                listStyle: 'none',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(250px, 46%), 1fr))',
+                gap: '30px 20px',
+              }}
+            >
+              {v.kampus.map((d, i) => (
+                <li key={i} className="kk">
+                  <div className="kf">
+                    {d.ada && (
+                      <>
+                        <div
+                          className="ki"
+                          role="img"
+                          aria-label={`Foto ${d.a}`}
+                          style={{
+                            backgroundImage: `url(${v.n.foto})`,
+                            backgroundSize: d.bs,
+                            backgroundPosition: d.bp,
+                          }}
+                        />
+                        <a
+                          className="kc"
+                          href={d.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Sumber foto ${d.a}`}
+                        >
+                          {d.kred}
+                        </a>
+                      </>
+                    )}
+                    {d.kosong && (
+                      <div className="kn">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 300 200"
+                          preserveAspectRatio="xMidYMax slice"
+                          fill="none"
+                          stroke="#C9B0FF"
+                          strokeWidth="2.5"
+                          strokeLinejoin="round"
+                          strokeLinecap="round"
+                        >
+                          <path d="M0 184h300M70 184V118h160v66M58 118L150 74l92 44zM92 184v-46M122 184v-46M178 184v-46M208 184v-46M138 184v-34h24v34M150 74V52l22 7-22 7M20 184v-40h34M280 184v-40h-34" />
+                        </svg>
+                        <span>{d.kota}</span>
+                      </div>
+                    )}
+                  </div>
+                  <b style={{ display: 'block', marginTop: '12px', fontSize: '18px', lineHeight: '1.3' }}>{d.a}</b>
+                  <span style={{ color: '#6B4A60', fontSize: '16px' }}>{d.b}</span>
+                </li>
+              ))}
+            </ul>
+            {v.kLagi && (
+              <button
+                className="btn"
+                type="button"
+                onClick={v.kSemua}
+                style={{
+                  alignSelf: 'flex-start',
+                  minHeight: '52px',
+                  padding: '0 26px',
+                  border: 0,
+                  borderRadius: '12px',
+                  fontWeight: 700,
+                  background: '#3A0F2D',
+                  color: '#FFFFFF',
+                }}
+              >
+                {v.kTombol}
+              </button>
+            )}
+            {v.kNihil && (
+              <p style={{ margin: 0, fontSize: '19px' }}>Kampus itu nggak ada di daftar ini. Coba kata lain.</p>
+            )}
+            <p style={{ margin: 0, fontSize: '16px', color: '#6B4A60' }}>
+              Foto dari Wikimedia Commons. Tekan nama fotografer buat lihat sumber dan lisensinya.
+            </p>
+          </div>
+        )}
+        {v.is.bia && (
+          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <div style={{ maxWidth: '720px' }}>
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(28px, 3.1vw, 44px)',
+                  lineHeight: '1.1',
+                }}
+              >
+                Berapa biaya hidup di {v.n.kota}?
+              </h2>
+              <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>
+                Ini perkiraan uang yang kamu keluarkan untuk hidup di sana, bukan biaya kuliah. {v.n.biK}
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 72px', alignItems: 'flex-start' }}>
+              <div
+                style={{ flex: '999 1 440px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '20px' }}
+              >
+                {v.biaya.map((d, i) => (
+                  <div key={i}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-between',
+                        gap: '2px 16px',
+                        fontSize: '19px',
+                      }}
+                    >
+                      <b>{d.a}</b>
+                      <span>
+                        <b>{d.idr}</b> <span style={{ color: '#6B4A60' }}>({d.loc})</span>
+                      </span>
+                    </div>
+                    {v.hasTot && (
+                      <div
+                        className="bar"
+                        style={{
+                          height: '16px',
+                          marginTop: '8px',
+                          width: d.w,
+                          background: d.color,
+                          borderRadius: '0 4px 4px 0',
+                        }}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+              {v.hasTot && (
+                <div
+                  style={{
+                    flex: '1 1 340px',
+                    background: '#3A0F2D',
+                    color: '#FFFFFF',
+                    borderRadius: '18px',
+                    padding: '28px 30px 30px',
+                    boxSizing: 'border-box',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px',
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: '18px' }}>Kalau tinggal {v.m} bulan, kamu butuh sekitar</div>
+                    <div
+                      aria-live="polite"
+                      style={{
+                        fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                        fontWeight: 800,
+                        letterSpacing: '-0.03em',
+                        fontSize: 'clamp(38px, 4vw, 54px)',
+                        lineHeight: '1.15',
+                      }}
+                    >
+                      {v.total}
+                    </div>
+                  </div>
+                  <label style={{ display: 'flex', flexDirection: 'column', fontWeight: 600 }}>
+                    <span>Geser lama tinggalnya</span>
+                    <input
+                      type="range"
+                      min={1}
+                      max={12}
+                      step={1}
+                      value={v.m}
+                      onChange={v.onM}
+                      style={{ width: '100%', height: '44px', margin: 0, accentColor: '#62E6C3' }}
+                    />
+                  </label>
+                </div>
+              )}
+            </div>
+            <p
+              style={{
+                margin: 0,
+                maxWidth: '760px',
+                padding: '20px 24px',
+                borderRadius: '14px',
+                background: '#C8F7E9',
+                fontSize: '19px',
+              }}
+            >
+              <b>Jadi, cukup nggak?</b>
+              <br />
+              {v.n.verd}
+            </p>
+          </div>
+        )}
+        {v.is.sya && (
+          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <div style={{ maxWidth: '720px' }}>
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(28px, 3.1vw, 44px)',
+                  lineHeight: '1.1',
+                }}
+              >
+                Kamu bisa daftar kalau
+              </h2>
+              <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>
+                Cek satu-satu. Kalau ada yang belum masuk, coba negara lain dulu.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 72px' }}>
+              <ul style={{ flex: '1 1 400px', margin: 0, padding: 0, listStyle: 'none' }}>
+                {v.syarat.map((d, i) => (
+                  <li
+                    key={i}
+                    style={{ display: 'flex', gap: '14px', padding: '16px 0', borderTop: '1.5px solid #E3CDDB' }}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="#0B6E57"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ flex: 'none', marginTop: '4px' }}
+                    >
+                      <path d="M2.5 8.5l3.5 3.5 7.5-8" />
+                    </svg>
+                    <span>
+                      <b style={{ fontSize: '19px' }}>{d.a}</b>
+                      <br />
+                      <span style={{ color: '#553447' }}>{d.b}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div
+                style={{
+                  flex: '1 1 400px',
+                  boxSizing: 'border-box',
+                  padding: '26px 30px',
+                  borderRadius: '18px',
+                  background: '#E9DEFF',
+                }}
+              >
+                <h3 style={{ margin: '0 0 6px', fontSize: '23px' }}>Dokumen yang disiapkan</h3>
+                <p style={{ margin: '0 0 10px', color: '#43209F', fontWeight: 600 }}>
+                  {v.dokN} dari {v.dokT} sudah ada
+                </p>
+                {v.dok.map((d, i) => (
+                  <label
+                    key={i}
+                    className="row"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      minHeight: '50px',
+                      borderTop: '1px solid #C4B0EE',
+                      fontSize: '18px',
+                      lineHeight: '1.3',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={d.on}
+                      onChange={d.tick}
+                      style={{ flex: 'none', width: '24px', height: '24px', margin: 0, accentColor: '#0B6E57' }}
+                    />
+                    <span>{d.t}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+            <p style={{ margin: 0, color: '#6B4A60' }}>{v.syaN}</p>
+          </div>
+        )}
+        {v.is.car && (
+          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <div style={{ maxWidth: '720px' }}>
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(28px, 3.1vw, 44px)',
+                  lineHeight: '1.1',
+                }}
+              >
+                Cara daftarnya
+              </h2>
+              <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>{v.n.caraN}</p>
+            </div>
+            <ol style={{ margin: 0, padding: 0, listStyle: 'none', maxWidth: '860px' }}>
+              {v.cara.map((d, i) => (
+                <li
+                  key={i}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
+                    gap: '4px 32px',
+                    padding: '18px 0',
+                    borderTop: '1.5px solid #E3CDDB',
+                  }}
+                >
+                  <b style={{ fontSize: '19px', color: '#5B2FD6' }}>{d.a}</b>
+                  <span style={{ gridColumn: 'span 2', fontSize: '19px' }}>{d.b}</span>
+                </li>
+              ))}
+            </ol>
+            <a
+              className="btn"
+              href={v.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                alignSelf: 'flex-start',
+                boxSizing: 'border-box',
+                minHeight: '52px',
+                padding: '0 26px',
+                border: 0,
+                borderRadius: '12px',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                background: '#3A0F2D',
+                color: '#FFFFFF',
+                textDecoration: 'none',
+              }}
+            >
+              <span>Buka situs {v.situs}</span>
+            </a>
+          </div>
+        )}
+        {v.is.bah && (
+          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <div style={{ maxWidth: '720px' }}>
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(28px, 3.1vw, 44px)',
+                  lineHeight: '1.1',
+                }}
+              >
+                Kenalan sama bahasa dan budayanya
+              </h2>
+              <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>
+                Tiga ucapan yang langsung kepakai, plus satu situasi buat latihan.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 72px' }}>
+              <dl style={{ flex: '1 1 360px', margin: 0 }}>
+                {v.frasa.map((d, i) => (
+                  <div key={i} style={{ padding: '16px 0', borderTop: '1.5px solid #E3CDDB' }}>
+                    <dt
+                      style={{
+                        fontFamily: "'Fraunces', Georgia, serif",
+                        fontStyle: 'italic',
+                        fontWeight: 500,
+                        fontSize: '30px',
+                        lineHeight: '1.25',
+                        color: '#5B2FD6',
+                      }}
+                    >
+                      {d.a}
+                    </dt>
+                    <dd style={{ margin: '2px 0 0', fontSize: '18px' }}>{d.b}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div
+                style={{
+                  flex: '1 1 420px',
+                  boxSizing: 'border-box',
+                  padding: '28px 30px',
+                  borderRadius: '18px',
+                  background: '#C8F7E9',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '14px',
+                }}
+              >
+                <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.3' }}>{v.n.q}</h3>
+                {v.opt.map((d, i) => (
+                  <button
+                    key={i}
+                    className="btn"
+                    type="button"
+                    onClick={d.pick}
+                    aria-pressed={d.on}
+                    style={{
+                      minHeight: '56px',
+                      padding: '10px 18px',
+                      textAlign: 'left',
+                      border: `2px solid ${d.bd}`,
+                      borderRadius: '12px',
+                      background: d.bg,
+                      color: '#2A0B20',
+                      fontWeight: 600,
+                    }}
+                  >
+                    {d.t}
+                  </button>
+                ))}
+                <p aria-live="polite" style={{ margin: 0, minHeight: '52px', fontSize: '18px' }}>
+                  {v.hasil}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+      <section style={{ background: '#C9B0FF' }}>
+        <div
+          style={{
+            maxWidth: '1440px',
+            margin: '0 auto',
+            boxSizing: 'border-box',
+            padding: '40px clamp(20px, 5.5vw, 80px)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '20px 40px',
+          }}
+        >
+          <p
+            style={{
+              margin: 0,
+              fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
+              fontSize: '30px',
+              lineHeight: '1.15',
+            }}
+          >
+            Cocok? Lanjut siapkan dirimu.
+          </p>
+          <Link
+            className="btn"
+            to="/checklist"
+            style={{
+              boxSizing: 'border-box',
+              minHeight: '52px',
+              padding: '0 26px',
+              border: 0,
+              borderRadius: '12px',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              background: '#3A0F2D',
+              color: '#FFFFFF',
+              textDecoration: 'none',
+            }}
+          >
+            Buka checklist persiapan
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

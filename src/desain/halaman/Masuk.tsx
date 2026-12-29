@@ -1,0 +1,515 @@
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { DOKUMEN, KELAS, MAKS_FOKUS, NEGARA_FOKUS } from '../data/fokus';
+import { Nav } from '../komponen/Nav';
+import { pilihFokus, balik as tukar, ubah, useRencana } from '../rencana';
+
+const JUDUL_SISI = [
+  'Simpan rencanamu, lanjut kapan saja.',
+  'Setiap negara punya syarat yang beda.',
+  'Sedikit lagi, paspormu siap dipakai.',
+];
+
+const gabung = (isi: string[]) =>
+  isi.length > 1 ? `${isi.slice(0, -1).join(', ')} dan ${isi[isi.length - 1]}` : (isi[0] ?? '');
+
+/**
+ * Versi demo: akun hanya ada di browser ini. Kata sandi tidak disimpan dan tidak dicek,
+ * sampai halaman ini disambungkan ke src/api/client.ts.
+ */
+export function Masuk() {
+  const r = useRencana();
+  const pergiKe = useNavigate();
+  const [no, setNo] = useState(1);
+  const [baru, setBaru] = useState(true);
+  const [k, setK] = useState(2);
+  const [f, setF] = useState(r.fokus);
+  const [punya, setPunya] = useState(r.dokumen);
+  const [nama, setNama] = useState('');
+  const [email, setEmail] = useState('');
+  const [kataSandi, setKataSandi] = useState('');
+  const [salah, setSalah] = useState('');
+
+  if (r.masuk) return <Navigate to="/dossier" replace />;
+
+  const ganti = (b: boolean) => {
+    setBaru(b);
+    setSalah('');
+  };
+  const kirim = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (baru && !nama.trim()) return setSalah('Isi nama panggilanmu dulu.');
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setSalah('Emailnya belum lengkap. Contoh: nama@email.com.');
+    if (kataSandi.length < 8) return setSalah('Kata sandi minimal 8 huruf atau angka.');
+    setSalah('');
+    if (baru) return setNo(2);
+    if (r.akun?.email !== email.trim().toLowerCase()) {
+      return setSalah('Belum ada akun dengan email itu di browser ini. Bikin akun dulu, yuk.');
+    }
+    ubah(() => ({ masuk: true }));
+    pergiKe('/dossier');
+  };
+
+  const pilihan = NEGARA_FOKUS.filter((n) => f.includes(n.c));
+  const ada = pilihan.length > 0;
+  const namaNegara = gabung(pilihan.map((n) => n.n));
+  const tab = (on: boolean) => (on ? ['#3A0F2D', '#FFFFFF'] : ['transparent', '#2A0B20']);
+  const v = {
+    no,
+    urut: no > 1 || baru,
+    sandi: baru ? 'Minimal 8 huruf atau angka' : 'Kata sandimu',
+    sandiAuto: baru ? 'new-password' : 'current-password',
+    lebar: no === 1 ? '460px' : '780px',
+    a: no === 1,
+    b: no === 2,
+    c: no === 3,
+    daftar: baru,
+    lama: !baru,
+    judul: baru ? 'Bikin akun' : 'Masuk lagi',
+    tombol: baru ? 'Bikin akun' : 'Masuk',
+    besar: JUDUL_SISI[no - 1],
+    kedaftar: () => ganti(true),
+    kemasuk: () => ganti(false),
+    b1: tab(baru)[0],
+    i1: tab(baru)[1],
+    b2: tab(!baru)[0],
+    i2: tab(!baru)[1],
+    nama,
+    onNama: (e: React.ChangeEvent<HTMLInputElement>) => setNama(e.target.value),
+    email,
+    onEmail: (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value),
+    kataSandi,
+    onSandi: (e: React.ChangeEvent<HTMLInputElement>) => setKataSandi(e.target.value),
+    salah,
+    kirim,
+    kelas: KELAS.map((t, i) => ({
+      t,
+      on: k === i,
+      bg: k === i ? '#3A0F2D' : '#F0E1EA',
+      ink: k === i ? '#FFFFFF' : '#2A0B20',
+      pick: () => setK(i),
+    })),
+    negara: NEGARA_FOKUS.map((n) => {
+      const on = f.includes(n.c);
+      const off = !on && f.length >= MAKS_FOKUS;
+      return {
+        n: n.n,
+        img: n.img,
+        on,
+        off,
+        op: off ? 0.45 : 1,
+        bg: on ? '#3A0F2D' : '#1B0814',
+        ring: on ? '0 0 0 4px #12A583' : 'none',
+        pick: () => setF((x) => pilihFokus(x, n.c)),
+      };
+    }),
+    belum: !ada,
+    lBg: ada ? '#FF5A4A' : '#F0E1EA',
+    lInk: ada ? '#2A0B20' : '#6B4A60',
+    lanjut: () => setNo(3),
+    balik: () => setNo(2),
+    pilihan: ada ? `Kamu pilih ${namaNegara}` : 'Belum ada yang dipilih',
+    namaNegara,
+    dok: Object.keys(DOKUMEN)
+      .filter((d) => pilihan.some((n) => n.d.includes(d)))
+      .map((d) => ({
+        t: DOKUMEN[d][0],
+        on: punya.includes(d),
+        tick: () => setPunya((x) => tukar(x, d)),
+      })),
+    simpan: () =>
+      ubah(() => ({
+        akun: { nama: nama.trim(), email: email.trim().toLowerCase(), kelas: k },
+        masuk: true,
+        fokus: f,
+        dokumen: punya,
+      })),
+  };
+  return (
+    <div
+      style={{
+        background: '#FDF6FA',
+        color: '#2A0B20',
+        fontFamily: "'Figtree', system-ui, sans-serif",
+        fontSize: '17px',
+        lineHeight: '1.55',
+        minHeight: '100vh',
+      }}
+    >
+      <div style={{ position: 'sticky', top: 0, zIndex: 5 }}>
+        <Nav active="" />
+      </div>
+      <div className="msk2">
+        <aside className="sisi">
+          <div className="isi">
+            <p
+              style={{
+                margin: 0,
+                fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                fontWeight: 800,
+                letterSpacing: '-0.03em',
+                fontSize: 'clamp(28px, 3.4vw, 50px)',
+                lineHeight: '1.1',
+                textWrap: 'balance',
+              }}
+            >
+              {v.besar}
+            </p>
+            <div className="bumi">
+              <img src="/gambar/portal/id.webp" alt="Bumi dengan Indonesia menyala di dalam portal hijau" />
+            </div>
+          </div>
+        </aside>
+        <main className="utama">
+          <div
+            style={{
+              width: '100%',
+              maxWidth: v.lebar,
+              margin: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '22px',
+            }}
+          >
+            {v.urut && <p style={{ margin: 0, fontWeight: 600, color: '#6B4A60' }}>Bagian {v.no} dari 3</p>}
+            {v.a && (
+              <form
+                className="muncul"
+                onSubmit={v.kirim}
+                style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
+              >
+                <h1
+                  style={{
+                    margin: 0,
+                    fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                    fontWeight: 800,
+                    letterSpacing: '-0.03em',
+                    fontSize: 'clamp(28px, 3.1vw, 44px)',
+                    lineHeight: '1.1',
+                  }}
+                >
+                  {v.judul}
+                </h1>
+                <div
+                  role="group"
+                  aria-label="Pilih"
+                  style={{ display: 'flex', borderRadius: '12px', overflow: 'hidden', background: '#F0E1EA' }}
+                >
+                  <button
+                    type="button"
+                    onClick={v.kedaftar}
+                    aria-pressed={v.daftar}
+                    style={{ flex: 1, minHeight: '50px', border: 0, background: v.b1, color: v.i1, fontWeight: 700 }}
+                  >
+                    Belum punya akun
+                  </button>
+                  <button
+                    type="button"
+                    onClick={v.kemasuk}
+                    aria-pressed={v.lama}
+                    style={{ flex: 1, minHeight: '50px', border: 0, background: v.b2, color: v.i2, fontWeight: 700 }}
+                  >
+                    Sudah punya akun
+                  </button>
+                </div>
+                {v.daftar && (
+                  <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
+                    <span>Nama panggilan</span>
+                    <input
+                      type="text"
+                      autoComplete="nickname"
+                      maxLength={40}
+                      value={v.nama}
+                      onChange={v.onNama}
+                      placeholder="Contoh: Alya"
+                      style={{
+                        minHeight: '54px',
+                        boxSizing: 'border-box',
+                        width: '100%',
+                        padding: '0 16px',
+                        border: '1.5px solid #8F6A82',
+                        borderRadius: '12px',
+                        background: '#FFFFFF',
+                        color: '#2A0B20',
+                        fontSize: '18px',
+                      }}
+                    />
+                  </label>
+                )}
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
+                  <span>Email</span>
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    maxLength={120}
+                    value={v.email}
+                    onChange={v.onEmail}
+                    placeholder="nama@email.com"
+                    style={{
+                      minHeight: '54px',
+                      boxSizing: 'border-box',
+                      width: '100%',
+                      padding: '0 16px',
+                      border: '1.5px solid #8F6A82',
+                      borderRadius: '12px',
+                      background: '#FFFFFF',
+                      color: '#2A0B20',
+                      fontSize: '18px',
+                    }}
+                  />
+                </label>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
+                  <span>Kata sandi</span>
+                  <input
+                    type="password"
+                    autoComplete={v.sandiAuto}
+                    maxLength={128}
+                    value={v.kataSandi}
+                    onChange={v.onSandi}
+                    placeholder={v.sandi}
+                    style={{
+                      minHeight: '54px',
+                      boxSizing: 'border-box',
+                      width: '100%',
+                      padding: '0 16px',
+                      border: '1.5px solid #8F6A82',
+                      borderRadius: '12px',
+                      background: '#FFFFFF',
+                      color: '#2A0B20',
+                      fontSize: '18px',
+                    }}
+                  />
+                </label>
+                <button
+                  className="btn cta"
+                  type="submit"
+                  style={{
+                    minHeight: '52px',
+                    padding: '0 26px',
+                    border: 0,
+                    borderRadius: '12px',
+                    fontWeight: 700,
+                    background: '#FF5A4A',
+                    color: '#2A0B20',
+                    fontSize: '18px',
+                  }}
+                >
+                  {v.tombol}
+                </button>
+                {v.salah && (
+                  <p role="alert" style={{ margin: 0, fontWeight: 600, color: '#B3261A' }}>
+                    {v.salah}
+                  </p>
+                )}
+                <Link
+                  to="/explore"
+                  style={{
+                    minHeight: '44px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                  }}
+                >
+                  Lihat-lihat dulu tanpa akun
+                </Link>
+              </form>
+            )}
+            {v.b && (
+              <div className="muncul" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div>
+                  <h1
+                    style={{
+                      margin: 0,
+                      fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                      fontWeight: 800,
+                      letterSpacing: '-0.03em',
+                      fontSize: 'clamp(28px, 3.1vw, 44px)',
+                      lineHeight: '1.1',
+                    }}
+                  >
+                    Mau fokus ke negara mana?
+                  </h1>
+                  <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
+                    Pilih satu sampai tiga. Bisa diganti kapan saja.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ fontWeight: 600, marginRight: '6px' }}>Kamu sekarang</span>
+                  {v.kelas.map((k, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={k.pick}
+                      aria-pressed={k.on}
+                      style={{
+                        minHeight: '44px',
+                        padding: '0 16px',
+                        border: 0,
+                        borderRadius: '11px',
+                        background: k.bg,
+                        color: k.ink,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {k.t}
+                    </button>
+                  ))}
+                </div>
+                <div
+                  role="group"
+                  aria-label="Negara fokus"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(124px, 30%), 1fr))',
+                    gap: '10px',
+                  }}
+                >
+                  {v.negara.map((n, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={n.pick}
+                      aria-pressed={n.on}
+                      disabled={n.off}
+                      style={{
+                        padding: '16px 6px 13px',
+                        border: 0,
+                        borderRadius: '16px',
+                        background: n.bg,
+                        boxShadow: n.ring,
+                        color: '#FFFFFF',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <img
+                        className="fl"
+                        src={n.img}
+                        alt=""
+                        style={{ width: '66px', marginBottom: '9px', opacity: n.op }}
+                      />
+                      <b style={{ fontSize: '16px', lineHeight: '1.2' }}>{n.n}</b>
+                    </button>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 22px' }}>
+                  <button
+                    className="btn"
+                    type="button"
+                    onClick={v.lanjut}
+                    disabled={v.belum}
+                    style={{
+                      minHeight: '52px',
+                      padding: '0 26px',
+                      border: 0,
+                      borderRadius: '12px',
+                      fontWeight: 700,
+                      background: v.lBg,
+                      color: v.lInk,
+                    }}
+                  >
+                    Lanjut
+                  </button>
+                  <span aria-live="polite" style={{ fontWeight: 600 }}>
+                    {v.pilihan}
+                  </span>
+                </div>
+              </div>
+            )}
+            {v.c && (
+              <div className="muncul" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                <div>
+                  <h1
+                    style={{
+                      margin: 0,
+                      fontFamily: "'Bricolage Grotesque', system-ui, sans-serif",
+                      fontWeight: 800,
+                      letterSpacing: '-0.03em',
+                      fontSize: 'clamp(28px, 3.1vw, 44px)',
+                      lineHeight: '1.1',
+                    }}
+                  >
+                    Dokumen apa yang sudah kamu punya?
+                  </h1>
+                  <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
+                    Ini daftar untuk {v.namaNegara}. Belum punya semuanya juga nggak apa-apa.
+                  </p>
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
+                    gap: '0 40px',
+                  }}
+                >
+                  {v.dok.map((d, i) => (
+                    <label
+                      key={i}
+                      className="row"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '14px',
+                        minHeight: '58px',
+                        borderTop: '1.5px solid #E3CDDB',
+                        fontSize: '18px',
+                        lineHeight: '1.3',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={d.on}
+                        onChange={d.tick}
+                        style={{ flex: 'none', width: '25px', height: '25px', margin: 0, accentColor: '#0B6E57' }}
+                      />
+                      <span>{d.t}</span>
+                    </label>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 22px' }}>
+                  <Link
+                    className="btn cta"
+                    to="/dossier"
+                    onClick={v.simpan}
+                    style={{
+                      boxSizing: 'border-box',
+                      minHeight: '52px',
+                      padding: '0 26px',
+                      border: 0,
+                      borderRadius: '12px',
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      background: '#FF5A4A',
+                      color: '#2A0B20',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Buka paspor saya
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={v.balik}
+                    style={{
+                      minHeight: '48px',
+                      padding: 0,
+                      border: 0,
+                      background: 'transparent',
+                      color: '#5B2FD6',
+                      fontWeight: 700,
+                    }}
+                  >
+                    Ganti negara
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

@@ -43,7 +43,7 @@ flowchart TD
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `✅ DISETUJUI HAMMAD` — Tahap 4 tuntas (`M4`/`S4`/`A4` ✅) | **`M4`** `✅ DISETUJUI HAMMAD` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
-| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — 6 rute nyata sudah hidup di `main` (87/87 tes); tunggu live URL Vercel, `A5` QA, & screenshot `S5` | **`M5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #14: 6 rute, `CultureCoach`, `ProfilePrompt`, `vercel.json`); sisa: deploy live URL Vercel + README | **`S5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #15: 2 fix `S4` + copy); sisa: screenshot live URL & data `riset.md` | **`A5`** `🟡 SIAP DIKERJAKAN` — Polishing + `<ProfilePrompt />` (Dossier/Squads) + QA lintas browser + `TEST_REPORT.md` |
+| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — Desain v2 (`src/desain/Aplikasi.tsx`) + backend `api/` masuk `main` (96/96 tes); tunggu **`ID \| EN`**, wiring Neon/demo, deploy Vercel & QA | **`M5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #14); Bag. 2 (v2): deploy Vercel + env Neon + wiring `Masuk`/`Komunitas` (`api/client.ts`) + README | **`S5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #15); Bag. 2 (v2 — **PRIORITAS #1**): hidupkan toggle **`ID \| EN`** di `src/desain/**` + screenshot live URL & `riset.md` | **`A5`** `🟡 SIAP DIKERJAKAN` — Sambungkan `rencana.ts` ke `api.me` + tombol Keluar + QA 3 browser & HP asli (Globe 3D) → `TEST_REPORT.md` |
 | **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
 
 ---
@@ -81,7 +81,7 @@ flowchart TD
   2. Jalankan alur demo lengkap (dok. 04 bagian 2) segera setelah `M5` menyambungkan seluruh 6 rute & deploy Vercel.
 
 ### Tugas `H5` — ACC Rilis
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-29; `M5` bag. 1 PR #14 `bdb676d` & `S5` bag. 1 PR #15 `315093b` sudah merge — 19 file, 87/87 tes; tunggu deploy live URL Vercel, `A5` QA, & screenshot `S5`)* · **Membuka kunci:** `M6`, `S6`, `A6`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-29: desain v2 `src/desain/Aplikasi.tsx` + backend `api/` sudah masuk `main`, 20 file / 96 tes lulus; seluruh tim wajib `git pull origin main && npm install` dan melanjutkan Tahap 5 pada `src/desain/**` + `api/` — fokus utama: hidupkan `ID | EN`, deploy Vercel, sambung/cut-off Neon, QA HP & 3 browser)* · **Membuka kunci:** `M6`, `S6`, `A6`
 - **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
 
 ### Tugas `H6` — Submission Final
@@ -162,18 +162,17 @@ flowchart TD
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(19 file, 86/86 tes lulus di lokal)*
 
 ### Tugas `M5` — Polishing, Deploy Vercel & README
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #14 `bdb676d`: seluruh 6 rute nyata, `<CultureCoach />`, `<PhraseList />`, `<ProfilePrompt />`, `vercel.json`, & struktur `README.md`; sisa Bag. 2: deploy live URL Vercel, tambah live URL + screenshot asli di `README.md`, dan perbaiki bug milik Malik dari `A5`)*
-- **Branch:** `feat/malik-m5-deploy` *(Bag. 1 merged & deleted; buka branch baru untuk Bag. 2 setelah live URL & `A5` siap)*
-- **File:** halaman & komponen milik Malik (`src/App.tsx`, `src/pages/TrackDetailPage.tsx`, `src/pages/ExplorePage.tsx`, `src/components/explore/**`), `vercel.json` (rewrite SPA ke `index.html`), `README.md`
-- **Langkah konkret:**
-  1. ~~**Integrasi final lintas tugas:** (a) sambungkan `<HomePage />` pada `/` dan `<AboutPage />` pada `/about` di `src/App.tsx`; (b) pasang `<CultureCoach countryCode={country.code} />` + `<PhraseList countryCode={country.code} />` (dari `src/components/culture`) untuk `widget === 'culture-coach'` dan ganti ajakan profil inline dengan `<ProfilePrompt />` (dari `src/components/profile`) di `src/pages/TrackDetailPage.tsx`.~~ *(Selesai di PR #14)*
-  2. ~~Tambah `vercel.json` agar refresh di `/tracks/xyz` tidak 404.~~ *(Selesai di PR #14)*
-  3. Deploy ke Vercel (import repo GitHub) dan verifikasi live URL publik + refresh semua rute tidak 404.
-  4. Perbarui `README.md`: live URL dan screenshot asli.
-  5. Perbaiki bug yang dilaporkan Alghifary di `TEST_REPORT.md` untuk file milik Malik.
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #14 `bdb676d`; **PERHATIAN v2:** `src/main.tsx` kini menjalankan **`src/desain/Aplikasi.tsx`**, bukan `src/App.tsx` — jalankan `git pull origin main && npm install` sebelum lanjut Bag. 2)*
+- **Branch:** `feat/malik-m5-deploy` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/malik-m5-v2-deploy` untuk Bag. 2)*
+- **File:** `vercel.json` (sudah memakai `/((?!api/).*)`), konfigurasi deploy Vercel, wiring `Masuk`/`Komunitas` dengan `src/api/client.ts` (lihat `docs/11_BACKEND_DAN_API.md`), `README.md`
+- **Langkah konkret (Bag. 2 pada v2):**
+  1. Jalankan `git pull origin main && npm install` (menambah `three`, `three-conic-polygon-geometry`, `@neondatabase/serverless`, `@types/node`).
+  2. Deploy ke Vercel (`vercel.json` sudah menjaga `/api/*` agar tidak tertelan SPA rewrite), set env `DATABASE_URL` Neon + jalankan `db/schema.sql` jika backend diaktifkan, lalu verifikasi refresh di semua rute tidak 404.
+  3. Sambungkan halaman `src/desain/halaman/Masuk.tsx` & `Komunitas.tsx` ke `src/api/client.ts` bersama Alghifary *(aturan cut-off `docs/11`: bila login/Neon belum stabil 30 Des 12.00 WIB, rilis dalam mode demo lokal bersih)*.
+  4. Perbarui `README.md`: live URL publik, screenshot asli, dan perbaiki bug milik Malik dari `docs/TEST_REPORT.md` (`A5`).
 - **Checklist ACC Hammad:**
   - [ ] Live URL bisa dibuka publik, refresh di semua rute tidak 404
-  - [x] Laporan anti-slop PASS untuk halaman Malik *(PR #14: seluruh 6 rute + `CultureCoach`/`ProfilePrompt` teruji 87/87 tes)*
+  - [x] Laporan anti-slop PASS untuk halaman Malik *(PR #14: seluruh 6 rute + `CultureCoach`/`ProfilePrompt` teruji)*
   - [ ] README berisi live URL + screenshot asli
 
 ### Tugas `M6` — Proposal Bab 4–5 & Edit Video
@@ -251,13 +250,12 @@ flowchart TD
   - [x] `typecheck`, `lint`, `build` lulus *(+ 18 file, 83/83 tes lulus di lokal)*
 
 ### Tugas `S5` — Polishing, Audit Copy & Screenshot
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #15 `315093b`: `ProfileForm` pakai `L(...)` + nol `as` + tes bilingual, 3 sub-tema `AboutPage` selaras dok. 01, & `riset.md` transparan; sisa Bag. 2: screenshot 375px/1280px dari live URL ke `docs/proposal/screenshots/` + data wawancara nyata sebelum `S6`)*
-- **Branch:** `feat/shilah-s5-polish` *(Bag. 1 merged & deleted; buka branch baru untuk Bag. 2 saat live URL aktif)*
-- **Langkah konkret:**
-  1. ~~**Tindak lanjut wajib `S4`:** (a) ganti kondisi state lokal `language === 'id'` di `src/components/profile/ProfileForm.tsx:46,73` ke `L(...)` dari `useApp()` agar ikut berubah saat toggle Navbar + hapus cast `as Language` (`:130`); (b) selaraskan 3 kartu sub-tema `src/pages/AboutPage.tsx:157-182` dengan dok. 01 bagian 4 (**Technology**, **Language**, **Leadership**).~~ *(Selesai di PR #15)*
-  2. Lengkapi wawancara nyata 3–5 pelajar & 2 nama pembanding resmi di `docs/proposal/riset.md` sebelum `S6`.
-  3. Baca ulang **semua** teks ID & EN di semua halaman. Kirim catatan typo ke pemilik file lain lewat Permintaan Serah Terima.
-  4. Ambil screenshot asli semua halaman (375px & 1280px) dari live URL untuk proposal Bab 6 → `docs/proposal/screenshots/`.
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #15 `315093b`; **PRIORITAS #1 v2:** jalankan `git pull origin main && npm install`, lalu hidupkan tombol **`ID | EN`** di `src/desain/**` karena fitur wajib brief #4 belum aktif di desain baru!)*
+- **Branch:** `feat/shilah-s5-polish` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/shilah-s5-v2-i18n` untuk Bag. 2)*
+- **Langkah konkret (Bag. 2 pada v2):**
+  1. **PRIORITAS #1 (wajib brief):** hidupkan toggle **`ID | EN`** di `src/desain/komponen/Nav.tsx` dan terjemahkan seluruh navigasi, tombol, label, serta konten utama `src/desain/halaman/**` tanpa reload + update `document.documentElement.lang` + tambahkan unit test di `src/desain/desain.test.tsx`.
+  2. Audit seluruh copy ID & EN di `src/desain/**` (pastikan data peluang/biaya berlabel contoh, nol klaim AI palsu) dan lengkapi wawancara nyata 3–5 pelajar + 2 pembanding resmi di `docs/proposal/riset.md` sebelum `S6`.
+  3. Ambil screenshot asli semua halaman v2 (375px & 1280px) dari live URL Vercel untuk proposal Bab 6 → `docs/proposal/screenshots/`.
 
 ### Tugas `S6` — Proposal PDF & Naskah Video
 - **Status:** `🔒 TERKUNCI` *(menunggu `S5`)*
@@ -336,12 +334,12 @@ flowchart TD
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(gabungan `main`: 14 file, 74/74 tes lulus)*
 
 ### Tugas `A5` — Polishing & Uji Lintas Browser
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `M4`/`S4`/`A4` ACC — ganti ajakan profil inline di `DossierPage` & `SquadsPage` dengan `<ProfilePrompt />` dari `src/components/profile`, rapikan 3 warning `react-refresh` bila perlu, lalu lakukan QA lintas browser begitu `M5` aktifkan seluruh 6 rute/deploy Vercel)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(**PERHATIAN v2:** `src/main.tsx` kini menjalankan **`src/desain/Aplikasi.tsx`**, bukan `src/App.tsx` — jalankan `git pull origin main && npm install` dulu sebelum mulai!)*
 - **Branch:** `feat/alghifary-a5-qa`
-- **File:** halaman & komponen milik Alghifary, `docs/TEST_REPORT.md`, (opsional) `tests/e2e/**`
-- **Langkah konkret:**
-  1. **Integrasi & polishing:** ganti ajakan profil inline di `DossierPage.tsx` dan `SquadsPage.tsx` dengan `<ProfilePrompt />` (dari `src/components/profile`), lalu jalankan **unslop** + **anti-slop** di Dossier & Squad.
-  2. Jalankan checklist dok. 09 di Chrome, Edge, Firefox × 375px, 768px, 1280px. Opsional: skrip Playwright (skill `webapp-testing`) untuk alur demo.
+- **File:** `src/desain/rencana.ts` (sambungkan state profil/negara fokus/dokumen ke `src/api/client.ts` + tombol Keluar), `src/desain/desain.test.tsx`, `docs/TEST_REPORT.md`, (opsional) `tests/e2e/**`
+- **Langkah konkret (pada v2):**
+  1. **State akun & tombol Keluar (`docs/11_BACKEND_DAN_API.md`):** sambungkan `src/desain/rencana.ts` ke `api.me` / `api.updateMe` / `api.logout` (dengan fallback lokal aman saat mode demo tanpa server) dan tambahkan tombol Keluar di Paspor/Nav.
+  2. Jalankan checklist dok. 09 di Chrome, Edge, Firefox × 375px, 768px, 1280px **+ uji Globe 3D di HP asli** pada seluruh rute `src/desain/Aplikasi.tsx`.
   3. Tulis `docs/TEST_REPORT.md`: tabel **temuan → perbaikan → lokasi → status**. Kirim bug ke pemilik file lewat Permintaan Serah Terima.
 - **Checklist ACC Hammad:**
   - [ ] 3 browser × 3 ukuran sudah diuji dan tercatat

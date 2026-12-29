@@ -407,6 +407,34 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Pembaruan Arsitektur v2 — Desain Baru (`src/desain/**`) & Fondasi Backend (`api/**`) (`🔵 INTEGRASI TAHAP 5`)
+
+- **Tanggal:** 2026-12-29
+- **Catatan:** Pembaruan desain visual baru dari Claude Design / Claude Code serta kode backend Vercel Functions + Neon Postgres (`docs/11_BACKEND_DAN_API.md`) dimasukkan ke `main` agar seluruh tim langsung menyambungkan fitur tersisa di Tahap 5. Kode aplikasi awal (`src/App.tsx`, `src/pages/*`, `src/components/*`) tetap dipertahankan sebagai arsip dan seluruh tesnya tetap lulus.
+
+### Perubahan yang Diterapkan
+1. **Frontend v2 (`src/desain/**`, `public/gambar/**`, `public/globe/**`, `src/main.tsx`, `index.html`, `public/favicon.svg`, `package.json`):** entry point `src/main.tsx` kini merender `src/desain/Aplikasi.tsx` (10 rute: `/`, `/explore`, `/checklist`, `/tracks/:id`, `/dossier`, `/komunitas`, `/squads`, `/masuk`, `/about`, `*`), Globe 3D Three.js (`three`, `three-conic-polygon-geometry`), 17 negara + 57 aset gambar/tekstur, dan 9 tes baru di `src/desain/desain.test.tsx`.
+2. **Backend Serverless Neon (`api/**`, `db/schema.sql`, `src/api/client.ts`, `docs/11_BACKEND_DAN_API.md`, `vercel.json`):** endpoint auth (`scrypt` + cookie `HttpOnly` + rate limit), `/api/me`, `/api/threads`, `/api/threads/:id`, `/api/react`, dan `vercel.json` dengan rewrite `/((?!api/).*) -> /index.html`.
+
+### Hasil Verifikasi Nyata (v2 + API di `main`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm install` | **LULUS** | +26 paket (`three`, `three-conic-polygon-geometry`, `@neondatabase/serverless`, `@types/node`) |
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npx tsc --noEmit -p api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing di file lama) |
+| `npm test` | **LULUS** | 20 file, 96/96 tes lulus (87 tes tim + 9 tes `desain.test.tsx`) |
+| `npm run build` | **LULUS** | `dist/` JS 143.60 kB gzip + chunk Globe 3D `mesin` 530.68 kB gzip, CSS 2.33 kB gzip |
+
+### Kekurangan Terbuka yang Wajib Dibereskan Tim di Tahap 5
+1. **Tombol `ID | EN` belum berfungsi** di `src/desain/**` (**PRIORITAS #1 — Shilah `S5` bag. 2**, fitur wajib brief #4).
+2. **Login & forum belum tersambung ke Neon (`api/**`)** dan belum ada tombol Keluar (**Malik `M5` bag. 2** + **Alghifary `A5`**; cut-off 30 Des 12.00 WIB bila belum stabil).
+3. **Globe 3D belum diuji di HP asli** (**Alghifary `A5`** QA lintas browser & HP asli).
+4. **Dokumen `docs/05`, `docs/06`, `docs/08`** perlu diselaraskan dengan `docs/11_BACKEND_DAN_API.md` sebelum proposal final (`S6`/`M6`/`A6`).
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

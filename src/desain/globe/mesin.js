@@ -1,0 +1,998 @@
+// NomadScholar globe engine: kamera digerakkan oleh nilai p (posisi rute), bukan oleh waktu.
+import * as THREE from 'three';
+import ConicPolygonGeometry from 'three-conic-polygon-geometry';
+import geo from './geo.json';
+const R = Math.PI / 180;
+const ll = (lat, lon, r = 1) =>
+  new THREE.Vector3(
+    r * Math.cos(lat * R) * Math.sin(lon * R),
+    r * Math.sin(lat * R),
+    r * Math.cos(lat * R) * Math.cos(lon * R),
+  );
+const CITY = {
+  ID: [-6.2, 106.8],
+  JP: [35.7, 139.7],
+  SA: [24.7, 46.7],
+  DE: [52.5, 13.4],
+  BN: [4.9, 114.94],
+  AU: [-37.8, 145],
+  RU: [55.75, 37.6],
+  CA: [43.65, -79.4],
+  CO: [4.7, -74.1],
+  KR: [37.55, 127],
+  TW: [25.05, 121.5],
+  CN: [39.9, 116.4],
+  HU: [47.5, 19.05],
+  TR: [41, 29],
+  NL: [52.37, 4.9],
+  FI: [60.2, 24.8],
+  NO: [59.9, 10.75],
+  CH: [47.4, 8.55],
+};
+const CORAL = [1, 0.33, 0.27],
+  LILAC = [0.68, 0.53, 1],
+  LATE = { AU: 1, CO: 1, NO: 1, CH: 1 };
+const HUE = {
+  ID: [0.36, 0.93, 0.76],
+  JP: CORAL,
+  SA: CORAL,
+  DE: CORAL,
+  BN: CORAL,
+  RU: CORAL,
+  CA: CORAL,
+  AU: LILAC,
+  CO: LILAC,
+  NO: LILAC,
+  CH: LILAC,
+  KR: CORAL,
+  TW: CORAL,
+  CN: CORAL,
+  HU: CORAL,
+  TR: CORAL,
+  NL: CORAL,
+  FI: CORAL,
+};
+const SUN = ll(-23.4, 150); // 24 Des, sekitar 09.00 WIB
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
+  ease = (t) => t * t * (3 - 2 * t),
+  mix = (a, b, t) => a + (b - a) * t;
+let texP;
+const loadTex = () =>
+  texP ||
+  (texP = Promise.all(
+    ['day', 'night', 'clouds', 'topo'].map((n) =>
+      fetch('/globe/' + n + '.jpg')
+        .then((r) => {
+          if (!r.ok) throw new Error('Tekstur globe gagal dimuat');
+          return r.blob();
+        })
+        .then((b) => createImageBitmap(b, { imageOrientation: 'flipY' })),
+    ),
+  ));
+const VS = `varying vec3 vP;varying vec3 vW;varying vec2 vUv;void main(){vUv=uv;vP=(modelMatrix*vec4(position,1.)).xyz;vW=vP;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
+// lat/lon dihitung per piksel supaya tekstur juga pas di potongan negara
+const COMMON = `uniform sampler2D day,night,clouds,topo;uniform vec3 sun;uniform float cloudAmt,shift;varying vec3 vP;varying vec2 vUv;
+vec2 uvOf(vec3 n){return vec2(atan(n.x,n.z)/6.2831853+.5,asin(clamp(n.y,-1.,1.))/3.14159265+.5);}
+vec4 tx(sampler2D t,vec2 u){vec2 v=vec2(fract(u.x+.5)-.5,u.y);vec2 dx=dFdx(u),dx2=dFdx(v),dy=dFdy(u),dy2=dFdy(v);
+ dx=dot(dx,dx)<dot(dx2,dx2)?dx:dx2;dy=dot(dy,dy)<dot(dy2,dy2)?dy:dy2;return textureGrad(t,u,dx,dy);}
+vec3 bump(vec3 n,vec2 u,float k){float e=1./2048.;float h=tx(topo,u).r,hx=tx(topo,u+vec2(e,0.)).r,hy=tx(topo,u+vec2(0.,e*2.)).r;
+ vec3 E=normalize(cross(vec3(0.,1.,0.),n)),N=cross(n,E);return normalize(n-k*((hx-h)*E+(hy-h)*N));}
+`;
+function mount(canvas, o = {}) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  } catch (e) {
+    return null;
+  }
+  renderer.autoClear = false;
+  let ratio = 1;
+  const scene = new THREE.Scene(),
+    cam = new THREE.PerspectiveCamera(30, 1, 0.01, 60);
+  const U = {
+    day: { value: null },
+    night: { value: null },
+    clouds: { value: null },
+    topo: { value: null },
+    sun: { value: SUN.clone() },
+    cloudAmt: { value: 1 },
+    shift: { value: 0 },
+  };
+  const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 192, 128),
+    new THREE.ShaderMaterial({
+      uniforms: U,
+      vertexShader: VS,
+      fragmentShader:
+        COMMON +
+        `
+ void main(){vec3 n=normalize(vP);vec2 u=uvOf(n);vec3 b=bump(n,u,3.2);vec3 V=normalize(cameraPosition-vP);
+ vec3 d=tx(day,u).rgb;float sea=smoothstep(.02,.10,d.b-max(d.r,d.g)*.92);
+ d=mix(d,mix(vec3(.028,.105,.20),d*1.15,.45),sea);
+ float g=dot(n,sun),l=dot(b,sun);float dl=smoothstep(-.10,.28,g);
+ float gr=fract(sin(dot(floor(u*vec2(16000.,8000.)),vec2(12.9898,78.233)))*43758.5453);d*=mix(1.,.93+.14*gr,(1.-cloudAmt)*(1.-sea));vec3 lit=d*(.26+1.4*clamp(l,0.,1.));
+ vec3 H=normalize(sun+V);lit+=sea*pow(max(dot(n,H),0.),48.)*vec3(.30,.36,.42)*.55;
+ float c=tx(clouds,u+vec2(shift,0.)).r;float cs=tx(clouds,u+vec2(shift+.0025,.0018)).r;
+ lit*=1.-.45*cs*cloudAmt;lit=mix(lit,vec3(.93,.96,1.)*(.12+1.05*clamp(g,0.,1.)),c*.85*cloudAmt);
+ float li=tx(night,u).r;vec3 nt=d*vec3(.24,.32,.50)+vec3(.012,.022,.045)+vec3(1.,.76,.42)*pow(li,.95)*2.1*(1.-.5*c*cloudAmt);
+ vec3 col=mix(nt,lit,dl);
+ float f=pow(1.-max(dot(n,V),0.),3.2);col=mix(col,vec3(.42,.66,.95),f*.62*smoothstep(-.25,.45,g)+f*.05);
+ gl_FragColor=vec4(pow(col,vec3(.90)),1.);}`,
+    }),
+  );
+  scene.add(earth);
+  const atm = new THREE.Mesh(
+    new THREE.SphereGeometry(1.045, 128, 96),
+    new THREE.ShaderMaterial({
+      uniforms: { sun: U.sun },
+      transparent: true,
+      depthWrite: false,
+      side: THREE.BackSide,
+      vertexShader: VS,
+      fragmentShader: `uniform vec3 sun;varying vec3 vP;void main(){vec3 D=normalize(vP-cameraPosition);float t=-dot(cameraPosition,D);vec3 q=cameraPosition+D*t;float h=length(q);
+  float a=clamp(1.-(h-1.)/.045,0.,1.);a=a*a*a;float g=smoothstep(-.35,.5,dot(normalize(q),sun));gl_FragColor=vec4(.45,.69,.98,a*g*.75);}`,
+    }),
+  );
+  scene.add(atm);
+  // garis pantai & batas negara (vektor, tetap tajam saat zoom)
+  const lp = [];
+  geo.l.forEach((s) => {
+    for (let i = 1; i < s.length; i++) {
+      const a = ll(s[i - 1][1], s[i - 1][0], 1.0007),
+        b = ll(s[i][1], s[i][0], 1.0007);
+      lp.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }
+  });
+  const lg = new THREE.BufferGeometry();
+  lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+  const lines = new THREE.LineSegments(
+    lg,
+    new THREE.LineBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.2, depthWrite: false }),
+  );
+  scene.add(lines);
+  // negara tujuan: potongan yang terangkat dari permukaan
+  const lands = {};
+  for (const k in geo.c) {
+    const grp = new THREE.Group();
+    const m = new THREE.ShaderMaterial({
+      uniforms: { ...U, dim: { value: 0 }, hue: { value: new THREE.Vector3(...HUE[k]) } },
+      side: THREE.DoubleSide,
+      vertexShader: `varying vec3 vP;varying vec2 vUv;varying float vr;void main(){vUv=uv;vr=length(position);vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+      fragmentShader:
+        COMMON +
+        `varying float vr;uniform float dim;uniform vec3 hue;void main(){vec3 n=normalize(vP);vec2 u=uvOf(n);vec3 b=bump(n,u,5.);vec3 d=tx(day,u).rgb;float lum=dot(d,vec3(.3,.6,.1));
+  float l=mix(.80,1.06,clamp(dot(b,sun)*.5+.5,0.,1.))+(dot(b,normalize(n+vec3(.25,.5,0.)))-.93)*1.6;
+  vec3 top=mix(hue*.86,mix(hue,vec3(1.),.22),clamp(lum*1.5,0.,1.))*clamp(l,.55,1.04);top=mix(top,d*(.35+1.1*clamp(dot(b,sun),0.,1.))+hue*.02,dim);vec3 side=mix(hue*.45,hue*.18+.05,dim);
+  gl_FragColor=vec4(vr<.9996?side:top,1.);}`,
+    });
+    geo.c[k].forEach((p) => {
+      try {
+        grp.add(new THREE.Mesh(new ConicPolygonGeometry(p, 0.985, 1, false, true, true, k === 'BN' ? 0.5 : 3), m));
+      } catch (e) {}
+    });
+    // ConicPolygonGeometry memakai konvensi sumbu yang sama dengan ll()
+    grp.userData.m = m;
+    scene.add(grp);
+    lands[k] = grp;
+  }
+  // rute
+  let segs = [];
+  const amb = 0xffe6ee;
+
+  function buildRoute(order) {
+    segs.forEach((x) => {
+      scene.remove(x.mesh);
+      x.mesh.geometry.dispose();
+      x.m.dispose();
+    });
+    segs = [];
+    const ROUTE = ['ID', ...order, 'ID'];
+    for (let i = 0; i < ROUTE.length - 1; i++) {
+      const A = ll(...CITY[ROUTE[i]]),
+        B = ll(...CITY[ROUTE[i + 1]]),
+        w = A.angleTo(B),
+        h = 0.03 + w * 0.115;
+      const pts = [];
+      for (let j = 0; j <= 96; j++) {
+        const t = j / 96,
+          s = Math.sin(w);
+        const v = A.clone()
+          .multiplyScalar(Math.sin((1 - t) * w) / s)
+          .add(B.clone().multiplyScalar(Math.sin(t * w) / s));
+        pts.push(v.normalize().multiplyScalar(1.012 + h * 4 * t * (1 - t)));
+      }
+      const cv = new THREE.CatmullRomCurve3(pts);
+      const g = new THREE.TubeGeometry(cv, 160, 1, 6);
+      // radius tabung disimpan sebagai arah normal supaya tebalnya konstan di layar
+      const m = new THREE.ShaderMaterial({
+        uniforms: { rad: { value: 0.003 }, op: { value: 1 }, col: { value: new THREE.Color(amb) } },
+        transparent: true,
+        vertexShader: `uniform float rad;void main(){vec3 c=position-normal;gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*rad,1.);}`,
+        fragmentShader: `uniform vec3 col;uniform float op;void main(){gl_FragColor=vec4(col,op);}`,
+      });
+      const mesh = new THREE.Mesh(g, m);
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+      segs.push({ cv, mesh, m, n: g.index.count });
+    }
+  }
+  const ps = new THREE.Shape();
+  [
+    [0, 1],
+    [0.13, 0.75],
+    [0.14, 0.25],
+    [0.95, -0.22],
+    [0.95, -0.42],
+    [0.14, -0.18],
+    [0.1, -0.72],
+    [0.38, -0.95],
+    [0.38, -1.1],
+    [0, -1],
+    [-0.38, -1.1],
+    [-0.38, -0.95],
+    [-0.1, -0.72],
+    [-0.14, -0.18],
+    [-0.95, -0.42],
+    [-0.95, -0.22],
+    [-0.14, 0.25],
+    [-0.13, 0.75],
+  ].forEach((q, i) => (i ? ps.lineTo(...q) : ps.moveTo(...q)));
+  const plane = new THREE.Mesh(
+    new THREE.ShapeGeometry(ps),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }),
+  );
+  plane.matrixAutoUpdate = false;
+  scene.add(plane);
+
+  // ---------- ruang & portal ----------
+  const hero = !o.stops && o.hero !== false;
+  const NOISE = `float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+ float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
+ float rg(vec3 p){float a=.55,s=0.;for(int i=0;i<4;i++){float n=1.-abs(2.*ns(p)-1.);s+=a*n*n;p=p*2.1+3.7;a*=.5;}return s;}`;
+  const time = { value: 0 };
+  // api: hot (inti), main (lidah), deep (asap). Tiap bumi punya warnanya sendiri
+  const FIRE = {
+    home: [
+      [0.5, 1, 0.84],
+      [0.1, 0.74, 0.56],
+      [0.01, 0.24, 0.3],
+    ],
+    dest: [
+      [1, 0.9, 0.84],
+      [1, 0.27, 0.2],
+      [0.45, 0.02, 0.13],
+    ],
+    alt: [
+      [0.86, 0.74, 1],
+      [0.52, 0.34, 0.95],
+      [0.2, 0.06, 0.42],
+    ],
+  };
+  const v3 = (a) => new THREE.Vector3(...a);
+  const bgU = {
+    time,
+    asp: { value: 1 },
+    A: { value: new THREE.Vector4() },
+    B: { value: new THREE.Vector4() },
+    C: { value: new THREE.Vector4() },
+    px: { value: 1 },
+  };
+  const bg = new THREE.Mesh(
+    new THREE.PlaneGeometry(2, 2),
+    new THREE.ShaderMaterial({
+      uniforms: bgU,
+      depthTest: false,
+      depthWrite: false,
+      vertexShader: `varying vec2 q;void main(){q=position.xy;gl_Position=vec4(position.xy,1.,1.);}`,
+      fragmentShader:
+        NOISE +
+        `uniform float time,asp;uniform vec4 A,B,C;varying vec2 q;
+  float glow(vec2 p,vec4 s){float d=length(p-vec2(s.x*asp,s.y))/max(s.z,.01);return s.w*exp(-d*d*.42);}
+  float stars(vec2 p,float k,float th){vec2 g=floor(p*k),f=fract(p*k)-.5;float h=h3(vec3(g,3.));vec2 o=vec2(h3(vec3(g,5.)),h3(vec3(g,9.)))-.5;return step(th,h)*smoothstep(.11,.0,length(f-o*.7))*(.55+.45*sin(time*1.6+h*90.));}
+  void main(){vec2 p=vec2(q.x*asp,q.y);float n=fb(vec3(p*1.15,time*.018)),m=fb(vec3(p*2.4+4.,time*.03));
+  vec3 c=vec3(.075,.020,.060);c+=vec3(.20,.030,.085)*smoothstep(.40,.85,n)*1.15;c+=vec3(.05,.03,.13)*smoothstep(.5,.9,m);
+  vec3 g=glow(p,A)*vec3(.0,.15,.15)+glow(p,B)*vec3(.50,.04,.09)+glow(p,C)*vec3(.20,.08,.42);c+=g*(.25+1.2*n);
+  c+=vec3(1.,.88,.94)*(stars(p,26.,.93)*.55+stars(p+3.,13.,.95)*.9);
+  c+=(h3(vec3(gl_FragCoord.xy,1.))-.5)/110.;gl_FragColor=vec4(c,1.);}`,
+    }),
+  );
+  bg.frustumCulled = false;
+  bg.renderOrder = -10;
+  const bgScene = new THREE.Scene();
+  bgScene.add(bg);
+  const bgCam = new THREE.Camera();
+  const R0 = 1.36;
+  function portal(k, seed) {
+    const u = {
+      time,
+      seed: { value: seed },
+      o: { value: 0 },
+      fade: { value: 1 },
+      hot: { value: v3(FIRE[k][0]) },
+      main: { value: v3(FIRE[k][1]) },
+      deep: { value: v3(FIRE[k][2]) },
+      dpr: { value: 1 },
+    };
+    const g = new THREE.Group();
+    const vs = `varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+    const H = `uniform float time,seed,o,fade;uniform vec3 hot,main_,deep;varying vec2 q;`.replace('main_', 'main2');
+    u.main2 = u.main;
+    const hole = new THREE.Mesh(
+      new THREE.CircleGeometry(R0, 96),
+      new THREE.ShaderMaterial({
+        uniforms: u,
+        vertexShader: vs,
+        fragmentShader:
+          NOISE +
+          H +
+          `void main(){float r=length(q)/${R0};float a=atan(q.y,q.x);float s=rg(vec3(cos(a+r*3.-time*.35),sin(a+r*3.-time*.35),r*3.-time*.3+seed)*1.6);
+   vec3 c=deep*.10+deep*s*.55*smoothstep(.35,1.,r)+main2*pow(r,9.)*s*1.1;c+=mix(main2,hot,.4)*(1.-o)*1.9*exp(-r*r*2.4);gl_FragColor=vec4(c,fade);}`,
+        transparent: true,
+      }),
+    );
+    hole.position.z = -0.03;
+    const fire = new THREE.Mesh(
+      new THREE.PlaneGeometry(6.4, 6.4),
+      new THREE.ShaderMaterial({
+        uniforms: u,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.CustomBlending,
+        blendSrc: THREE.OneFactor,
+        blendDst: THREE.OneMinusSrcAlphaFactor,
+        vertexShader: vs,
+        fragmentShader:
+          NOISE +
+          H +
+          `void main(){float r=length(q);if(r<${R0 * 0.86}||r>3.15)discard;float a=atan(q.y,q.x);float x=(r-${R0})/1.05;
+   float tw=a+x*.9-time*.10;vec2 d=vec2(cos(tw),sin(tw));float lick=fb(vec3(d*2.3,seed+time*.25));
+   vec3 P=vec3(d*3.4,x*1.9-time*.55+seed);vec3 wr=vec3(fb(P*.9+3.),fb(P*.9+11.),0.)-.45;
+   float f=rg(P*1.15+wr*2.6);float f2=rg(P*2.7+wr*3.+5.);float w=fb(P*1.1+9.);
+   float reach=.16+1.05*pow(lick,1.5)*1.5;float y=x/reach;float body=pow(clamp(1.-y,0.,1.),.8)*smoothstep(-.10,.02,x);
+   float v=smoothstep(.34,.98,(f*.95+f2*.42)*body*1.28);
+   float core=exp(-pow(abs(x+.015)*13.,1.1))*(.25+1.1*f*f2*2.);
+   float haze=exp(-max(x,0.)*2.4)*w*.40*smoothstep(-.12,.10,x)*smoothstep(1.7,.7,x);
+   float spark=1.+1.8*(1.-o);
+   vec3 c=deep*haze*1.25+mix(deep*1.6,main2,smoothstep(.08,.55,v))*v*1.15+hot*pow(v,3.5)*.95+mix(main2,hot,.45)*core*.8;
+   float al=clamp(v*1.1+core*.8+haze*.55,0.,1.);gl_FragColor=vec4(c*spark,al)*fade;}`,
+      }),
+    );
+    const N = 260,
+      sd = new Float32Array(N * 4);
+    let z = seed * 999 + 7;
+    const rn = () => (z = (z * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < N * 4; i++) sd[i] = rn();
+    const eg = new THREE.BufferGeometry();
+    eg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+    eg.setAttribute('s', new THREE.BufferAttribute(sd, 4));
+    const emb = new THREE.Points(
+      eg,
+      new THREE.ShaderMaterial({
+        uniforms: u,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `attribute vec4 s;uniform float time,o,dpr;varying float l;varying float k;void main(){float t=fract(time*(.10+.22*s.y)+s.z);l=1.-t;k=s.w;float a=s.x*6.2832+t*(1.1+s.y)+sin(time+s.w*20.)*.05;float r=${R0}+t*(.5+1.7*s.y*s.y);vec3 p=vec3(cos(a)*r,sin(a)*r,(s.w-.4)*t*1.3);
+   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);gl_PointSize=dpr*(1.+3.4*s.w*s.w*l)*o;}`,
+        fragmentShader: `uniform vec3 hot,main2;uniform float fade,o;varying float l,k;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(main2,hot,l*k),smoothstep(.5,.1,d)*l*fade*o);}`,
+      }),
+    );
+    emb.frustumCulled = false;
+    fire.renderOrder = 3;
+    emb.renderOrder = 4;
+    hole.renderOrder = -1;
+    g.add(hole, fire, emb);
+    g.visible = false;
+    scene.add(g);
+    return { g, u, o: 0, e: 0, delay: 0, next: null, tilt: 0 };
+  }
+  const P = hero ? { home: portal('home', 1.7), dest: portal('dest', 5.3), alt: portal('alt', 9.1) } : null;
+  let pend = null,
+    mx = 0,
+    my = 0,
+    mX = 0,
+    mY = 0;
+  if (hero) {
+    P.home.code = 'ID';
+    P.home.tilt = 0.34;
+    P.dest.tilt = -0.3;
+    P.alt.tilt = 0.42;
+  }
+  const LAY = (W, H) =>
+    W < 760
+      ? {
+          home: [0.2 * W, 0.375 * H, 0.25 * W],
+          alt: [0.8 * W, 0.225 * H, 0.08 * W],
+          dest: [0.7 * W, 0.5 * H, 0.185 * W],
+        }
+      : {
+          home: [0.205 * W, 0.85 * H, 0.315 * H],
+          alt: [0.535 * W, 0.225 * H, 0.066 * H],
+          dest: [0.79 * W, 0.335 * H, 0.168 * H],
+        };
+
+  const POSE = {
+    JP: { lat: 37.4, lon: 137.2, tr: 1, d: 0.92, pitch: 46, ox: 0.17, oy: 0.03 },
+    SA: { lat: 23.6, lon: 44.8, tr: 1, d: 1.05, pitch: 42, ox: 0.18, oy: 0.02 },
+    DE: { lat: 51, lon: 10.4, tr: 1, d: 0.52, pitch: 42, ox: 0.18, oy: 0.03 },
+    BN: { lat: 4.45, lon: 114.6, tr: 1, d: 0.3, pitch: 42, ox: 0.18, oy: 0.02 },
+    AU: { lat: -26, lon: 134, tr: 1, d: 1.75, pitch: -30, ox: 0.18, oy: 0 },
+    RU: { lat: 58, lon: 88, tr: 0.9, d: 2.4, pitch: 26, ox: 0.16, oy: 0.06 },
+    CA: { lat: 58, lon: -97, tr: 0.9, d: 2.3, pitch: 28, ox: 0.17, oy: 0.06 },
+    CO: { lat: 4, lon: -73.3, tr: 1, d: 0.95, pitch: 40, ox: 0.18, oy: 0.02 },
+    KR: { lat: 36.2, lon: 127.8, tr: 1, d: 0.45, pitch: 42, ox: 0.18, oy: 0.02 },
+    TW: { lat: 23.6, lon: 121, tr: 1, d: 0.38, pitch: 42, ox: 0.18, oy: 0.02 },
+    CN: { lat: 35, lon: 104, tr: 1, d: 1.9, pitch: 30, ox: 0.18, oy: 0.03 },
+    HU: { lat: 47.1, lon: 19.4, tr: 1, d: 0.4, pitch: 42, ox: 0.18, oy: 0.02 },
+    TR: { lat: 39, lon: 35, tr: 1, d: 0.8, pitch: 42, ox: 0.18, oy: 0.02 },
+    NL: { lat: 52.2, lon: 5.4, tr: 1, d: 0.34, pitch: 42, ox: 0.18, oy: 0.02 },
+    FI: { lat: 64.5, lon: 26, tr: 1, d: 0.85, pitch: 38, ox: 0.18, oy: 0.03 },
+    NO: { lat: 64.5, lon: 14, tr: 1, d: 1.05, pitch: 36, ox: 0.18, oy: 0.03 },
+    CH: { lat: 46.8, lon: 8.2, tr: 1, d: 0.34, pitch: 42, ox: 0.18, oy: 0.02 },
+  };
+  const FACE = {
+    ID: [2, 114],
+    JP: [30, 134],
+    SA: [18, 47],
+    DE: [40, 14],
+    BN: [6, 113],
+    AU: [-20, 134],
+    RU: [48, 80],
+    CA: [45, -95],
+    CO: [6, -72],
+    KR: [30, 125],
+    TW: [20, 119],
+    CN: [30, 104],
+    HU: [38, 20],
+    TR: [32, 35],
+    NL: [42, 8],
+    FI: [50, 24],
+    NO: [50, 14],
+    CH: [38, 10],
+  };
+  const END = { lat: 28, lon: 76, tr: 0, d: 5.2, pitch: 0, ox: 0.2, oy: 0 };
+  let order = (o.order || ['JP', 'SA', 'DE', 'BN']).slice();
+  const mk = () => [
+    { code: order[0], lat: FACE[order[0]][0], lon: FACE[order[0]][1], tr: 0, d: 4.6, pitch: 0, ox: 0.22, oy: 0 },
+    ...order.map((c) => ({ code: c, ...POSE[c] })),
+    END,
+  ];
+  buildRoute(order);
+  let stops = o.stops || mk(),
+    p = o.p || 0,
+    target = p,
+    W = 0,
+    H = 0,
+    raf = 0,
+    alive = true,
+    vis = true,
+    yaw = 0,
+    pit = 0,
+    yT = 0,
+    pT = 0,
+    last = 0,
+    dirty = true;
+  function size() {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    if (!w || !h || (w === W && h === H)) return;
+    W = w;
+    H = h;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6) * ratio);
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    dirty = true;
+  }
+  const lonLerp = (a, b, t, i) => a + (b - a) * t;
+
+  const T15 = Math.tan(15 * R),
+    dist = (r) => Math.sqrt(1 + Math.pow(H / (2 * r * T15), 2));
+  const back = (t) => {
+    const c = 1.4;
+    return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+  };
+  function stepPortals(dt) {
+    let live = false;
+    for (const k in P) {
+      const a = P[k];
+      if (reduce.matches) {
+        if (a.next) {
+          a.code = a.next;
+          a.next = null;
+        }
+        a.o = a.e = 1;
+        a.delay = 0;
+        continue;
+      }
+      if (a.delay > 0) {
+        a.delay -= dt;
+        live = true;
+        continue;
+      }
+      if (a.next) {
+        live = true;
+        if (a.e > 0) a.e = Math.max(0, a.e - dt / 0.45);
+        else if (a.o > 0) a.o = Math.max(0, a.o - dt / 0.3);
+        else {
+          a.code = a.next;
+          a.next = null;
+          if (k === 'dest' && pend) {
+            order = pend;
+            pend = null;
+            stops = mk();
+            buildRoute(order);
+          }
+        }
+        continue;
+      }
+      if (a.o < 1) {
+        a.o = Math.min(1, a.o + dt / 0.75);
+        live = true;
+      }
+      if (a.o >= 1 && a.e < 1) {
+        a.e = Math.min(1, a.e + dt / 1.7);
+        live = true;
+      }
+    }
+    return live;
+  }
+  function setPortal(a, N, zoff, sc, fade) {
+    const g = a.g;
+    if (a === P.dest) {
+      const F = FIRE[LATE[a.code] ? 'alt' : a.code === 'ID' ? 'home' : 'dest'];
+      a.u.hot.value.set(...F[0]);
+      a.u.main.value.set(...F[1]);
+      a.u.deep.value.set(...F[2]);
+    }
+    if (a.o <= 0 || fade <= 0.01) {
+      g.visible = false;
+      return;
+    }
+    g.visible = true;
+    const o = back(a.o);
+    g.position.copy(N).multiplyScalar(zoff);
+    g.quaternion.copy(cam.quaternion);
+    g.rotateY(a.tilt);
+    g.rotateZ(0.1);
+    g.scale.set(
+      Math.max(0.015, o * Math.min(1, 0.05 + a.o * a.o * 1.1)) * sc,
+      Math.min(1.06, Math.max(0.02, 1 - Math.pow(1 - a.o, 4))) * sc,
+      sc,
+    );
+    a.u.o.value = Math.min(1, a.o);
+    a.u.fade.value = fade;
+    a.u.dpr.value = renderer.getPixelRatio();
+  }
+  const zOf = (e) => mix(2.7, -0.22, 1 - Math.pow(1 - e, 2.6));
+  function camAt(lat, lon, tr, d, pitch, ox, oy) {
+    const N = ll(lat, lon),
+      E = new THREE.Vector3(0, 1, 0).cross(N).normalize(),
+      No = N.clone().cross(E),
+      T = N.clone().multiplyScalar(tr);
+    cam.position
+      .copy(T)
+      .addScaledVector(N, d * Math.cos(pitch))
+      .addScaledVector(No, -d * Math.sin(pitch));
+    cam.up.copy(No);
+    cam.lookAt(T);
+    cam.near = Math.max(0.01, d * 0.05);
+    cam.setViewOffset(W, H, -ox, -oy, W, H);
+    cam.updateMatrixWorld();
+    return { N, E, No };
+  }
+  function only(k) {
+    for (const c in P || {}) if (c !== k) P[c].g.visible = false;
+  }
+  // satu bumi di hero (bukan bumi tujuan)
+  function small(k, x, y, r, light) {
+    const a = P[k];
+    if (a.o <= 0) return;
+    only(k);
+    const z = zOf(a.e),
+      D = dist(r) + z,
+      f = FACE[a.code],
+      wob = reduce.matches ? 0 : Math.sin(time.value * 0.22 + a.tilt * 9) * 7;
+    const b = camAt(f[0] + pit * 0.5, f[1] + wob + yaw * 0.6, 0, D, 0, x - W / 2, y - H / 2);
+    U.sun.value
+      .copy(b.N)
+      .multiplyScalar(light[2])
+      .addScaledVector(b.E, light[0])
+      .addScaledVector(b.No, light[1])
+      .normalize();
+    setPortal(a, b.N, z, 1, 1);
+    segs.forEach((q) => (q.mesh.visible = false));
+    plane.visible = false;
+    const show = a.e > 0;
+    earth.visible = atm.visible = show;
+    lines.visible = false;
+    atm.visible = a.e > 0.35;
+    for (const c in lands) {
+      lands[c].visible = show && c === a.code;
+      lands[c].userData.m.uniforms.dim.value = 0;
+      lands[c].scale.setScalar(1.006);
+    }
+    U.cloudAmt.value = 0.75;
+    renderer.clearDepth();
+    renderer.render(scene, cam);
+    const C = CITY[a.code],
+      v = ll(C[0], C[1], 1.01).project(cam);
+    a.pin = { x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H };
+    a.at = [x, y, r];
+  }
+  function draw(now) {
+    const sm = W < 760 && !o.stops;
+    const n = stops.length - 1,
+      q = clamp(p, 0, n),
+      i = Math.min(n - 1, Math.floor(q)),
+      f = q - i;
+    let A = stops[i],
+      B = stops[Math.max(0, Math.min(n, i + 1))] || A;
+    const e = ease(clamp((f - (hero && i === 0 ? 0.02 : 0.14)) / (hero && i === 0 ? 0.9 : 0.72)));
+    const inHero = hero && q < 1 && e < 1,
+      h = inHero ? e : 1;
+    const L = hero ? (o.layout || LAY)(W, H) : null;
+    renderer.setRenderTarget(null);
+    renderer.clear();
+    bgU.asp.value = W / H;
+    const put = (u, l, a, k) => u.value.set((l[0] / W) * 2 - 1, 1 - (l[1] / H) * 2, (l[2] / H) * 2 * 2.1, a * k);
+    if (hero) {
+      const z = 1 - h;
+      put(bgU.A, L.home, P.home.o, z);
+      put(bgU.B, L.dest, P.dest.o, Math.max(z, 0.0));
+      put(bgU.C, L.alt, P.alt.o, z);
+    }
+    if (!o.bare) renderer.render(bgScene, bgCam);
+    if (inHero) {
+      const x = Math.pow(h, 1.5);
+      if (h < 0.75)
+        small(
+          'alt',
+          L.alt[0] + mx * 6 - x * W * 0.5,
+          L.alt[1] + my * 4 - x * H * 0.9,
+          L.alt[2] * (1 + h),
+          [-0.6, 0.45, 0.5],
+        );
+    }
+    const far = Math.min(1, Math.hypot(A.lat - B.lat, A.lon - B.lon) / 70) * (A.tr && B.tr ? 1 : 0.0);
+    const s = Math.sin(Math.PI * e);
+    const g = (k) => mix(A[k] || 0, B[k] || 0, e);
+    const wob = inHero && !reduce.matches ? Math.sin(time.value * 0.2) * 8 * (1 - e) : 0;
+    const lat = clamp(g('lat') + 12 * s * far + pit, -80, 80),
+      lon = g('lon') + yaw + wob,
+      tr = g('tr') * (1 - 0.55 * s * far);
+    let zp = 0,
+      dA = A.d * (sm && !A.tr ? 1.5 : sm ? 2 : 1),
+      dB = B.d * (sm ? (B.tr ? 2 : 1.5) : 1),
+      oxA = (sm ? 0 : A.ox || 0) * W,
+      oyA = (sm ? (A.tr ? -0.24 : 0.2) : A.oy || 0) * H;
+    const oxB = (sm ? 0 : B.ox || 0) * W,
+      oyB = (sm ? (B.tr ? -0.24 : 0.2) : B.oy || 0) * H;
+    if (o.stops) {
+      dA = A.d;
+      dB = B.d;
+    }
+    if (inHero) {
+      const a = P.dest;
+      zp = zOf(a.e);
+      dA = dist(L.dest[2]) + zp;
+      oxA = L.dest[0] - W / 2 + mx * 12;
+      oyA = L.dest[1] - H / 2 + my * 8;
+    }
+    const d = Math.exp(mix(Math.log(dA), Math.log(dB), e)) + s * far * 2.3,
+      pitch = g('pitch') * (1 - 0.7 * s * far) * R;
+    const b = camAt(lat, lon, tr, d, pitch, mix(oxA, oxB, e), mix(oyA, oyB, e));
+    if (hero && i === 0) {
+      const v = b.N.clone().multiplyScalar(0.42).addScaledVector(b.E, -0.7).addScaledVector(b.No, 0.45).normalize();
+      U.sun.value.copy(v).lerp(SUN, e).normalize();
+    } else if (o.stops || o.localSun)
+      U.sun.value.copy(b.N).multiplyScalar(0.75).addScaledVector(b.E, 0.45).addScaledVector(b.No, 0.35).normalize();
+    else U.sun.value.copy(SUN);
+    if (hero) {
+      only('dest');
+      if (inHero) setPortal(P.dest, b.N, zp, 1 + h * 1.6, clamp(1 - h * 2.4));
+      else P.dest.g.visible = false;
+    }
+    const showE = !inHero || P.dest.e > 0;
+    earth.visible = showE;
+    atm.visible = !inHero || P.dest.e > 0.35;
+    lines.visible = !inHero || e > 0.1;
+    const alt = cam.position.length() - 1;
+    for (let k = 0; k < segs.length; k++) {
+      const t = o.route === false ? 0 : clamp((q - k - 0.14) / 0.72);
+      const S = segs[k];
+      S.mesh.visible = t > 0;
+      S.mesh.geometry.setDrawRange(0, Math.floor((S.n * ease(t)) / 18) * 18);
+      S.m.uniforms.op.value = mix(
+        k === Math.floor(q - 0.001) || k === Math.round(q) - 1 ? 0.95 : 0.18,
+        0.95,
+        clamp((alt - 0.7) / 1.6),
+      );
+      S.m.uniforms.rad.value = 0.00125 * Math.min(3.2, alt + 0.35);
+    }
+    const k = Math.min(segs.length - 1, Math.floor(q)),
+      t = ease(clamp((q - k - 0.14) / 0.72));
+    plane.visible = o.route !== false && q > 0.14 && q < segs.length - 0.12 && t > 0 && t < 0.995;
+    if (plane.visible) {
+      const c = segs[k].cv,
+        Q = c.getPointAt(t),
+        X = c.getTangentAt(t),
+        Z = Q.clone().normalize(),
+        Y = X.clone().addScaledVector(Z, -X.dot(Z)).normalize(),
+        x = Y.clone().cross(Z),
+        sc = 0.0125 * Math.min(3.4, alt + 0.4);
+      plane.matrix
+        .makeBasis(x.multiplyScalar(sc), Y.multiplyScalar(sc), Z.clone().multiplyScalar(sc))
+        .setPosition(Q.addScaledVector(Z, 0.004));
+    }
+    const near = clamp((alt - 0.7) / 1.6);
+    for (const c in lands) {
+      let a = 0;
+      stops.forEach((st, j) => {
+        if (st.code === c && !(hero && j === 0)) a = Math.max(a, ease(clamp(1.25 - Math.abs(q - j) * 2.6)));
+      });
+      const mine = hero && c === stops[0].code;
+      let dim = (1 - clamp((alt - 0.7) / 1.2)) * (1 - a) * 0.9;
+      if (hero && i === 0 && !mine) dim = Math.max(dim, 1 - e);
+      if (hero ? q > 0.6 && q < 4.6 : o.stops && stops[stops.length - 1].code)
+        dim = Math.max(dim, (1 - a) * 0.9 * (hero ? 1 : e));
+      lands[c].visible = showE && (!inHero || mine || e > 0.15);
+      lands[c].userData.m.uniforms.dim.value = dim;
+      lands[c].scale.setScalar(
+        (/RU|CA|AU/.test(c) ? 1.0028 : 1.0016) +
+          (inHero && mine ? 0.005 * (1 - e) : 0) +
+          a * (c === 'BN' ? 0.006 : /RU|CA|AU/.test(c) ? 0.02 : 0.012),
+      );
+    }
+    U.cloudAmt.value = near * 0.8;
+    lines.material.opacity = mix(0.42, 0.13, near);
+    renderer.clearDepth();
+    renderer.render(scene, cam);
+    let pins = null;
+    if (o.onFrame) {
+      pins = {};
+      for (const c in CITY) {
+        const v = ll(CITY[c][0], CITY[c][1], 1.01),
+          dir = cam.position.clone().sub(v).normalize();
+        const front = dir.dot(v) > 0.12;
+        const z = v.project(cam);
+        pins[c] = { x: (z.x * 0.5 + 0.5) * W, y: (0.5 - z.y * 0.5) * H, front };
+      }
+    }
+    if (inHero && h < 0.8) {
+      const x = Math.pow(h, 1.5);
+      small(
+        'home',
+        L.home[0] + mx * 22 - x * W * 0.8,
+        L.home[1] + my * 14 + x * H * 0.7,
+        L.home[2] * (1 + h * 0.7),
+        [0.7, 0.5, 0.36],
+      );
+    }
+    if (o.onFrame)
+      o.onFrame({
+        p: q,
+        pins,
+        W,
+        H,
+        hero: hero ? { h: inHero ? h : 1, L, mx, my, dest: P.dest, home: P.home, alt: P.alt } : null,
+      });
+  }
+  let slow = 0,
+    fps = 0;
+  function tick(now) {
+    raf = alive ? requestAnimationFrame(tick) : 0;
+    if (!vis || !U.day.value) return;
+    size();
+    const raw = (now - last) / 1000 || 0,
+      dt = Math.min(0.1, raw);
+    last = now;
+    const calm = reduce.matches;
+    const k = calm ? 1 : 1 - Math.exp(-dt * (o.speed || 7));
+    time.value += calm ? 0 : dt;
+    const inH = hero && p < 1;
+    let live = false;
+    if (inH) live = stepPortals(dt);
+    else if (hero && pend) {
+      order = pend;
+      pend = null;
+      stops = mk();
+      buildRoute(order);
+      P.dest.code = order[0];
+      P.alt.code = order[1];
+      P.dest.next = P.alt.next = null;
+      dirty = true;
+    }
+    if (inH && !calm) {
+      mx += (mX - mx) * k * 0.5;
+      my += (mY - my) * k * 0.5;
+    }
+    const moving = Math.abs(target - p) > 0.0004 || Math.abs(yT - yaw) + Math.abs(pT - pit) > 0.02;
+    p = moving ? p + (target - p) * k : target;
+    yaw += (yT - yaw) * k;
+    pit += (pT - pit) * k;
+    if (!calm) {
+      U.shift.value -= dt * 0.00035;
+    }
+    if (moving || dirty || live || (inH && !calm) || (!calm && U.cloudAmt.value > 0.05 && now % 66 < 18)) {
+      draw(now);
+      dirty = false;
+      // turunkan resolusi otomatis di perangkat lemot
+      if (raw < 0.5) {
+        slow = slow * 0.94 + raw * 0.06;
+        if (++fps > 45 && slow > 0.034 && ratio > 0.7) {
+          ratio *= 0.82;
+          fps = 0;
+          W = 0;
+        }
+      }
+    }
+  }
+
+  loadTex()
+    .then((b) => {
+      if (!alive) return;
+      ['day', 'night', 'clouds', 'topo'].forEach((k, i) => {
+        const t = new THREE.Texture(b[i]);
+        t.flipY = false;
+        t.wrapS = THREE.RepeatWrapping;
+        t.anisotropy = 8;
+        t.colorSpace = THREE.NoColorSpace;
+        t.generateMipmaps = true;
+        t.minFilter = THREE.LinearMipmapLinearFilter;
+        t.needsUpdate = true;
+        U[k].value = t;
+      });
+      dirty = true;
+      size();
+      draw(0);
+      canvas.dataset.ready = '1';
+      if (hero) {
+        if (reduce.matches) {
+          for (const k in P) P[k].o = P[k].e = 1;
+        }
+        P.dest.code = order[0];
+        P.alt.code = order[1];
+        P.home.delay = 0.3;
+        P.dest.delay = 1.5;
+        P.alt.delay = 2.5;
+      }
+      draw(0);
+      o.onReady && o.onReady();
+    })
+    .catch(() => {
+      texP = null;
+      if (alive && o.onError) o.onError();
+    });
+  const io = new IntersectionObserver((e) => {
+    vis = e[0].isIntersecting;
+  });
+  io.observe(canvas);
+  const ro = new ResizeObserver(() => {
+    size();
+    dirty = true;
+  });
+  ro.observe(canvas);
+  raf = requestAnimationFrame(tick);
+  const el = o.dragOn;
+  let dn = null;
+  const down = (e) => {
+      if (e.pointerType === 'touch' || e.button || (e.target.closest && e.target.closest('a,button,input'))) return;
+      dn = [e.clientX, e.clientY, yT, pT];
+    },
+    mv = (e) => {
+      if (!dn) return;
+      yT = dn[2] - (e.clientX - dn[0]) * 0.18;
+      pT = clamp(dn[3] + (e.clientY - dn[1]) * 0.12, -40, 40);
+    },
+    up = () => {
+      if (dn) {
+        dn = null;
+        if (!o.keepDrag) {
+          yT = 0;
+          pT = 0;
+        }
+      }
+    };
+  const hov = (e) => {
+    if (e.pointerType === 'touch') return;
+    const b = canvas.getBoundingClientRect();
+    mX = ((e.clientX - b.left) / b.width - 0.5) * -2;
+    mY = ((e.clientY - b.top) / b.height - 0.5) * -2;
+  };
+  if (hero && el) el.addEventListener('pointermove', hov);
+  if (el) {
+    el.addEventListener('pointerdown', down);
+    addEventListener('pointermove', mv);
+    addEventListener('pointerup', up);
+  }
+  return {
+    face(c) {
+      stops[0].code = c;
+      stops[0].lat = FACE[c][0];
+      stops[0].lon = FACE[c][1];
+      P.dest.code = c;
+    },
+    set(st) {
+      stops = [st, st];
+    },
+    pose: (c) => ({ code: c, ...POSE[c] }),
+    setOrder(n) {
+      if (n.join() === order.join()) return;
+      if (!hero || reduce.matches || p > 0.6) {
+        order = n.slice();
+        stops = mk();
+        buildRoute(order);
+        if (hero) {
+          P.dest.code = n[0];
+          P.alt.code = n[1];
+        }
+        dirty = true;
+        return;
+      }
+      P.dest.next = n[0];
+      P.alt.next = n[1];
+      P.alt.delay = 0.15;
+      pend = n.slice();
+    },
+    replay() {
+      P &&
+        ['home', 'dest', 'alt'].forEach((k, i) => {
+          P[k].o = P[k].e = 0;
+          P[k].delay = [0.3, 1.5, 2.5][i];
+        });
+      dirty = true;
+    },
+    settle() {
+      for (const k in P) {
+        P[k].o = P[k].e = 1;
+        P[k].delay = 0;
+      }
+      dirty = true;
+    },
+    fly(st) {
+      const c = stops[Math.min(stops.length - 1, Math.round(p))];
+      stops = [c, st];
+      p = 0;
+      target = 1;
+      yT = pT = 0;
+      dirty = true;
+    },
+    to(v) {
+      target = v;
+    },
+    jump(v) {
+      target = p = v;
+      dirty = true;
+    },
+    frame(v, st, tm) {
+      p = target = v;
+      if (st) for (const k in st) Object.assign(P[k], st[k]);
+      if (tm != null) time.value = tm;
+      size();
+      draw(0);
+    },
+    stop() {
+      alive = false;
+      cancelAnimationFrame(raf);
+    },
+    destroy() {
+      alive = false;
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+      if (el) {
+        el.removeEventListener('pointerdown', down);
+        removeEventListener('pointermove', mv);
+        removeEventListener('pointerup', up);
+      }
+      scene.traverse((x) => {
+        x.geometry && x.geometry.dispose();
+        x.material && x.material.dispose();
+      });
+      renderer.dispose();
+    },
+  };
+}
+export { mount };
