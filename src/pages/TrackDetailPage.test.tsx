@@ -61,16 +61,22 @@ describe('TrackDetailPage, StepChecklist, and ClaimPanel (M4)', () => {
     expect(saved.completedTrackIds?.['tech-jp-budget']).toBeTruthy();
   });
 
-  it('renders CostCalculator for budget track and curated phrases for culture-coach track', () => {
+  it('renders CostCalculator for budget track and CultureCoach + PhraseList for culture-coach track', () => {
     const { unmount } = renderTrackDetail('/tracks/tech-jp-budget');
     expect(
       screen.getByRole('heading', { name: /Kalkulator Biaya Hidup/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Lengkapi profil penjelajahmu' }),
     ).toBeInTheDocument();
     unmount();
 
     renderTrackDetail('/tracks/lang-jp-greetings');
     expect(
-      screen.getByRole('heading', { name: /Culture Coach/i }),
+      screen.getByRole('region', { name: 'Culture Coach' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Frasa penting' }),
     ).toBeInTheDocument();
     expect(screen.getByText('Ohayou gozaimasu')).toBeInTheDocument();
   });

@@ -3,11 +3,11 @@ import {
   ArrowLeft,
   ArrowRight,
   Clock,
-  Globe2,
   MapPinOff,
-  UserCircle2,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { CultureCoach, PhraseList } from '../components/culture';
+import { ProfilePrompt } from '../components/profile';
 import { ClaimPanel } from '../components/track/ClaimPanel';
 import { CostCalculator } from '../components/track/CostCalculator';
 import { StepChecklist } from '../components/track/StepChecklist';
@@ -158,35 +158,7 @@ export function TrackDetailPage() {
             </div>
           </Card>
 
-          {!state.profile ? (
-            <Card as="section" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-amber-light text-amber-ink">
-                  <UserCircle2 className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-ink">
-                    {L({
-                      id: 'Kamu menjelajah sebagai Explorer',
-                      en: 'You are exploring as Explorer',
-                    })}
-                  </p>
-                  <p className="text-xs text-ink-muted">
-                    {L({
-                      id: 'Progres track tetap tersimpan di perangkat ini dan bisa dilihat di Scholar Dossier.',
-                      en: 'Your track progress is saved on this device and visible in Scholar Dossier.',
-                    })}
-                  </p>
-                </div>
-              </div>
-              <Link
-                to="/dossier"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-control border border-line bg-paper px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-surface-muted motion-reduce:transition-none"
-              >
-                {t('home.dossierCta')}
-              </Link>
-            </Card>
-          ) : null}
+          <ProfilePrompt />
 
           <StepChecklist
             track={track}
@@ -200,41 +172,10 @@ export function TrackDetailPage() {
           ) : null}
 
           {track.widget === 'culture-coach' ? (
-            <Card as="section" accent="language" className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Globe2 className="h-5 w-5 text-teal" aria-hidden="true" />
-                  <h2 className="font-heading text-lg font-bold text-ink">
-                    {t('home.cultureHeading')} · {L(country.name)}
-                  </h2>
-                </div>
-                <Badge tone="teal">{t('culture.phrases')}</Badge>
-              </div>
-              <p className="text-sm text-ink-muted">
-                {L({
-                  id: 'Pelajari frasa penting terkurasi untuk negara tujuan sebelum menyelesaikan track ini.',
-                  en: 'Review curated essential phrases for your destination country before completing this track.',
-                })}
-              </p>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {country.phrases.map((phrase) => (
-                  <li
-                    key={phrase.text}
-                    className="rounded-control border border-line bg-paper p-3.5"
-                  >
-                    <p className="font-heading text-base font-bold text-ink">
-                      {phrase.text}
-                    </p>
-                    <p className="mt-0.5 font-mono text-xs text-teal-ink">
-                      {t('culture.pronunciation')}: {phrase.pronunciation}
-                    </p>
-                    <p className="mt-1.5 text-sm text-ink-muted">
-                      {L(phrase.meaning)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+            <div className="space-y-6">
+              <CultureCoach countryCode={country.code} />
+              <PhraseList countryCode={country.code} />
+            </div>
           ) : null}
 
           {nextTrack ? (
