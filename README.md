@@ -11,7 +11,7 @@ Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network 
 | | |
 | :--- | :--- |
 | **Status** | Sprint Tahap 5 (v2 + **`ID \| EN`** + Kalkulator 15 Negara + Mobile 60 FPS + OG per Halaman + API) · **20 file, 113/113 tes LULUS** · **deadline 30 Des 2026** |
-| **Live URL** | _menyusul setelah deploy Vercel (`M5` bag. 2)_ |
+| **Live URL** | [https://nomadscholar.vercel.app/](https://nomadscholar.vercel.app/) |
 | **Tech stack** | Vite · React · TypeScript · Three.js (Globe 3D) · Tailwind CSS · react-router-dom · Vercel Functions · Neon Postgres |
 | **Backend** | Opsional Vercel Serverless Functions + Neon Postgres (`api/**`, lihat `docs/11_BACKEND_DAN_API.md`) + fallback `localStorage` |
 | **Tim** | Malik Ibrahim · Shilah · Alghifary |
@@ -328,6 +328,12 @@ npm run lint       # eslint .
 npm test           # vitest run (unit & integration tests)
 npm run build      # hasil build di dist/
 ```
+
+### Tampilan Live (`https://nomadscholar.vercel.app/`)
+
+| Desktop (`1280×900`) | Mobile (`375×812`) |
+| :---: | :---: |
+| ![Beranda Desktop 1280px](docs/screenshots/beranda-desktop-1280.png) | ![Beranda Mobile 375px](docs/screenshots/beranda-mobile-375.png) |
 
 **Prototipe referensi** (tanpa install):
 

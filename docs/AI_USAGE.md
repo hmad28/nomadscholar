@@ -51,6 +51,8 @@ Guidebook IDN IT Fest 2026 (Bab 5 & Bab 10) mengizinkan bantuan AI **asal disebu
 | 29 Des 2026 | Hammad (tech lead) | Claude Code | Menambahkan tiang bendera 3D berkibar di ibu kota 17 negara, lapisan awan melengkung saat zoom, dan globe 3D interaktif (`BumiPutar.tsx`) di halaman Daftar/Masuk dengan degradasi adaptif 60 FPS | `src/desain/komponen/BumiPutar.tsx`, `src/desain/globe/mesin.js`, `src/desain/globe/mesin.d.ts`, `src/desain/halaman/Masuk.tsx`, `src/desain/gaya.css`, `src/desain/data/inggris.ts` |
 | 29 Des 2026 | Hammad (tech lead) | Antigravity (Gemini) | Verifikasi lokal penuh update tiang bendera 3D, awan zoom, & globe halaman Masuk (`typecheck` app+API, `lint`, 20 file / 113 tes lulus, `build` 3,98s), sinkronisasi dokumentasi progres & status, dan push ke `main` | `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `docs/AI_USAGE.md`, `README.md` |
 
+| 29 Des 2026 | Malik Ibrahim | Antigravity (Gemini) | Verifikasi live URL Vercel (https://nomadscholar.vercel.app/), pengambilan screenshot 1280px & 375px, serta pembaruan README.md (tugas M5 bagian 2) | README.md, docs/screenshots/beranda-desktop-1280.png, docs/screenshots/beranda-mobile-375.png, docs/AI_USAGE.md |
+
 ## Aturan pencatatan
 
 - Catat **alat** (Claude, ChatGPT, Copilot, skill tertentu), **tujuan** (brainstorm, debugging, draf teks, review), dan **file** yang terdampak.
