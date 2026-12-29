@@ -11,7 +11,7 @@ export interface ProfileFormProps {
 const INTERESTS: Category[] = ['technology', 'language', 'leadership'];
 
 export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
-  const { state, setProfile, setLanguage, t } = useApp();
+  const { state, setProfile, setLanguage, t, L } = useApp();
   const [name, setName] = useState(state.profile?.name ?? '');
   const [school, setSchool] = useState(state.profile?.school ?? '');
   const [language, setLanguageValue] = useState<Language>(state.language);
@@ -43,9 +43,10 @@ export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
       interests:
         interests.length > 0
           ? undefined
-          : language === 'id'
-            ? 'Pilih minimal satu minat.'
-            : 'Choose at least one interest.',
+          : L({
+              id: 'Pilih minimal satu minat.',
+              en: 'Choose at least one interest.',
+            }),
     };
     setErrors(nextErrors);
 
@@ -70,7 +71,10 @@ export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
   return (
     <Card as="section" accent="navy" padding="lg" aria-labelledby="profile-form-heading">
       <h2 id="profile-form-heading" className="font-heading text-xl font-bold text-ink">
-        {language === 'id' ? 'Lengkapi profil penjelajah' : 'Complete your explorer profile'}
+        {L({
+          id: 'Lengkapi profil penjelajah',
+          en: 'Complete your explorer profile',
+        })}
       </h2>
       <form className="mt-5 space-y-5" onSubmit={handleSubmit} noValidate>
         <div>
@@ -127,7 +131,9 @@ export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
             id="profile-language"
             name="language"
             value={language}
-            onChange={(event) => setLanguageValue(event.target.value as Language)}
+            onChange={(event) =>
+              setLanguageValue(event.target.value === 'en' ? 'en' : 'id')
+            }
             className="mt-2 min-h-11 w-full rounded-control border border-line bg-surface px-3.5 py-2 text-ink outline-none focus:border-sky focus:ring-2 focus:ring-sky/20"
           >
             <option value="id">{t('language.indonesian')}</option>
