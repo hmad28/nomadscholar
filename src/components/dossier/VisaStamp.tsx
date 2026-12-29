@@ -159,7 +159,7 @@ export function VisaStamp({
           </span>
 
           {formattedDate && formattedDate !== '-' ? (
-            <span className="font-mono text-[9px] leading-none opacity-85">
+            <span className="font-mono text-[9px] leading-none">
               {formattedDate}
             </span>
           ) : null}

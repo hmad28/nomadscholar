@@ -17,7 +17,6 @@ const RANK_STYLE = [
     accent: 'leadership' as const,
     badgeTone: 'amber' as const,
     desktopOrder: 'md:order-2 md:-mt-3',
-    iconClass: 'text-amber-ink',
     Icon: Trophy,
   },
   {
@@ -25,7 +24,6 @@ const RANK_STYLE = [
     accent: 'navy' as const,
     badgeTone: 'navy' as const,
     desktopOrder: 'md:order-1 md:mt-2',
-    iconClass: 'text-navy',
     Icon: Medal,
   },
   {
@@ -33,7 +31,6 @@ const RANK_STYLE = [
     accent: 'language' as const,
     badgeTone: 'teal' as const,
     desktopOrder: 'md:order-3 md:mt-2',
-    iconClass: 'text-teal-ink',
     Icon: Award,
   },
 ];

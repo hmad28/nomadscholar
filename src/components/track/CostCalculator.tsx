@@ -343,7 +343,7 @@ export function CostCalculator({ defaultCountryId }: CostCalculatorProps) {
                 setCountryCode(matched.code);
               }
             }}
-            className="mt-1.5 min-h-11 w-full rounded-control border border-line bg-surface px-3.5 py-2 text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
+            className="mt-1.5 min-h-11 w-full rounded-control border border-line bg-surface px-3.5 py-2 text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky motion-reduce:transition-none"
           >
             {countries.map((country) => (
               <option key={country.code} value={country.code}>
@@ -414,7 +414,7 @@ export function CostCalculator({ defaultCountryId }: CostCalculatorProps) {
             aria-describedby={parsedMonths.warning ? monthsNoteId : undefined}
             aria-invalid={parsedMonths.warning !== null}
             placeholder="1–24"
-            className="mt-1.5 min-h-11 w-full rounded-control border border-line bg-surface px-3.5 py-2 font-mono text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
+            className="mt-1.5 min-h-11 w-full rounded-control border border-line bg-surface px-3.5 py-2 font-mono text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky motion-reduce:transition-none"
           />
           {parsedMonths.warning ? (
             <p id={monthsNoteId} className="mt-1 text-xs text-amber-ink">
@@ -449,7 +449,7 @@ export function CostCalculator({ defaultCountryId }: CostCalculatorProps) {
             aria-describedby={parsedStipend.warning ? stipendNoteId : undefined}
             aria-invalid={parsedStipend.warning !== null}
             placeholder="0"
-            className="mt-1.5 min-h-11 w-full rounded-control border border-line bg-surface px-3.5 py-2 font-mono text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
+            className="mt-1.5 min-h-11 w-full rounded-control border border-line bg-surface px-3.5 py-2 font-mono text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky motion-reduce:transition-none"
           />
           {parsedStipend.warning ? (
             <p id={stipendNoteId} className="mt-1 text-xs text-amber-ink">
@@ -558,7 +558,7 @@ export function CostCalculator({ defaultCountryId }: CostCalculatorProps) {
             <GapIcon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <div>
               <p className="text-sm font-bold">{L(gapMeta.label)}</p>
-              <p className="text-xs leading-snug opacity-90">
+              <p className="text-xs leading-snug">
                 {L(gapMeta.description)}
               </p>
             </div>
