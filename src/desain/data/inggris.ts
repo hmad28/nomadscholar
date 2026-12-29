@@ -1538,4 +1538,6 @@ export const INGGRIS: Record<string, string> = {
   'Contoh: Rp12 juta untuk kamar, makan, dan transport.': 'Example: Rp12 million for a room, food, and transport.',
   'Kebiasaan apa yang perlu kamu ingat?': 'Which customs do you need to remember?',
   'Contoh: lepas sepatu sebelum masuk rumah.': 'Example: take off your shoes before entering a home.',
+  'Bumi 3D yang bisa diputar dengan digeser atau tombol panah': '3D Earth you can turn by dragging or with the arrow keys',
+  'Geser untuk memutar Bumi': 'Drag to turn the Earth',
 };

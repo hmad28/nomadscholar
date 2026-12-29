@@ -59,6 +59,14 @@ type Lingkaran = [x: number, y: number, r: number];
 
 export interface OpsiGlobe extends Aset {
   dragOn?: HTMLElement | null;
+  /** Hasil geseran dipertahankan setelah dilepas. */
+  keepDrag?: boolean;
+  /** Jari juga boleh memutar globe. */
+  sentuh?: boolean;
+  /** Putaran otomatis, derajat per detik. */
+  putar?: number;
+  /** Negara yang selalu diberi tiang bendera. */
+  tanda?: string[];
   order?: string[];
   stops?: TitikPandang[];
   route?: boolean;
@@ -71,6 +79,11 @@ export interface OpsiGlobe extends Aset {
 
 export interface Globe {
   pose(kode: string): TitikPandang;
+  /** Titik pandang seluruh Bumi yang menghadap negara ini: [lintang, bujur]. */
+  wajah(kode: string): [number, number];
+  set(titik: TitikPandang): void;
+  tandai(kode: string[]): void;
+  geser(x: number, y: number): void;
   setOrder(urutan: string[]): void;
   fly(tujuan: TitikPandang): void;
   to(p: number): void;

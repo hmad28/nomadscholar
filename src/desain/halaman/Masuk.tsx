@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { DOKUMEN, KELAS, MAKS_FOKUS, NEGARA_FOKUS } from '../data/fokus';
+import { BumiPutar } from '../komponen/BumiPutar';
 import { Nav } from '../komponen/Nav';
 import { KOSONG, pilihFokus, balik as tukar, ubah, useRencana } from '../rencana';
 import { useBahasa } from '../bahasa';
@@ -166,9 +167,7 @@ export function Masuk() {
             >
               {v.besar}
             </p>
-            <div className="bumi">
-              <img src="/gambar/portal/id.webp" alt={tr('Bumi dengan Indonesia menyala di dalam portal hijau')} />
-            </div>
+            <BumiPutar tanda={f} />
           </div>
         </aside>
         <main className="utama">

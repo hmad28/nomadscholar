@@ -288,12 +288,44 @@ summary:hover {
   flex-direction: column;
   gap: 24px;
 }
+.isi > p {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
 .bumi {
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.bumi canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.6s;
+}
+.bumi canvas:active {
+  cursor: grabbing;
+}
+.bumi canvas:focus-visible {
+  outline: 3px solid #ff5a4a;
+  outline-offset: -6px;
+}
+.bumi-petunjuk {
+  position: absolute;
+  bottom: 20px;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 9px;
+  background: rgba(27, 8, 20, 0.75);
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
 }
 .bumi img {
   max-width: 100%;
@@ -329,18 +361,20 @@ summary:hover {
     min-height: 0;
   }
   .isi {
-    position: static;
-    height: auto;
-    flex-direction: row;
-    align-items: center;
+    position: relative;
+    top: 0;
+    height: 340px;
     padding: 20px;
-    gap: 14px;
+    overflow: hidden;
+  }
+  .sisi {
+    flex: none;
   }
   .isi > p {
-    flex: 1;
+    font-size: 26px !important;
   }
-  .bumi {
-    flex: 0 0 116px;
+  .bumi-petunjuk {
+    bottom: 12px;
   }
   .utama {
     padding: 28px 20px 48px;

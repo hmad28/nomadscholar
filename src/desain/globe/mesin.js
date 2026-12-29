@@ -355,6 +355,104 @@ function mount(canvas, o = {}) {
   const tempelScene = new THREE.Scene();
   tempelScene.add(tempel);
   let bgLalu = -1;
+  // Awan dekat: lapisan tipis di atas permukaan yang muncul saat kamera turun. Tengahnya dibuka supaya negaranya terlihat.
+  const awanU = {
+    ...U,
+    time,
+    derau: { value: derau },
+    pusat: { value: new THREE.Vector3(0, 0, 1) },
+    jarak: { value: 1 },
+    skala: { value: 8 },
+    tebal: { value: 0 },
+    layar: { value: new THREE.Vector2(1, 1) },
+    hp: { value: 0 },
+  };
+  const awan = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 192, 128),
+    new THREE.ShaderMaterial({
+      uniforms: awanU,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: VS,
+      fragmentShader:
+        COMMON +
+        NOISE +
+        `uniform vec3 pusat;uniform float time,jarak,skala,tebal,hp;uniform vec2 layar;
+  void main(){vec3 n=normalize(vP),V=normalize(cameraPosition-vP);float r=length(n-pusat)/jarak;
+  vec2 s=gl_FragCoord.xy/layar;float teks=mix(smoothstep(.36,.60,s.x),smoothstep(.42,.66,s.y),hp)*(1.-.8*smoothstep(.84,.96,s.y));
+  float buka=smoothstep(.10,.34,r)*teks*smoothstep(.04,.34,dot(n,V))*tebal;if(buka<.01)discard;
+  vec3 q=n*skala+vec3(time*.035,0.,time*.02);float a=fb(q*.55+9.);vec3 w=q+a*1.5;float f=fb(w);
+  float c=smoothstep(.41,.68,f*.72+a*.42);if(c<.01)discard;
+  float g=fb(w+sun*.32);float l=clamp(.72+(f-g)*2.6,.35,1.);
+  gl_FragColor=vec4(mix(vec3(.50,.58,.76),vec3(1.,.99,.98),l),c*buka*.94);}`,
+    }),
+  );
+  awan.renderOrder = 2;
+  awan.visible = false;
+  scene.add(awan);
+
+  // Tiang bendera di kota tujuan. Gambarnya baru diunduh saat negaranya pertama kali didatangi.
+  const kain = new THREE.PlaneGeometry(0.68, 0.51, 20, 6).translate(0.34, 0.735, 0),
+    batang = new THREE.CylinderGeometry(0.014, 0.02, 1, 10).translate(0, 0.5, 0),
+    bola = new THREE.SphereGeometry(0.034, 12, 10).translate(0, 1.02, 0),
+    logam = new THREE.ShaderMaterial({
+      vertexShader: `varying vec3 k;void main(){k=normalize(mat3(modelViewMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader: `varying vec3 k;void main(){gl_FragColor=vec4(vec3(.98,.95,.97)*(.55+.45*clamp(dot(k,normalize(vec3(-.5,.5,.7))),0.,1.)),1.);}`,
+    }),
+    tiang = {};
+  let ditandai = o.tanda || [];
+  for (const c in CITY) {
+    if (c === 'ID') continue;
+    const u = { time, t: { value: null } },
+      g = new THREE.Group();
+    g.add(
+      new THREE.Mesh(batang, logam),
+      new THREE.Mesh(bola, logam),
+      new THREE.Mesh(
+        kain,
+        new THREE.ShaderMaterial({
+          uniforms: u,
+          side: THREE.DoubleSide,
+          vertexShader: `uniform float time;varying vec2 q;varying float l;void main(){q=uv;vec3 p=position;float a=uv.x*7.5-time*4.2+uv.y*.8;p.z+=sin(a)*.055*uv.x;p.y-=.035*uv.x*uv.x;l=.90+.16*cos(a)*min(1.,uv.x*2.5);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+          fragmentShader: `uniform sampler2D t;varying vec2 q;varying float l;void main(){gl_FragColor=vec4(texture2D(t,q).rgb*min(l,1.03),1.);}`,
+        }),
+      ),
+    );
+    g.visible = false;
+    g.matrixAutoUpdate = false;
+    scene.add(g);
+    tiang[c] = { g, u, diminta: false, naik: 0 };
+  }
+  const pasangTiang = (c, besar, ukuran) => {
+    const T = tiang[c];
+    if (!T) return false;
+    if (besar > 0.01 && !T.diminta) {
+      T.diminta = true;
+      new THREE.TextureLoader().load(`/gambar/bendera/${c.toLowerCase()}.webp`, (t) => {
+        if (!alive) return t.dispose();
+        t.colorSpace = THREE.NoColorSpace;
+        t.anisotropy = 4;
+        T.u.t.value = t;
+        dirty = true;
+      });
+    }
+    T.g.visible = besar > 0.01 && T.u.t.value !== null;
+    if (!T.g.visible) return false;
+    const N = ll(...CITY[c]),
+      // Kalau dilihat dari atas, tiangnya dicondongkan ke atas layar supaya benderanya tetap terbaca.
+      atas = clamp(N.dot(cam.position.clone().sub(N).normalize())),
+      Y = N.clone()
+        .addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), atas * atas * 1.5)
+        .normalize(),
+      kanan = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0),
+      X = kanan.addScaledVector(Y, -kanan.dot(Y)).normalize(),
+      s = ukuran * back(besar);
+    T.g.matrix
+      .makeBasis(X.clone().multiplyScalar(s), Y.clone().multiplyScalar(s), X.clone().cross(Y).multiplyScalar(s))
+      .setPosition(N.clone().multiplyScalar(1.001));
+    T.g.matrixWorldNeedsUpdate = true;
+    return true;
+  };
   const R0 = 1.36;
   function portal(k, seed) {
     const u = {
@@ -677,6 +775,8 @@ function mount(canvas, o = {}) {
       lands[c].scale.setScalar(1.006);
     }
     U.cloudAmt.value = 0.75;
+    awan.visible = false;
+    for (const c in tiang) tiang[c].g.visible = false;
     renderer.clearDepth();
     renderer.render(scene, cam);
     const C = CITY[a.code],
@@ -798,12 +898,28 @@ function mount(canvas, o = {}) {
         .setPosition(Q.addScaledVector(Z, 0.004));
     }
     const near = clamp((alt - 0.7) / 1.6);
+    const dekat = clamp(1.35 - near * 2.2) * Math.pow(Math.abs(e * 2 - 1), 1.5) * (A.tr || B.tr ? 1 : 0),
+      tuju = e < 0.5 ? A : B;
+    ramai = false;
+    awan.visible = dekat > 0.02 && tuju.tr > 0 && !inHero;
+    if (awan.visible) {
+      ramai = true;
+      awan.scale.setScalar(1.012 + 0.03 * d);
+      awanU.pusat.value.copy(ll(tuju.lat, tuju.lon));
+      awanU.jarak.value = d;
+      awanU.skala.value = 7 / (tuju.d * (sm ? 2 : 1));
+      awanU.tebal.value = dekat;
+      awanU.hp.value = W < LEBAR_HP ? 1 : 0;
+      renderer.getDrawingBufferSize(awanU.layar.value);
+    }
     for (const c in lands) {
       let a = 0;
       stops.forEach((st, j) => {
         if (st.code === c && !(hero && j === 0)) a = Math.max(a, ease(clamp(1.25 - Math.abs(q - j) * 2.6)));
       });
       const mine = hero && c === stops[0].code;
+      const bendera = inHero ? 0 : ditandai.includes(c) ? 1 : clamp((a - 0.45) / 0.55);
+      if (pasangTiang(c, bendera, ditandai.includes(c) ? 0.3 : (sm ? 0.08 : 0.17) * d)) ramai = true;
       let dim = (1 - clamp((alt - 0.7) / 1.2)) * (1 - a) * 0.9;
       if (hero && i === 0 && !mine) dim = Math.max(dim, 1 - e);
       if (hero ? q > 0.6 && q < 4.6 : o.stops && stops[stops.length - 1].code)
@@ -850,13 +966,15 @@ function mount(canvas, o = {}) {
         hero: hero ? { h: inHero ? h : 1, L, mx, my, dest: P.dest, home: P.home, alt: P.alt } : null,
       });
   }
+  let dn = null;
   let slow = 0,
     fps = 0,
     amati = 0,
     tadi = false,
     gambarLalu = 0,
     diam = false,
-    tidur = false;
+    tidur = false,
+    ramai = false;
   function tick(now) {
     raf = alive ? requestAnimationFrame(tick) : 0;
     if (!vis || tidur || !U.day.value) return;
@@ -884,6 +1002,7 @@ function mount(canvas, o = {}) {
       mx += (mX - mx) * k * 0.5;
       my += (mY - my) * k * 0.5;
     }
+    if (o.putar && !dn && !calm && !diam) yT += dt * o.putar;
     const moving = Math.abs(target - p) > 0.0004 || Math.abs(yT - yaw) + Math.abs(pT - pit) > 0.02;
     p = moving ? p + (target - p) * k : target;
     yaw += (yT - yaw) * k;
@@ -906,7 +1025,12 @@ function mount(canvas, o = {}) {
     tadi = false;
     // Saat orangnya tidak menggulir, 30 gambar per detik sudah cukup halus.
     const jeda = now - gambarLalu;
-    const hidup = !calm && !diam && ((inH && jeda > (LEMAH ? 30 : 15)) || (U.cloudAmt.value > 0.05 && jeda > 90));
+    const hidup =
+      !calm &&
+      !diam &&
+      ((inH && jeda > (LEMAH ? 30 : 15)) ||
+        (ramai && jeda > (LEMAH ? 45 : 30)) ||
+        (U.cloudAmt.value > 0.05 && jeda > 90));
     if (moving || dirty || live || hidup) {
       draw(now);
       dirty = false;
@@ -964,14 +1088,18 @@ function mount(canvas, o = {}) {
   ro.observe(canvas);
   raf = requestAnimationFrame(tick);
   const el = o.dragOn;
-  let dn = null;
   const down = (e) => {
-      if (e.pointerType === 'touch' || e.button || (e.target.closest && e.target.closest('a,button,input'))) return;
+      if (
+        (e.pointerType === 'touch' && !o.sentuh) ||
+        e.button ||
+        (e.target.closest && e.target.closest('a,button,input'))
+      )
+        return;
       dn = [e.clientX, e.clientY, yT, pT];
     },
     mv = (e) => {
       if (!dn) return;
-      yT = dn[2] - (e.clientX - dn[0]) * 0.18;
+      yT = dn[2] - (e.clientX - dn[0]) * (o.sentuh ? 0.32 : 0.18);
       pT = clamp(dn[3] + (e.clientY - dn[1]) * 0.12, -40, 40);
     },
     up = () => {
@@ -994,6 +1122,7 @@ function mount(canvas, o = {}) {
     el.addEventListener('pointerdown', down);
     addEventListener('pointermove', mv);
     addEventListener('pointerup', up);
+    addEventListener('pointercancel', up);
   }
   return {
     face(c) {
@@ -1004,6 +1133,17 @@ function mount(canvas, o = {}) {
     },
     set(st) {
       stops = [st, st];
+      p = target = 0;
+      dirty = true;
+    },
+    wajah: (c) => FACE[c],
+    tandai(daftar) {
+      ditandai = daftar;
+      dirty = true;
+    },
+    geser(x, y) {
+      yT += x;
+      pT = clamp(pT + y, -40, 40);
     },
     pose: (c) => ({ code: c, ...POSE[c] }),
     setOrder(n) {
@@ -1044,6 +1184,7 @@ function mount(canvas, o = {}) {
       stops = [c, st];
       p = 0;
       target = 1;
+      yaw = ((((yaw + 180) % 360) + 360) % 360) - 180; // Ambil putaran terdekat, jangan berputar balik jauh.
       yT = pT = 0;
       dirty = true;
     },
@@ -1078,11 +1219,13 @@ function mount(canvas, o = {}) {
         el.removeEventListener('pointerdown', down);
         removeEventListener('pointermove', mv);
         removeEventListener('pointerup', up);
+        removeEventListener('pointercancel', up);
       }
       scene.traverse((x) => {
         x.geometry && x.geometry.dispose();
         x.material && x.material.dispose();
       });
+      for (const c in tiang) tiang[c].u.t.value?.dispose();
       derau.dispose();
       kertas.dispose();
       renderer.dispose();

@@ -542,6 +542,22 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tiang Bendera 3D, Awan Melengkung & Globe 3D Interaktif Halaman Masuk (`v2`)
+
+- **Tanggal:** 2026-12-29
+- **Catatan:** Menambahkan 3 peningkatan visual Globe 3D berdasarkan masukan tim (`src/desain/komponen/BumiPutar.tsx`, `src/desain/globe/mesin.js`, `mesin.d.ts`, `src/desain/halaman/Masuk.tsx`, `gaya.css`, `inggris.ts`): tiang bendera 3D berkibar di ibu kota 17 negara, lapisan awan melengkung di sekeliling negara saat zoom (tanpa menutup pulau/label), dan globe 3D besar interaktif pada `/masuk` (dapat diputar mouse/sentuh/keyboard panah, otomatis mengarah ke negara target + menampilkan bendera, setengah bumi muncul dari bawah di layar HP), tetap 60 FPS dengan degradasi adaptif pada perangkat lemah.
+
+### Hasil Verifikasi Nyata (Globe 3D Bendera, Awan & Halaman Masuk)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` + `api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | 0 error, 3 warning non-blocking `react-refresh` |
+| `npm test` (`--maxWorkers=2`) | **LULUS** | **20 file, 113/113 tes lulus** (`36,11s`) |
+| `npm run build` | **LULUS** | `3,98s`; `Masuk` 4,12 kB gzip, `index` 126,55 kB gzip, `mesin` 135,17 kB gzip |
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
