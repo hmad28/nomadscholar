@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { DOKUMEN, KELAS, MAKS_FOKUS, NEGARA_FOKUS } from '../data/fokus';
 import { Nav } from '../komponen/Nav';
 import { pilihFokus, balik as tukar, ubah, useRencana } from '../rencana';
+import { useBahasa } from '../bahasa';
 
 const JUDUL_SISI = [
   'Simpan rencanamu, lanjut kapan saja.',
@@ -10,14 +11,15 @@ const JUDUL_SISI = [
   'Sedikit lagi, paspormu siap dipakai.',
 ];
 
-const gabung = (isi: string[]) =>
-  isi.length > 1 ? `${isi.slice(0, -1).join(', ')} dan ${isi[isi.length - 1]}` : (isi[0] ?? '');
+const gabung = (isi: string[], dan: string) =>
+  isi.length > 1 ? `${isi.slice(0, -1).join(', ')} ${dan} ${isi[isi.length - 1]}` : (isi[0] ?? '');
 
 /**
  * Versi demo: akun hanya ada di browser ini. Kata sandi tidak disimpan dan tidak dicek,
  * sampai halaman ini disambungkan ke src/api/client.ts.
  */
 export function Masuk() {
+  const { tr } = useBahasa();
   const r = useRencana();
   const pergiKe = useNavigate();
   const [no, setNo] = useState(1);
@@ -52,12 +54,15 @@ export function Masuk() {
 
   const pilihan = NEGARA_FOKUS.filter((n) => f.includes(n.c));
   const ada = pilihan.length > 0;
-  const namaNegara = gabung(pilihan.map((n) => n.n));
+  const namaNegara = gabung(
+    pilihan.map((n) => tr(n.n)),
+    tr('dan'),
+  );
   const tab = (on: boolean) => (on ? ['#3A0F2D', '#FFFFFF'] : ['transparent', '#2A0B20']);
   const v = {
     no,
     urut: no > 1 || baru,
-    sandi: baru ? 'Minimal 8 huruf atau angka' : 'Kata sandimu',
+    sandi: tr(baru ? 'Minimal 8 huruf atau angka' : 'Kata sandimu'),
     sandiAuto: baru ? 'new-password' : 'current-password',
     lebar: no === 1 ? '460px' : '780px',
     a: no === 1,
@@ -65,9 +70,9 @@ export function Masuk() {
     c: no === 3,
     daftar: baru,
     lama: !baru,
-    judul: baru ? 'Bikin akun' : 'Masuk lagi',
-    tombol: baru ? 'Bikin akun' : 'Masuk',
-    besar: JUDUL_SISI[no - 1],
+    judul: tr(baru ? 'Bikin akun' : 'Masuk lagi'),
+    tombol: tr(baru ? 'Bikin akun' : 'Masuk'),
+    besar: tr(JUDUL_SISI[no - 1]),
     kedaftar: () => ganti(true),
     kemasuk: () => ganti(false),
     b1: tab(baru)[0],
@@ -80,10 +85,10 @@ export function Masuk() {
     onEmail: (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value),
     kataSandi,
     onSandi: (e: React.ChangeEvent<HTMLInputElement>) => setKataSandi(e.target.value),
-    salah,
+    salah: tr(salah),
     kirim,
     kelas: KELAS.map((t, i) => ({
-      t,
+      t: tr(t),
       on: k === i,
       bg: k === i ? '#3A0F2D' : '#F0E1EA',
       ink: k === i ? '#FFFFFF' : '#2A0B20',
@@ -93,7 +98,7 @@ export function Masuk() {
       const on = f.includes(n.c);
       const off = !on && f.length >= MAKS_FOKUS;
       return {
-        n: n.n,
+        n: tr(n.n),
         img: n.img,
         on,
         off,
@@ -108,12 +113,12 @@ export function Masuk() {
     lInk: ada ? '#2A0B20' : '#6B4A60',
     lanjut: () => setNo(3),
     balik: () => setNo(2),
-    pilihan: ada ? `Kamu pilih ${namaNegara}` : 'Belum ada yang dipilih',
+    pilihan: ada ? tr('Kamu pilih {negara}', { negara: namaNegara }) : tr('Belum ada yang dipilih'),
     namaNegara,
     dok: Object.keys(DOKUMEN)
       .filter((d) => pilihan.some((n) => n.d.includes(d)))
       .map((d) => ({
-        t: DOKUMEN[d][0],
+        t: tr(DOKUMEN[d][0]),
         on: punya.includes(d),
         tick: () => setPunya((x) => tukar(x, d)),
       })),
@@ -156,7 +161,7 @@ export function Masuk() {
               {v.besar}
             </p>
             <div className="bumi">
-              <img src="/gambar/portal/id.webp" alt="Bumi dengan Indonesia menyala di dalam portal hijau" />
+              <img src="/gambar/portal/id.webp" alt={tr('Bumi dengan Indonesia menyala di dalam portal hijau')} />
             </div>
           </div>
         </aside>
@@ -171,7 +176,11 @@ export function Masuk() {
               gap: '22px',
             }}
           >
-            {v.urut && <p style={{ margin: 0, fontWeight: 600, color: '#6B4A60' }}>Bagian {v.no} dari 3</p>}
+            {v.urut && (
+              <p style={{ margin: 0, fontWeight: 600, color: '#6B4A60' }}>
+                {tr('Bagian')} {v.no} {tr('dari 3')}
+              </p>
+            )}
             {v.a && (
               <form
                 className="muncul"
@@ -192,7 +201,7 @@ export function Masuk() {
                 </h1>
                 <div
                   role="group"
-                  aria-label="Pilih"
+                  aria-label={tr('Pilih')}
                   style={{ display: 'flex', borderRadius: '12px', overflow: 'hidden', background: '#F0E1EA' }}
                 >
                   <button
@@ -201,7 +210,7 @@ export function Masuk() {
                     aria-pressed={v.daftar}
                     style={{ flex: 1, minHeight: '50px', border: 0, background: v.b1, color: v.i1, fontWeight: 700 }}
                   >
-                    Belum punya akun
+                    {tr('Belum punya akun')}
                   </button>
                   <button
                     type="button"
@@ -209,19 +218,19 @@ export function Masuk() {
                     aria-pressed={v.lama}
                     style={{ flex: 1, minHeight: '50px', border: 0, background: v.b2, color: v.i2, fontWeight: 700 }}
                   >
-                    Sudah punya akun
+                    {tr('Sudah punya akun')}
                   </button>
                 </div>
                 {v.daftar && (
                   <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
-                    <span>Nama panggilan</span>
+                    <span>{tr('Nama panggilan')}</span>
                     <input
                       type="text"
                       autoComplete="nickname"
                       maxLength={40}
                       value={v.nama}
                       onChange={v.onNama}
-                      placeholder="Contoh: Alya"
+                      placeholder={tr('Contoh: Alya')}
                       style={{
                         minHeight: '54px',
                         boxSizing: 'border-box',
@@ -237,14 +246,14 @@ export function Masuk() {
                   </label>
                 )}
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
-                  <span>Email</span>
+                  <span>{tr('Email')}</span>
                   <input
                     type="email"
                     autoComplete="email"
                     maxLength={120}
                     value={v.email}
                     onChange={v.onEmail}
-                    placeholder="nama@email.com"
+                    placeholder={tr('nama@email.com')}
                     style={{
                       minHeight: '54px',
                       boxSizing: 'border-box',
@@ -259,7 +268,7 @@ export function Masuk() {
                   />
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
-                  <span>Kata sandi</span>
+                  <span>{tr('Kata sandi')}</span>
                   <input
                     type="password"
                     autoComplete={v.sandiAuto}
@@ -311,7 +320,7 @@ export function Masuk() {
                     fontWeight: 700,
                   }}
                 >
-                  Lihat-lihat dulu tanpa akun
+                  {tr('Lihat-lihat dulu tanpa akun')}
                 </Link>
               </form>
             )}
@@ -328,14 +337,14 @@ export function Masuk() {
                       lineHeight: '1.1',
                     }}
                   >
-                    Mau fokus ke negara mana?
+                    {tr('Mau fokus ke negara mana?')}
                   </h1>
                   <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
-                    Pilih satu sampai tiga. Bisa diganti kapan saja.
+                    {tr('Pilih satu sampai tiga. Bisa diganti kapan saja.')}
                   </p>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontWeight: 600, marginRight: '6px' }}>Kamu sekarang</span>
+                  <span style={{ fontWeight: 600, marginRight: '6px' }}>{tr('Kamu sekarang')}</span>
                   {v.kelas.map((k, i) => (
                     <button
                       key={i}
@@ -358,7 +367,7 @@ export function Masuk() {
                 </div>
                 <div
                   role="group"
-                  aria-label="Negara fokus"
+                  aria-label={tr('Negara fokus')}
                   style={{
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fill, minmax(min(124px, 30%), 1fr))',
@@ -410,7 +419,7 @@ export function Masuk() {
                       color: v.lInk,
                     }}
                   >
-                    Lanjut
+                    {tr('Lanjut')}
                   </button>
                   <span aria-live="polite" style={{ fontWeight: 600 }}>
                     {v.pilihan}
@@ -431,10 +440,11 @@ export function Masuk() {
                       lineHeight: '1.1',
                     }}
                   >
-                    Dokumen apa yang sudah kamu punya?
+                    {tr('Dokumen apa yang sudah kamu punya?')}
                   </h1>
                   <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
-                    Ini daftar untuk {v.namaNegara}. Belum punya semuanya juga nggak apa-apa.
+                    {tr('Ini daftar untuk')} {v.namaNegara}
+                    {tr('. Belum punya semuanya juga nggak apa-apa.')}
                   </p>
                 </div>
                 <div
@@ -488,7 +498,7 @@ export function Masuk() {
                       textDecoration: 'none',
                     }}
                   >
-                    Buka paspor saya
+                    {tr('Buka paspor saya')}
                   </Link>
                   <button
                     type="button"
@@ -502,7 +512,7 @@ export function Masuk() {
                       fontWeight: 700,
                     }}
                   >
-                    Ganti negara
+                    {tr('Ganti negara')}
                   </button>
                 </div>
               </div>

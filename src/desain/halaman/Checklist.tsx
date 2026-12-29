@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { FASE, JENIS, LANGKAH, TINGKAT, type Langkah } from '../data/langkah';
 import { Nav } from '../komponen/Nav';
 import { jumlahSelesai, ubah, useRencana } from '../rencana';
+import { useBahasa } from '../bahasa';
 
 const SARING = [
   ['', 'Semua'],
@@ -21,6 +22,7 @@ function centang(id: string) {
 }
 
 export function Checklist() {
+  const { tr } = useBahasa();
   const rencana = useRencana();
   const [k, setK] = useState('');
   const [q, setQ] = useState('');
@@ -33,20 +35,20 @@ export function Checklist() {
     (!k || l.k === k) &&
     (lv === '0' || l.lv === Number(lv)) &&
     (!sisa || !beres(l)) &&
-    (!kata || `${l.t} ${l.why}`.toLowerCase().includes(kata));
+    (!kata || `${tr(l.t)} ${tr(l.why)}`.toLowerCase().includes(kata));
   const fase = FASE.map(([t, w], i) => {
     const semua = LANGKAH.filter((l) => l.f === i);
     return {
       no: i + 1,
-      t,
-      w,
-      c: `${semua.filter(beres).length} dari ${semua.length} beres`,
+      t: tr(t),
+      w: tr(w),
+      c: tr('{a} dari {b} beres', { a: semua.filter(beres).length, b: semua.length }),
       rows: semua.filter(cocok).map((l) => ({
-        t: l.t,
-        why: l.why,
-        w: l.w,
-        lv: TINGKAT[l.lv],
-        k: JENIS[l.k][0],
+        t: tr(l.t),
+        why: tr(l.why),
+        w: tr(l.w),
+        lv: tr(TINGKAT[l.lv]),
+        k: tr(JENIS[l.k][0]),
         kc: JENIS[l.k][1],
         ki: JENIS[l.k][2],
         on: beres(l),
@@ -76,7 +78,7 @@ export function Checklist() {
       setSisa(false);
     },
     cats: SARING.map(([kode, t]) => ({
-      t,
+      t: tr(t),
       on: k === kode,
       bg: k === kode ? '#3A0F2D' : '#F0E1EA',
       ink: k === kode ? '#FFFFFF' : '#2A0B20',
@@ -123,10 +125,10 @@ export function Checklist() {
                 lineHeight: '1.05',
               }}
             >
-              Checklist persiapan
+              {tr('Checklist persiapan')}
             </h1>
             <p style={{ margin: '12px 0 0', maxWidth: '620px', fontSize: '20px', color: '#F7E4EE' }}>
-              Kerjakan dari atas ke bawah. Centang kalau sudah beres, nanti stempelnya masuk ke paspormu.
+              {tr('Kerjakan dari atas ke bawah. Centang kalau sudah beres, nanti stempelnya masuk ke paspormu.')}
             </p>
           </div>
           <div style={{ flex: '0 1 340px' }}>
@@ -141,7 +143,7 @@ export function Checklist() {
               >
                 {v.n}
               </b>{' '}
-              dari 16 sudah beres
+              {tr('dari 16 sudah beres')}
             </div>
             <div
               style={{
@@ -174,8 +176,8 @@ export function Checklist() {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
           <input
             type="search"
-            aria-label="Cari langkah"
-            placeholder="Cari, misalnya paspor"
+            aria-label={tr('Cari langkah')}
+            placeholder={tr('Cari, misalnya paspor')}
             value={v.q}
             onChange={v.onQ}
             style={{
@@ -190,7 +192,7 @@ export function Checklist() {
               color: '#2A0B20',
             }}
           />
-          <div role="group" aria-label="Jenis" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div role="group" aria-label={tr('Jenis')} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {v.cats.map((c, i) => (
               <button
                 key={i}
@@ -213,7 +215,7 @@ export function Checklist() {
             ))}
           </div>
           <select
-            aria-label="Tingkat kesulitan"
+            aria-label={tr('Tingkat kesulitan')}
             value={v.lv}
             onChange={v.onLv}
             style={{
@@ -225,10 +227,10 @@ export function Checklist() {
               color: '#2A0B20',
             }}
           >
-            <option value="0">Semua tingkat</option>
-            <option value="1">Mudah</option>
-            <option value="2">Sedang</option>
-            <option value="3">Menantang</option>
+            <option value="0">{tr('Semua tingkat')}</option>
+            <option value="1">{tr('Mudah')}</option>
+            <option value="2">{tr('Sedang')}</option>
+            <option value="3">{tr('Menantang')}</option>
           </select>
           <label style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: '50px', fontWeight: 600 }}>
             <input
@@ -237,7 +239,7 @@ export function Checklist() {
               onChange={v.onSisa}
               style={{ width: '22px', height: '22px', margin: 0, accentColor: '#0B6E57' }}
             />
-            Yang belum saja
+            {tr('Yang belum saja')}
           </label>
         </div>
         {v.fase.map((f, i) => (
@@ -301,10 +303,10 @@ export function Checklist() {
                   </div>
                   <Link
                     to={r.url}
-                    aria-label={`Lihat caranya: ${r.t}`}
+                    aria-label={`${tr('Lihat caranya:')} ${r.t}`}
                     style={{ flex: 'none', minHeight: '44px', display: 'flex', alignItems: 'center', fontWeight: 700 }}
                   >
-                    Lihat caranya
+                    {tr('Lihat caranya')}
                   </Link>
                 </li>
               ))}
@@ -313,7 +315,9 @@ export function Checklist() {
         ))}
         {v.empty && (
           <div style={{ padding: '40px 0' }}>
-            <p style={{ margin: '0 0 14px', fontSize: '20px' }}>Nggak ada langkah yang cocok dengan pencarianmu.</p>
+            <p style={{ margin: '0 0 14px', fontSize: '20px' }}>
+              {tr('Nggak ada langkah yang cocok dengan pencarianmu.')}
+            </p>
             <button
               className="btn"
               type="button"
@@ -328,7 +332,7 @@ export function Checklist() {
                 color: '#FFFFFF',
               }}
             >
-              Tampilkan semua
+              {tr('Tampilkan semua')}
             </button>
           </div>
         )}

@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom';
+import { useBahasa } from '../bahasa';
 import { LEBAR } from '../komponen/gayaTulisan';
 import { Halaman } from '../komponen/Halaman';
 
 export function TidakAda() {
+  const { tr } = useBahasa();
   return (
-    <Halaman judul="Halaman ini nggak ada" ket="Mungkin alamatnya salah ketik, atau halamannya sudah dipindah.">
+    <Halaman
+      judul={tr('Halaman ini nggak ada')}
+      ket={tr('Mungkin alamatnya salah ketik, atau halamannya sudah dipindah.')}
+    >
       <section>
         <div style={LEBAR}>
           <Link
@@ -22,7 +27,7 @@ export function TidakAda() {
               textDecoration: 'none',
             }}
           >
-            Kembali ke beranda
+            {tr('Kembali ke beranda')}
           </Link>
         </div>
       </section>

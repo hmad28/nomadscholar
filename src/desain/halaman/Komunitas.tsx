@@ -3,14 +3,16 @@ import { useState } from 'react';
 import { NAMA_NEGARA, TOPIK, UTAS_CONTOH, WARNA_AVATAR, type Balasan, type Utas } from '../data/komunitas';
 import { Nav } from '../komponen/Nav';
 import { balik, sudahLama, ubah, useRencana } from '../rencana';
+import { useBahasa } from '../bahasa';
 
 const avatar = (nama: string) => WARNA_AVATAR[nama.charCodeAt(0) % WARNA_AVATAR.length];
-const label = (u: Utas) => u.t + (u.c ? `, ${NAMA_NEGARA[u.c]}` : '');
 const klik = (kunci: string) => () => ubah((r) => ({ bantu: balik(r.bantu, kunci) }));
 
 type Isian = React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>;
 
 export function Komunitas() {
+  const { tr, trs } = useBahasa();
+  const label = (u: Utas) => tr(u.t) + (u.c ? `, ${tr(NAMA_NEGARA[u.c])}` : '');
   const r = useRencana();
   const [id, setId] = useState(0);
   const [t, setT] = useState('');
@@ -25,14 +27,16 @@ export function Komunitas() {
 
   const aku = r.akun?.nama ?? '';
   const milikku: Utas[] = r.utas.map((u) => {
-    const lama = sudahLama(u.pada);
+    const lama = sudahLama(u.pada, tr);
     return { id: u.id, j: u.j, i: u.i, c: u.c, t: u.t, o: aku, w: lama.teks, h: lama.jam, b: 0, s: 0, r: [] };
   });
-  const semua = [...milikku, ...UTAS_CONTOH].map((u) => ({
+  // Topik (t) tetap kata aslinya karena dipakai untuk menyaring.
+  const contoh = UTAS_CONTOH.map((u) => ({ ...trs(u), t: u.t }));
+  const semua = [...milikku, ...contoh].map((u) => ({
     ...u,
     r: [
       ...u.r,
-      ...r.balasan.filter((b) => b.utas === u.id).map((b): Balasan => [aku, sudahLama(b.pada).teks, b.i, 0, 0]),
+      ...r.balasan.filter((b) => b.utas === u.id).map((b): Balasan => [aku, sudahLama(b.pada, tr).teks, b.i, 0, 0]),
     ],
   }));
   const plus = (kunci: string) => (r.bantu.includes(kunci) ? 1 : 0);
@@ -85,7 +89,7 @@ export function Komunitas() {
     kInk: siap ? '#2A0B20' : '#6B4A60',
     kirimUtas,
     topik: ['', ...TOPIK].map((nama) => ({
-      t: nama || 'Semua',
+      t: tr(nama || 'Semua'),
       on: t === nama,
       bg: t === nama ? '#3A0F2D' : '#F0E1EA',
       ink: t === nama ? '#FFFFFF' : '#2A0B20',
@@ -105,7 +109,7 @@ export function Komunitas() {
       a: u.o[0],
       av: avatar(u.o),
       n: u.r.length,
-      jt: u.s ? 'terjawab' : 'balasan',
+      jt: tr(u.s ? 'terjawab' : 'balasan'),
       jb: u.s ? '#C8F7E9' : '#F0E1EA',
       buka: () => {
         setId(u.id);
@@ -130,9 +134,9 @@ export function Komunitas() {
       sud: r.bantu.includes(`u${id}`),
       bb: r.bantu.includes(`u${id}`) ? '#62E6C3' : '#F0E1EA',
       bantu: klik(`u${id}`),
-      lt: r.lapor.includes(id) ? 'Laporan terkirim' : 'Laporkan',
+      lt: tr(r.lapor.includes(id) ? 'Laporan terkirim' : 'Laporkan'),
       lapor: () => ubah((z) => ({ lapor: z.lapor.includes(id) ? z.lapor : [...z.lapor, id] })),
-      nt: x?.r.length ? `${x.r.length} balasan` : 'Belum ada balasan',
+      nt: x?.r.length ? tr('{n} balasan', { n: x.r.length }) : tr('Belum ada balasan'),
     },
     bal: (x?.r ?? []).map(([o, w, teks, b, terpilih], n) => {
       const kunci = `r${id}_${n}`;
@@ -142,7 +146,7 @@ export function Komunitas() {
         i: teks,
         b: b + plus(kunci),
         sud: r.bantu.includes(kunci),
-        ok: terpilih ? 'Jawaban terpilih' : '',
+        ok: terpilih ? tr('Jawaban terpilih') : '',
         bg: terpilih ? '#C8F7E9' : '#FFFFFF',
         a: o[0],
         av: avatar(o),
@@ -193,10 +197,10 @@ export function Komunitas() {
                 lineHeight: '1.05',
               }}
             >
-              Komunitas
+              {tr('Komunitas')}
             </h1>
             <p style={{ margin: '12px 0 0', maxWidth: '620px', fontSize: '20px', color: '#F7E4EE' }}>
-              Tanya, berbagi pengalaman, dan cari teman seperjuangan.
+              {tr('Tanya, berbagi pengalaman, dan cari teman seperjuangan.')}
             </p>
           </div>
           {v.masuk && (
@@ -214,7 +218,7 @@ export function Komunitas() {
                 color: '#2A0B20',
               }}
             >
-              Buka utas baru
+              {tr('Buka utas baru')}
             </button>
           )}
         </div>
@@ -251,10 +255,10 @@ export function Komunitas() {
                 lineHeight: '1.1',
               }}
             >
-              Masuk dulu buat ikut ngobrol
+              {tr('Masuk dulu buat ikut ngobrol')}
             </h2>
             <p style={{ margin: 0, fontSize: '19px', color: '#553447' }}>
-              Komunitas cuma bisa dibuka anggota, biar obrolannya nyaman dan nggak ada akun iseng.
+              {tr('Komunitas cuma bisa dibuka anggota, biar obrolannya nyaman dan nggak ada akun iseng.')}
             </p>
             <Link
               className="btn cta"
@@ -273,22 +277,22 @@ export function Komunitas() {
                 textDecoration: 'none',
               }}
             >
-              Masuk atau bikin akun
+              {tr('Masuk atau bikin akun')}
             </Link>
           </div>
           <div style={{ flex: '1 1 480px' }}>
-            <p style={{ margin: '0 0 8px', fontWeight: 600, color: '#6B4A60' }}>Yang lagi dibahas</p>
+            <p style={{ margin: '0 0 8px', fontWeight: 600, color: '#6B4A60' }}>{tr('Yang lagi dibahas')}</p>
             <div style={{ padding: '18px 0', borderTop: '1.5px solid #E3CDDB', fontSize: '20px', fontWeight: 700 }}>
-              Batas Hungaria itu 15 Januari atau 1 Februari?
+              {tr('Batas Hungaria itu 15 Januari atau 1 Februari?')}
             </div>
             <div style={{ padding: '18px 0', borderTop: '1.5px solid #E3CDDB', fontSize: '20px', fontWeight: 700 }}>
-              Umur belum 17, bikin paspor harus sama siapa?
+              {tr('Umur belum 17, bikin paspor harus sama siapa?')}
             </div>
             <div style={{ padding: '18px 0', borderTop: '1.5px solid #E3CDDB', fontSize: '20px', fontWeight: 700 }}>
-              Cara minta surat pra-penerimaan ke kampus China
+              {tr('Cara minta surat pra-penerimaan ke kampus China')}
             </div>
             <div style={{ padding: '18px 0', borderTop: '1.5px solid #E3CDDB', fontSize: '20px', fontWeight: 700 }}>
-              Uang saku Turki cukup nggak buat di Istanbul?
+              {tr('Uang saku Turki cukup nggak buat di Istanbul?')}
             </div>
           </div>
         </section>
@@ -320,14 +324,14 @@ export function Komunitas() {
                 gap: '14px',
               }}
             >
-              <h2 style={{ margin: 0, fontSize: '24px' }}>Buka utas baru</h2>
+              <h2 style={{ margin: 0, fontSize: '24px' }}>{tr('Buka utas baru')}</h2>
               <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
-                Judul
+                {tr('Judul')}
                 <input
                   maxLength={120}
                   value={v.jd}
                   onChange={v.onJd}
-                  placeholder="Tulis pertanyaanmu dalam satu kalimat"
+                  placeholder={tr('Tulis pertanyaanmu dalam satu kalimat')}
                   style={{
                     minHeight: '54px',
                     boxSizing: 'border-box',
@@ -342,13 +346,13 @@ export function Komunitas() {
                 />
               </label>
               <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
-                Isi
+                {tr('Isi')}
                 <textarea
                   rows={4}
                   maxLength={2000}
                   value={v.isi}
                   onChange={v.onIsi}
-                  placeholder="Ceritakan yang sudah kamu coba"
+                  placeholder={tr('Ceritakan yang sudah kamu coba')}
                   style={{
                     minHeight: '54px',
                     boxSizing: 'border-box',
@@ -366,7 +370,7 @@ export function Komunitas() {
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                 <select
-                  aria-label="Topik"
+                  aria-label={tr('Topik')}
                   value={v.ft}
                   onChange={v.onFt}
                   style={{
@@ -381,14 +385,14 @@ export function Komunitas() {
                     width: 'auto',
                   }}
                 >
-                  <option>Beasiswa</option>
-                  <option>Dokumen</option>
-                  <option>Biaya hidup</option>
-                  <option>Cari teman</option>
-                  <option>Cerita</option>
+                  <option value="Beasiswa">{tr('Beasiswa')}</option>
+                  <option value="Dokumen">{tr('Dokumen')}</option>
+                  <option value="Biaya hidup">{tr('Biaya hidup')}</option>
+                  <option value="Cari teman">{tr('Cari teman')}</option>
+                  <option value="Cerita">{tr('Cerita')}</option>
                 </select>
                 <select
-                  aria-label="Negara"
+                  aria-label={tr('Negara')}
                   value={v.fc}
                   onChange={v.onFc}
                   style={{
@@ -403,27 +407,29 @@ export function Komunitas() {
                     width: 'auto',
                   }}
                 >
-                  <option value="">Semua negara</option>
-                  <option value="JP">Jepang</option>
-                  <option value="KR">Korea Selatan</option>
-                  <option value="CN">China</option>
-                  <option value="TR">Turki</option>
-                  <option value="HU">Hungaria</option>
-                  <option value="BN">Brunei</option>
-                  <option value="SA">Arab Saudi</option>
-                  <option value="DE">Jerman</option>
-                  <option value="RU">Rusia</option>
-                  <option value="CA">Kanada</option>
-                  <option value="TW">Taiwan</option>
-                  <option value="FI">Finlandia</option>
-                  <option value="NL">Belanda</option>
-                  <option value="AU">Australia</option>
-                  <option value="NO">Norwegia</option>
-                  <option value="CH">Swiss</option>
-                  <option value="CO">Kolombia</option>
+                  <option value="">{tr('Semua negara')}</option>
+                  <option value="JP">{tr('Jepang')}</option>
+                  <option value="KR">{tr('Korea Selatan')}</option>
+                  <option value="CN">{tr('China')}</option>
+                  <option value="TR">{tr('Turki')}</option>
+                  <option value="HU">{tr('Hungaria')}</option>
+                  <option value="BN">{tr('Brunei')}</option>
+                  <option value="SA">{tr('Arab Saudi')}</option>
+                  <option value="DE">{tr('Jerman')}</option>
+                  <option value="RU">{tr('Rusia')}</option>
+                  <option value="CA">{tr('Kanada')}</option>
+                  <option value="TW">{tr('Taiwan')}</option>
+                  <option value="FI">{tr('Finlandia')}</option>
+                  <option value="NL">{tr('Belanda')}</option>
+                  <option value="AU">{tr('Australia')}</option>
+                  <option value="NO">{tr('Norwegia')}</option>
+                  <option value="CH">{tr('Swiss')}</option>
+                  <option value="CO">{tr('Kolombia')}</option>
                 </select>
               </div>
-              <p style={{ margin: 0, color: '#6B4A60' }}>Jangan tulis nomor HP, alamat, atau foto dokumenmu di sini.</p>
+              <p style={{ margin: 0, color: '#6B4A60' }}>
+                {tr('Jangan tulis nomor HP, alamat, atau foto dokumenmu di sini.')}
+              </p>
               <div style={{ display: 'flex', gap: '12px' }}>
                 <button
                   className="btn"
@@ -439,7 +445,7 @@ export function Komunitas() {
                     color: v.kInk,
                   }}
                 >
-                  Kirim utas
+                  {tr('Kirim utas')}
                 </button>
                 <button
                   type="button"
@@ -453,7 +459,7 @@ export function Komunitas() {
                     fontWeight: 700,
                   }}
                 >
-                  Batal
+                  {tr('Batal')}
                 </button>
               </div>
             </form>
@@ -461,7 +467,7 @@ export function Komunitas() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             <div
               role="group"
-              aria-label="Topik"
+              aria-label={tr('Topik')}
               style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', flex: '1 1 auto' }}
             >
               {v.topik.map((t, i) => (
@@ -486,7 +492,7 @@ export function Komunitas() {
               ))}
             </div>
             <select
-              aria-label="Negara"
+              aria-label={tr('Negara')}
               value={v.neg}
               onChange={v.onNeg}
               style={{
@@ -501,27 +507,27 @@ export function Komunitas() {
                 fontSize: '17px',
               }}
             >
-              <option value="">Semua negara</option>
-              <option value="JP">Jepang</option>
-              <option value="KR">Korea Selatan</option>
-              <option value="CN">China</option>
-              <option value="TR">Turki</option>
-              <option value="HU">Hungaria</option>
-              <option value="BN">Brunei</option>
-              <option value="SA">Arab Saudi</option>
-              <option value="DE">Jerman</option>
-              <option value="RU">Rusia</option>
-              <option value="CA">Kanada</option>
-              <option value="TW">Taiwan</option>
-              <option value="FI">Finlandia</option>
-              <option value="NL">Belanda</option>
-              <option value="AU">Australia</option>
-              <option value="NO">Norwegia</option>
-              <option value="CH">Swiss</option>
-              <option value="CO">Kolombia</option>
+              <option value="">{tr('Semua negara')}</option>
+              <option value="JP">{tr('Jepang')}</option>
+              <option value="KR">{tr('Korea Selatan')}</option>
+              <option value="CN">{tr('China')}</option>
+              <option value="TR">{tr('Turki')}</option>
+              <option value="HU">{tr('Hungaria')}</option>
+              <option value="BN">{tr('Brunei')}</option>
+              <option value="SA">{tr('Arab Saudi')}</option>
+              <option value="DE">{tr('Jerman')}</option>
+              <option value="RU">{tr('Rusia')}</option>
+              <option value="CA">{tr('Kanada')}</option>
+              <option value="TW">{tr('Taiwan')}</option>
+              <option value="FI">{tr('Finlandia')}</option>
+              <option value="NL">{tr('Belanda')}</option>
+              <option value="AU">{tr('Australia')}</option>
+              <option value="NO">{tr('Norwegia')}</option>
+              <option value="CH">{tr('Swiss')}</option>
+              <option value="CO">{tr('Kolombia')}</option>
             </select>
             <select
-              aria-label="Urutkan"
+              aria-label={tr('Urutkan')}
               value={v.urut}
               onChange={v.onUrut}
               style={{
@@ -536,9 +542,9 @@ export function Komunitas() {
                 fontSize: '17px',
               }}
             >
-              <option value="baru">Terbaru</option>
-              <option value="bantu">Paling membantu</option>
-              <option value="belum">Belum terjawab</option>
+              <option value="baru">{tr('Terbaru')}</option>
+              <option value="bantu">{tr('Paling membantu')}</option>
+              <option value="belum">{tr('Belum terjawab')}</option>
             </select>
           </div>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
@@ -597,7 +603,9 @@ export function Komunitas() {
                       <span>
                         {u.o}, {u.w}
                       </span>
-                      <span>{u.b} orang terbantu</span>
+                      <span>
+                        {u.b} {tr('orang terbantu')}
+                      </span>
                     </span>
                   </span>
                   <span
@@ -621,7 +629,9 @@ export function Komunitas() {
           </ul>
           {v.kosong && (
             <div>
-              <p style={{ margin: '0 0 14px', fontSize: '20px' }}>Belum ada utas di sini. Jadi yang pertama, yuk.</p>
+              <p style={{ margin: '0 0 14px', fontSize: '20px' }}>
+                {tr('Belum ada utas di sini. Jadi yang pertama, yuk.')}
+              </p>
               <button
                 className="btn"
                 type="button"
@@ -636,11 +646,13 @@ export function Komunitas() {
                   color: '#FFFFFF',
                 }}
               >
-                Buka utas baru
+                {tr('Buka utas baru')}
               </button>
             </div>
           )}
-          <p style={{ margin: 0, fontSize: '16px', color: '#6B4A60' }}>Nama dan isi utas di halaman ini contoh.</p>
+          <p style={{ margin: 0, fontSize: '16px', color: '#6B4A60' }}>
+            {tr('Nama dan isi utas di halaman ini contoh.')}
+          </p>
         </section>
       )}
       {v.detail && (
@@ -666,7 +678,7 @@ export function Komunitas() {
                 fontWeight: 700,
               }}
             >
-              Kembali ke semua utas
+              {tr('Kembali ke semua utas')}
             </button>
             <article style={{ display: 'flex', gap: '18px' }}>
               <span
@@ -717,7 +729,8 @@ export function Komunitas() {
                       fontWeight: 700,
                     }}
                   >
-                    Terbantu ({v.x.b})
+                    {tr('Terbantu (')}
+                    {v.x.b})
                   </button>
                   <button
                     type="button"
@@ -786,7 +799,8 @@ export function Komunitas() {
                         fontWeight: 700,
                       }}
                     >
-                      Terbantu ({r.b})
+                      {tr('Terbantu (')}
+                      {r.b})
                     </button>
                   </div>
                 </div>
@@ -794,13 +808,13 @@ export function Komunitas() {
             </div>
             <form onSubmit={v.kirimBal} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontWeight: 600 }}>
-                Balas utas ini
+                {tr('Balas utas ini')}
                 <textarea
                   rows={3}
                   maxLength={1000}
                   value={v.bls}
                   onChange={v.onBls}
-                  placeholder="Tulis dengan sopan dan jelas"
+                  placeholder={tr('Tulis dengan sopan dan jelas')}
                   style={{
                     minHeight: '54px',
                     boxSizing: 'border-box',
@@ -830,7 +844,7 @@ export function Komunitas() {
                   color: '#FFFFFF',
                 }}
               >
-                Kirim balasan
+                {tr('Kirim balasan')}
               </button>
             </form>
           </div>

@@ -435,6 +435,48 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Pembaruan Dwibahasa v2 (`ID | EN` Penuh di `src/desain/**`) (`🔵 INTEGRASI TAHAP 5`)
+
+- **Tanggal:** 2026-12-29
+- **Catatan:** Implementasi bahasa Inggris penuh untuk seluruh antarmuka, 17 negara, 16 langkah checklist, stempel, dan forum contoh pada desain v2 (`src/desain/bahasa.ts`, `src/desain/data/inggris.ts`, dan 16 file `src/desain/**`), termasuk toggle `ID | EN` di menu hamburger layar HP serta persistensi pilihan bahasa di browser.
+
+### Hasil Verifikasi Nyata (v2 Dwibahasa `ID | EN`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npx tsc --noEmit -p api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing di file lama) |
+| `npm test` (`--maxWorkers=2`) | **LULUS** | 20 file, 106/106 tes lulus (termasuk 19 tes `src/desain/desain.test.tsx`) |
+| `npm run build` | **LULUS** | `dist/` JS 173.95 kB gzip + chunk Globe 3D `mesin` 530.68 kB gzip, CSS 2.38 kB gzip |
+
+### Tindak Lanjut Tim
+- **Shilah (`S5` bag. 2):** proofread seluruh terjemahan di `src/desain/data/inggris.ts` & `src/desain/bahasa.ts` (konteks pelajar Indonesia tetap jelas untuk juri internasional), lengkapi `docs/proposal/riset.md`, dan ambil screenshot ID/EN di live URL.
+- **Malik (`M5` bag. 2) & Alghifary (`A5` bag. 2):** deploy live URL Vercel + keputusan sambung/cut-off Neon (`api/**`) + tombol Keluar + QA 3 browser & HP asli (Globe 3D + toggle `ID | EN` menu mobile).
+
+---
+
+## Tugas `A5` (Bagian 1) — Integrasi `<ProfilePrompt />`, Perbaikan Kontras WCAG AA & Baseline `TEST_REPORT.md` (`🔵 SEDANG DIKERJAKAN`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Alghifary
+- **PR / Commit:** #16 (`4c59bc5`, merge lokal + resolusi 1 baris `docs/AI_USAGE.md`)
+
+### Perubahan yang Diterapkan
+1. **Integrasi & kebersihan komponen:** memasang `<ProfilePrompt />` pada `DossierPage.tsx` & `SquadsPage.tsx` + pembaruan tes (`href="/about"`); menghapus `opacity-90`/`opacity-85` pada `CostCalculator.tsx` & `VisaStamp.tsx` sehingga kontras WCAG AA ≥ 4.84:1; menambah `motion-reduce:transition-none`; menghapus properti mati `iconClass` (`SquadPodium.tsx`) dan export tak terpakai `buildDossierNumber` (`DossierCard.tsx`) sehingga warning ESLint turun `3 → 2`.
+2. **Laporan QA awal (`docs/TEST_REPORT.md`):** matriks 3 browser × 4 lebar layar, checklist dok. 09, dan 12 baris tabel temuan → perbaikan pada rute v1.
+
+### Hasil Verifikasi Nyata (Gabungan `main` v2 + `ID | EN` + PR #16)
+- `npm run typecheck` + `api/tsconfig.json`: **LULUS** (`0` error)
+- `npm run lint`: **LULUS** (`0` error, 2 warning pre-existing)
+- `npm test`: **LULUS** (**20 file, 106/106 tes lulus**)
+- `npm run build`: **LULUS**
+
+### Sisa `A5` Bagian 2 (pada desain v2)
+- Sambungkan `src/desain/rencana.ts` ↔ `api.me`/`api.updateMe` + tombol Keluar (`api.logout`), lalu perbarui `docs/TEST_REPORT.md` dengan hasil QA 3 browser + HP asli (Globe 3D + toggle `ID | EN` menu mobile) di live URL Vercel.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

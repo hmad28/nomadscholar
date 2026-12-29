@@ -4,15 +4,17 @@ import { Nav } from '../komponen/Nav';
 import { Stempel } from '../komponen/Stempel';
 import { balik, tanggalStempel, ubah, useRencana } from '../rencana';
 import { TidakAda } from './TidakAda';
+import { useBahasa } from '../bahasa';
 
 export function DetailLangkah() {
+  const { tr, bahasa } = useBahasa();
   const { id } = useParams();
   const pergiKe = useNavigate();
   const { selesai, centang } = useRencana();
   const i = LANGKAH.findIndex((l) => l.id === id);
   if (i < 0) return <TidakAda />;
 
-  const x = LANGKAH[i];
+  const x = { ...LANGKAH[i], t: tr(LANGKAH[i].t), why: tr(LANGKAH[i].why), st: tr(LANGKAH[i].st) };
   const N = LANGKAH.length;
   const p = LANGKAH[(i + N - 1) % N];
   const q = LANGKAH[(i + 1) % N];
@@ -22,31 +24,36 @@ export function DetailLangkah() {
   const ready = !done && left === 0;
   const v = {
     x,
-    meta: `${JENIS[x.k][0]}, tingkat ${TINGKAT[x.lv].toLowerCase()}. Waktu: ${x.w.toLowerCase()}.`,
+    meta: tr('{jenis}, tingkat {tingkat}. Waktu: {waktu}.', {
+      jenis: tr(JENIS[x.k][0]),
+      tingkat: tr(TINGKAT[x.lv]).toLowerCase(),
+      waktu: tr(x.w).toLowerCase(),
+    }),
     cat: JENIS[x.k][3],
-    tgl: done ? tanggalStempel(pada) : '',
+    kota: tr('BERES'),
+    tgl: done ? tanggalStempel(pada, bahasa) : '',
     pas: x.id === 'paspor',
     done,
     todo: !done,
     steps: x.s.map((t, n) => ({
-      t,
+      t: tr(t),
       on: done || centang.includes(x.id + n),
       tick: () => {
         if (!done) ubah((r) => ({ centang: balik(r.centang, x.id + n) }));
       },
     })),
     note: done
-      ? `Beres! Stempelnya sudah masuk ke paspormu, plus ${x.p} poin buat timmu.`
+      ? tr('Beres! Stempelnya sudah masuk ke paspormu, plus {p} poin buat timmu.', { p: x.p })
       : left
-        ? `Centang ${left} hal lagi buat dapat stempel ini.`
-        : 'Semua sudah dicentang. Ambil stempelnya.',
-    btn: done ? 'Sudah selesai' : 'Tandai selesai',
+        ? tr('Centang {n} hal lagi buat dapat stempel ini.', { n: left })
+        : tr('Semua sudah dicentang. Ambil stempelnya.'),
+    btn: tr(done ? 'Sudah selesai' : 'Tandai selesai'),
     off: !ready,
     bg: ready ? '#FF5A4A' : '#F0E1EA',
     ink: ready ? '#2A0B20' : '#6B4A60',
     claim: () => ubah((r) => ({ selesai: { ...r.selesai, [x.id]: new Date().toISOString() } })),
-    pT: p.t,
-    nT: q.t,
+    pT: tr(p.t),
+    nT: tr(q.t),
     prev: () => pergiKe(`/tracks/${p.id}`),
     next: () => pergiKe(`/tracks/${q.id}`),
   };
@@ -90,7 +97,7 @@ export function DetailLangkah() {
                 color: '#DCCBFF',
               }}
             >
-              Kembali ke checklist
+              {tr('Kembali ke checklist')}
             </Link>
             <h1
               style={{
@@ -133,7 +140,7 @@ export function DetailLangkah() {
                 lineHeight: '1.1',
               }}
             >
-              Yang harus dilakukan
+              {tr('Yang harus dilakukan')}
             </h2>
             <div style={{ marginTop: '16px' }}>
               {v.steps.map((d, i) => (
@@ -175,37 +182,38 @@ export function DetailLangkah() {
                     lineHeight: '1.1',
                   }}
                 >
-                  Biaya bikin paspor
+                  {tr('Biaya bikin paspor')}
                 </h2>
                 <p style={{ margin: '8px 0 14px', color: '#553447' }}>
-                  Ini uang yang kamu bayar ke imigrasi. Kalau umurmu di bawah 17 tahun, kamu cuma bisa ambil yang 5
-                  tahun.
+                  {tr(
+                    'Ini uang yang kamu bayar ke imigrasi. Kalau umurmu di bawah 17 tahun, kamu cuma bisa ambil yang 5 tahun.',
+                  )}
                 </p>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '19px' }}>
                   <tbody>
                     <tr style={{ borderTop: '1.5px solid #E3CDDB' }}>
                       <th scope="row" style={{ padding: '14px 0', textAlign: 'left', fontWeight: 500 }}>
-                        Paspor biasa, 5 tahun
+                        {tr('Paspor biasa, 5 tahun')}
                       </th>
-                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>Rp350.000</td>
+                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>{tr('Rp350.000')}</td>
                     </tr>
                     <tr style={{ borderTop: '1.5px solid #E3CDDB' }}>
                       <th scope="row" style={{ padding: '14px 0', textAlign: 'left', fontWeight: 500 }}>
-                        Paspor biasa, 10 tahun
+                        {tr('Paspor biasa, 10 tahun')}
                       </th>
-                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>Rp650.000</td>
+                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>{tr('Rp650.000')}</td>
                     </tr>
                     <tr style={{ borderTop: '1.5px solid #E3CDDB' }}>
                       <th scope="row" style={{ padding: '14px 0', textAlign: 'left', fontWeight: 500 }}>
-                        Paspor elektronik, 5 tahun
+                        {tr('Paspor elektronik, 5 tahun')}
                       </th>
-                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>Rp650.000</td>
+                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>{tr('Rp650.000')}</td>
                     </tr>
                     <tr style={{ borderTop: '1.5px solid #E3CDDB' }}>
                       <th scope="row" style={{ padding: '14px 0', textAlign: 'left', fontWeight: 500 }}>
-                        Paspor elektronik, 10 tahun
+                        {tr('Paspor elektronik, 10 tahun')}
                       </th>
-                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>Rp950.000</td>
+                      <td style={{ padding: '14px 0', textAlign: 'right', fontWeight: 700 }}>{tr('Rp950.000')}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -221,10 +229,12 @@ export function DetailLangkah() {
                     lineHeight: '1.1',
                   }}
                 >
-                  Belum 17 tahun?
+                  {tr('Belum 17 tahun?')}
                 </h2>
                 <p style={{ margin: '8px 0 0', fontSize: '19px', color: '#553447' }}>
-                  Datang bareng orang tua atau wali. Bawa juga KTP mereka, KK, dan akta kelahiranmu, semuanya yang asli.
+                  {tr(
+                    'Datang bareng orang tua atau wali. Bawa juga KTP mereka, KK, dan akta kelahiranmu, semuanya yang asli.',
+                  )}
                 </p>
               </div>
             </div>
@@ -247,7 +257,7 @@ export function DetailLangkah() {
         >
           {v.done && (
             <div className="cap" style={{ width: '200px' }}>
-              <Stempel label={v.x.st} city="BERES" date={v.tgl} cat={v.cat} />
+              <Stempel label={v.x.st} city={v.kota} date={v.tgl} cat={v.cat} />
             </div>
           )}
           {v.todo && (
@@ -279,7 +289,7 @@ export function DetailLangkah() {
         </aside>
       </section>
       <nav
-        aria-label="Langkah lain"
+        aria-label={tr('Langkah lain')}
         style={{
           maxWidth: '1440px',
           margin: '0 auto',
@@ -309,7 +319,7 @@ export function DetailLangkah() {
               fontWeight: 700,
             }}
           >
-            Sebelumnya: {v.pT}
+            {tr('Sebelumnya:')} {v.pT}
           </button>
           <button
             type="button"
@@ -323,7 +333,7 @@ export function DetailLangkah() {
               fontWeight: 700,
             }}
           >
-            Berikutnya: {v.nT}
+            {tr('Berikutnya:')} {v.nT}
           </button>
         </div>
       </nav>

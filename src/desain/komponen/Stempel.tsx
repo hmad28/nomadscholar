@@ -1,4 +1,5 @@
 import type { WarnaStempel } from '../data/langkah';
+import { useBahasa } from '../bahasa';
 
 interface Props {
   label: string;
@@ -15,6 +16,7 @@ const WARNA: Record<WarnaStempel, string> = {
 };
 
 export function Stempel({ label, city = '', date = '', cat = 'technology', locked = false }: Props) {
+  const { tr } = useBahasa();
   const v = {
     label,
     city,
@@ -25,7 +27,7 @@ export function Stempel({ label, city = '', date = '', cat = 'technology', locke
     w: locked ? 2.5 : 5,
     dash: locked ? '9 8' : 'none',
     size: label.length > 6 ? 25 : 32,
-    alt: `Stempel ${label}${locked ? ', belum didapat' : ''}`,
+    alt: tr(locked ? 'Stempel {label}, belum didapat' : 'Stempel {label}', { label }),
   };
   return (
     <div

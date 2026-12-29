@@ -86,4 +86,22 @@ describe('Halaman', () => {
     buka('/tracks/ngawur');
     expect(screen.getByRole('heading', { name: 'Halaman ini nggak ada' })).toBeInTheDocument();
   });
+
+  it('mengganti bahasa lewat tombol dan mengingatnya', () => {
+    buka('/checklist');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
+    expect(screen.getByRole('heading', { name: 'Preparation checklist' })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('en');
+    cleanup();
+    tampilkan('/squads');
+    expect(screen.getByRole('heading', { name: 'Study teams' })).toBeInTheDocument();
+  });
+
+  it.each(['/', '/explore', '/checklist', '/tracks/paspor', '/dossier', '/komunitas', '/squads', '/about', '/ngawur'])(
+    'tidak menyisakan bahasa Indonesia di versi Inggris: %s',
+    (alamat) => {
+      buka(alamat, { ...RARA, bahasa: 'en', fokus: ['JP', 'HU'], selesai: { negara: '2026-12-24' } });
+      expect(document.body.textContent).not.toMatch(/\b(yang|kamu|dari|untuk|dengan|biaya|belum|sudah|juta|negara)\b/i);
+    },
+  );
 });

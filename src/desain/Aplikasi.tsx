@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { useBahasa } from './bahasa';
 import { Beranda } from './halaman/Beranda';
 import { Checklist } from './halaman/Checklist';
 import { DetailLangkah } from './halaman/DetailLangkah';
@@ -13,6 +14,11 @@ import { TimBelajar } from './halaman/TimBelajar';
 
 export function Aplikasi() {
   const { pathname } = useLocation();
+  const { bahasa, tr } = useBahasa();
+  useEffect(() => {
+    document.documentElement.lang = bahasa;
+    document.title = tr('NomadScholar: persiapan kuliah di luar negeri');
+  }, [bahasa, tr]);
   useEffect(() => {
     // Jangan dikembalikan: di browser baru scrollTo menghasilkan Promise, bukan fungsi pembersih.
     window.scrollTo(0, 0);

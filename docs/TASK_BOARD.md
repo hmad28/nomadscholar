@@ -43,7 +43,7 @@ flowchart TD
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `✅ DISETUJUI HAMMAD` — Tahap 4 tuntas (`M4`/`S4`/`A4` ✅) | **`M4`** `✅ DISETUJUI HAMMAD` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
-| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — Desain v2 (`src/desain/Aplikasi.tsx`) + backend `api/` masuk `main` (96/96 tes); tunggu **`ID \| EN`**, wiring Neon/demo, deploy Vercel & QA | **`M5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #14); Bag. 2 (v2): deploy Vercel + env Neon + wiring `Masuk`/`Komunitas` (`api/client.ts`) + README | **`S5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #15); Bag. 2 (v2 — **PRIORITAS #1**): hidupkan toggle **`ID \| EN`** di `src/desain/**` + screenshot live URL & `riset.md` | **`A5`** `🟡 SIAP DIKERJAKAN` — Sambungkan `rencana.ts` ke `api.me` + tombol Keluar + QA 3 browser & HP asli (Globe 3D) → `TEST_REPORT.md` |
+| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — Desain v2 + **`ID \| EN` penuh** + `api/` + `M5`/`S5`/`A5` bag. 1 di `main` (106/106 tes); tunggu proofread `inggris.ts`, deploy/Neon, & QA HP/browser | **`M5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #14); Bag. 2 (v2): deploy Vercel + env Neon + wiring `Masuk`/`Komunitas` (`api/client.ts`) + README | **`S5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #15); Bag. 2 (v2): **proofread `src/desain/data/inggris.ts`** + audit copy + screenshot live URL & `riset.md` | **`A5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #16: `<ProfilePrompt />`, kontras WCAG AA, `TEST_REPORT.md` v1); Bag. 2 (v2): `rencana.ts` ↔ `api.me` + tombol Keluar + QA 3 browser & HP asli (Globe 3D) |
 | **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
 
 ---
@@ -81,7 +81,7 @@ flowchart TD
   2. Jalankan alur demo lengkap (dok. 04 bagian 2) segera setelah `M5` menyambungkan seluruh 6 rute & deploy Vercel.
 
 ### Tugas `H5` — ACC Rilis
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-29: desain v2 `src/desain/Aplikasi.tsx` + backend `api/` sudah masuk `main`, 20 file / 96 tes lulus; seluruh tim wajib `git pull origin main && npm install` dan melanjutkan Tahap 5 pada `src/desain/**` + `api/` — fokus utama: hidupkan `ID | EN`, deploy Vercel, sambung/cut-off Neon, QA HP & 3 browser)* · **Membuka kunci:** `M6`, `S6`, `A6`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-29: desain v2 `src/desain/Aplikasi.tsx` + **`ID | EN` penuh 17 negara** + backend `api/` sudah masuk `main`, 20 file / 106 tes lulus; sisa: proofread `src/desain/data/inggris.ts` oleh Shilah, deploy live URL Vercel + sambung/cut-off Neon, serta QA HP asli & 3 browser)* · **Membuka kunci:** `M6`, `S6`, `A6`
 - **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
 
 ### Tugas `H6` — Submission Final
@@ -250,12 +250,12 @@ flowchart TD
   - [x] `typecheck`, `lint`, `build` lulus *(+ 18 file, 83/83 tes lulus di lokal)*
 
 ### Tugas `S5` — Polishing, Audit Copy & Screenshot
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #15 `315093b`; **PRIORITAS #1 v2:** jalankan `git pull origin main && npm install`, lalu hidupkan tombol **`ID | EN`** di `src/desain/**` karena fitur wajib brief #4 belum aktif di desain baru!)*
-- **Branch:** `feat/shilah-s5-polish` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/shilah-s5-v2-i18n` untuk Bag. 2)*
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #15 `315093b`; versi Inggris penuh + toggle `ID | EN` desktop/mobile sudah aktif di `src/desain/**` — sekarang jalankan `git pull origin main` dan lanjut **proofread `src/desain/data/inggris.ts`** + `riset.md` + screenshot live URL!)*
+- **Branch:** `feat/shilah-s5-polish` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/shilah-s5-v2-copy` untuk Bag. 2)*
 - **Langkah konkret (Bag. 2 pada v2):**
-  1. **PRIORITAS #1 (wajib brief):** hidupkan toggle **`ID | EN`** di `src/desain/komponen/Nav.tsx` dan terjemahkan seluruh navigasi, tombol, label, serta konten utama `src/desain/halaman/**` tanpa reload + update `document.documentElement.lang` + tambahkan unit test di `src/desain/desain.test.tsx`.
-  2. Audit seluruh copy ID & EN di `src/desain/**` (pastikan data peluang/biaya berlabel contoh, nol klaim AI palsu) dan lengkapi wawancara nyata 3–5 pelajar + 2 pembanding resmi di `docs/proposal/riset.md` sebelum `S6`.
-  3. Ambil screenshot asli semua halaman v2 (375px & 1280px) dari live URL Vercel untuk proposal Bab 6 → `docs/proposal/screenshots/`.
+  1. **PRIORITAS #1 (Proofread terjemahan AI):** baca ulang dan perbaiki seluruh copy bahasa Inggris di `src/desain/data/inggris.ts` dan teks antarmuka di `src/desain/bahasa.ts` (pastikan natural, konsisten, konteks Indonesia jelas bagi juri internasional, nol klaim AI palsu, data contoh tetap jelas).
+  2. Lengkapi wawancara nyata 3–5 pelajar + 2 pembanding resmi di `docs/proposal/riset.md` sebelum `S6`.
+  3. Ambil screenshot asli semua halaman v2 (375px & 1280px, termasuk tampilan ID & EN) dari live URL Vercel untuk proposal Bab 6 → `docs/proposal/screenshots/`.
 
 ### Tugas `S6` — Proposal PDF & Naskah Video
 - **Status:** `🔒 TERKUNCI` *(menunggu `S5`)*
@@ -334,8 +334,8 @@ flowchart TD
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(gabungan `main`: 14 file, 74/74 tes lulus)*
 
 ### Tugas `A5` — Polishing & Uji Lintas Browser
-- **Status:** `🟡 SIAP DIKERJAKAN` *(**PERHATIAN v2:** `src/main.tsx` kini menjalankan **`src/desain/Aplikasi.tsx`**, bukan `src/App.tsx` — jalankan `git pull origin main && npm install` dulu sebelum mulai!)*
-- **Branch:** `feat/alghifary-a5-qa`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #16: integrasi `<ProfilePrompt />` di `DossierPage`/`SquadsPage`, fix kontras WCAG AA `CostCalculator`/`VisaStamp`, warning ESLint `3 → 2`, & baseline `docs/TEST_REPORT.md`; **lanjut Bag. 2 pada v2:** `git pull origin main && npm install`, lalu sambungkan `src/desain/rencana.ts` + tombol Keluar + QA 3 browser & HP asli!)*
+- **Branch:** `feat/alghifary-a5-qa` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/alghifary-a5-v2-qa` untuk Bag. 2)*
 - **File:** `src/desain/rencana.ts` (sambungkan state profil/negara fokus/dokumen ke `src/api/client.ts` + tombol Keluar), `src/desain/desain.test.tsx`, `docs/TEST_REPORT.md`, (opsional) `tests/e2e/**`
 - **Langkah konkret (pada v2):**
   1. **State akun & tombol Keluar (`docs/11_BACKEND_DAN_API.md`):** sambungkan `src/desain/rencana.ts` ke `api.me` / `api.updateMe` / `api.logout` (dengan fallback lokal aman saat mode demo tanpa server) dan tambahkan tombol Keluar di Paspor/Nav.

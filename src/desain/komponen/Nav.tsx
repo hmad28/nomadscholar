@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { useRencana } from '../rencana';
+import { ubah, useRencana } from '../rencana';
+import { useBahasa } from '../bahasa';
 
 type Halaman = '' | 'beranda' | 'negara' | 'checklist' | 'komunitas' | 'tim' | 'paspor';
 
 export function Nav({ active, clear = false }: { active: Halaman; clear?: boolean }) {
+  const { tr, bahasa } = useBahasa();
   const [open, setOpen] = useState(false);
   const { masuk, akun } = useRencana();
   const kini = (h: Halaman) => (active === h ? ('page' as const) : undefined);
@@ -25,6 +27,11 @@ export function Nav({ active, clear = false }: { active: Halaman; clear?: boolea
     masuk,
     tamu: !masuk,
     huruf: (akun?.nama[0] ?? '').toUpperCase(),
+    lain: bahasa === 'id' ? 'English' : 'Bahasa Indonesia',
+    lainLabel: bahasa === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia',
+    ganti: () => ubah(() => ({ bahasa: bahasa === 'id' ? 'en' : 'id' })),
+    opId: bahasa === 'id' ? 1 : 0.55,
+    opEn: bahasa === 'en' ? 1 : 0.55,
     akunBg: paspor ? '#FFFFFF' : '#3A0F2D',
     akunInk: paspor ? '#2A0B20' : '#FFFFFF',
   };
@@ -75,26 +82,29 @@ export function Nav({ active, clear = false }: { active: Halaman; clear?: boolea
           </svg>
           NomadScholar
         </Link>
-        <nav aria-label="Utama" className={v.nl}>
+        <nav aria-label={tr('Utama')} className={v.nl}>
           <Link className="tautan" to="/explore" aria-current={v.c.negara}>
-            Negara
+            {tr('Negara')}
           </Link>
           <Link className="tautan" to="/checklist" aria-current={v.c.checklist}>
-            Checklist
+            {tr('Checklist')}
           </Link>
           <Link className="tautan" to="/komunitas" aria-current={v.c.komunitas}>
-            Komunitas
+            {tr('Komunitas')}
           </Link>
           <Link className="tautan" to="/squads" aria-current={v.c.tim}>
-            Tim belajar
+            {tr('Tim belajar')}
           </Link>
+          <button type="button" className="bhsm" onClick={v.ganti}>
+            {v.lain}
+          </button>
         </nav>
         {v.masuk && (
           <Link
             className="akun btn"
             to="/dossier"
             aria-current={v.c.paspor}
-            aria-label="Paspor saya"
+            aria-label={tr('Paspor saya')}
             style={{
               boxSizing: 'border-box',
               width: '164px',
@@ -125,7 +135,7 @@ export function Nav({ active, clear = false }: { active: Halaman; clear?: boolea
             >
               {v.huruf}
             </span>
-            <span className="tk">Paspor saya</span>
+            <span className="tk">{tr('Paspor saya')}</span>
           </Link>
         )}
         {v.tamu && (
@@ -146,13 +156,14 @@ export function Nav({ active, clear = false }: { active: Halaman; clear?: boolea
               fontWeight: 700,
             }}
           >
-            Masuk
+            {tr('Masuk')}
           </Link>
         )}
         <button
           type="button"
           className="bhs btn"
-          aria-label="Ganti ke Bahasa Inggris"
+          aria-label={v.lainLabel}
+          onClick={v.ganti}
           style={{
             minHeight: '46px',
             padding: '0 14px',
@@ -165,14 +176,14 @@ export function Nav({ active, clear = false }: { active: Halaman; clear?: boolea
             whiteSpace: 'nowrap',
           }}
         >
-          ID | EN
+          <span style={{ opacity: v.opId }}>{tr('ID')}</span> | <span style={{ opacity: v.opEn }}>{tr('EN')}</span>
         </button>
         <button
           type="button"
           className="mnu btn"
           onClick={v.toggle}
           aria-expanded={v.open}
-          aria-label="Menu"
+          aria-label={tr('Menu')}
           style={{
             width: '46px',
             minHeight: '46px',

@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Desain frontend v2 (`src/desain/Aplikasi.tsx` + Globe 3D + 17 negara) dan backend serverless Neon (`api/**`, `db/schema.sql`, `docs/11_BACKEND_DAN_API.md`) sudah masuk `main` (20 file, 96/96 tes lulus, `typecheck` app+API & `build` LULUS)!** Seluruh tim wajib jalankan **`git pull origin main && npm install`** dan lanjut Tahap 5 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **Shilah** (PRIORITAS #1: hidupkan tombol **`ID | EN`** di `src/desain/**`), **Malik** (deploy Vercel + env Neon + wiring `Masuk`/`Komunitas` + README), dan **Alghifary** (sambung `rencana.ts` ke `api.me` + tombol Keluar + QA 3 browser & HP asli).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Desain frontend v2 (`src/desain/Aplikasi.tsx` + Globe 3D + 17 negara) dengan versi dwibahasa `ID | EN` penuh, fondasi backend Neon (`api/**`, `db/schema.sql`), serta `M5`/`S5`/`A5` bagian 1 (PR #14, #15, #16) sudah masuk `main` (20 file, 106/106 tes lulus)!** Lanjut Tahap 5 Bag. 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **Shilah** (proofread `src/desain/data/inggris.ts` + `riset.md` + screenshot live URL), **Malik** (deploy Vercel + env Neon + wiring `Masuk`/`Komunitas` + README), dan **Alghifary** (`rencana.ts` ↔ `api.me` + tombol Keluar + QA 3 browser & HP asli).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 5 (v2 Redesign + API) · **20 file, 96/96 tes lulus** · fokus: **`ID \| EN`**, deploy Vercel, wiring Neon/demo, QA · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 5 (v2 Redesign + **`ID \| EN` Penuh** + API) · **20 file, 106/106 tes lulus** · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (`M5` bag. 2)_ |
 | **Tech stack** | Vite · React · TypeScript · Three.js (Globe 3D) · Tailwind CSS · react-router-dom · Vercel Functions · Neon Postgres |
 | **Backend** | Opsional Vercel Serverless Functions + Neon Postgres (`api/**`, lihat `docs/11_BACKEND_DAN_API.md`) + fallback `localStorage` |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(v2 + `api/` di `main`, 96/96 tes)* | Desain v2 (`src/desain/Aplikasi.tsx`) & backend `api/` sudah diverifikasi lokal (96/96 tes, `typecheck` app+API, `build` lulus) dan masuk `main`. Memantau **`ID \| EN`** (Shilah), deploy Vercel + Neon (Malik), dan tombol Keluar + QA HP/browser (Alghifary). |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(v2 + `ID \| EN` + `api/` + `M5`/`S5`/`A5` bag. 1 di `main`, 106/106 tes)* | Desain v2 + dwibahasa penuh `ID \| EN` + PR #16 (`A5` bag. 1) sudah terverifikasi dan masuk `main`. Memantau proofread `inggris.ts`, deploy/Neon, tombol Keluar, dan QA HP asli sebelum tutup `H5`. |
 | **Malik Ibrahim** *(Fondasi & Explore)* | **`M5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2 — `src/main.tsx` kini jalankan `src/desain/Aplikasi.tsx`)* | `git pull origin main && npm install`, deploy ke Vercel (`vercel.json` sudah `/((?!api/).*)`), siapkan env `DATABASE_URL` Neon + sambungkan `Masuk`/`Komunitas` ke `src/api/client.ts` (cut-off 30 Des 12.00 WIB bila belum stabil), lalu update `README.md` (live URL + screenshot asli). |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2 — **PRIORITAS #1 WAJIB BRIEF**)* | `git pull origin main && npm install`, hidupkan tombol **`ID \| EN`** di `src/desain/komponen/Nav.tsx` dan seluruh halaman `src/desain/**` + tes bilingual, lengkapi `docs/proposal/riset.md`, dan ambil screenshot 375px/1280px dari live URL. |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🟡 SIAP DIKERJAKAN` *(pada v2 `src/desain/Aplikasi.tsx`)* | `git pull origin main && npm install`, sambungkan `src/desain/rencana.ts` ke `api.me`/`api.updateMe` + tambah tombol **Keluar** (`api.logout`), jalankan QA 3 browser × 3 ukuran + uji Globe 3D di HP asli, dan tulis `docs/TEST_REPORT.md`. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2 — proofread `inggris.ts`)* | `git pull origin main`, baca ulang & perbaiki terjemahan Inggris di `src/desain/data/inggris.ts` + `src/desain/bahasa.ts`, lengkapi wawancara nyata di `docs/proposal/riset.md`, dan ambil screenshot 375px/1280px (ID & EN) dari live URL. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #16; lanjut Bag. 2 pada v2)* | `git pull origin main && npm install`, sambungkan `src/desain/rencana.ts` ↔ `api.me`/`api.updateMe` + tombol **Keluar** (`api.logout`), jalankan ulang QA 3 browser & HP asli (Globe 3D + `ID \| EN` menu mobile), dan perbarui `docs/TEST_REPORT.md`. |
 
 ---
 

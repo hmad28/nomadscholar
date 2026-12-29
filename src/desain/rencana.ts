@@ -2,8 +2,11 @@ import { useSyncExternalStore } from 'react';
 import { DOKUMEN, KELAS, MAKS_FOKUS, NEGARA_FOKUS } from './data/fokus';
 import { LANGKAH } from './data/langkah';
 
+export type Bahasa = 'id' | 'en';
+
 /** Semua isian pengguna. Disimpan di browser ini saja, belum dikirim ke server. */
 export interface Rencana {
+  bahasa: Bahasa;
   akun: { nama: string; email: string; kelas: number } | null;
   masuk: boolean;
   fokus: string[];
@@ -24,6 +27,7 @@ export interface Rencana {
 export const KUNCI = 'nomadscholar_rencana_v1';
 
 export const KOSONG: Rencana = {
+  bahasa: 'id',
   akun: null,
   masuk: false,
   fokus: [],
@@ -64,6 +68,7 @@ export function periksa(x: unknown): Rencana {
     }
   }
   return {
+    bahasa: x.bahasa === 'en' ? 'en' : 'id',
     akun,
     masuk: x.masuk === true && akun !== null,
     fokus: daftarTeks(x.fokus)
@@ -137,18 +142,24 @@ export const jumlahSelesai = (r: Rencana): number => Object.keys(r.selesai).leng
 
 export const poin = (r: Rencana): number => LANGKAH.reduce((n, l) => n + (r.selesai[l.id] ? l.p : 0), 0);
 
-const BULAN = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+const BULAN: Record<Bahasa, string[]> = {
+  id: ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'],
+  en: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
+};
 
 /** Tanggal di stempel, contoh: 24 DES 26. */
-export function tanggalStempel(iso: string): string {
+export function tanggalStempel(iso: string, bahasa: Bahasa): string {
   const d = new Date(iso);
-  return `${d.getDate()} ${BULAN[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`;
+  return `${d.getDate()} ${BULAN[bahasa][d.getMonth()]} ${String(d.getFullYear()).slice(2)}`;
 }
 
-export function sudahLama(iso: string): { teks: string; jam: number } {
+export function sudahLama(
+  iso: string,
+  tr: (teks: string, isi?: Record<string, number>) => string,
+): { teks: string; jam: number } {
   const jam = Math.max(0, (Date.now() - Date.parse(iso)) / 3_600_000);
-  if (jam * 60 < 1) return { teks: 'baru saja', jam };
-  if (jam < 1) return { teks: `${Math.floor(jam * 60)} menit lalu`, jam };
-  if (jam < 24) return { teks: `${Math.floor(jam)} jam lalu`, jam };
-  return { teks: `${Math.floor(jam / 24)} hari lalu`, jam };
+  if (jam * 60 < 1) return { teks: tr('baru saja'), jam };
+  if (jam < 1) return { teks: tr('{n} menit lalu', { n: Math.floor(jam * 60) }), jam };
+  if (jam < 24) return { teks: tr('{n} jam lalu', { n: Math.floor(jam) }), jam };
+  return { teks: tr('{n} hari lalu', { n: Math.floor(jam / 24) }), jam };
 }

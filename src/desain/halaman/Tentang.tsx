@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { useBahasa } from '../bahasa';
 import { JUDUL, LEBAR } from '../komponen/gayaTulisan';
 import { Halaman } from '../komponen/Halaman';
 
@@ -35,16 +36,19 @@ const TIM = [
 ];
 
 export function Tentang() {
+  const { tr, trs } = useBahasa();
   return (
     <Halaman
-      judul="Tentang kami"
-      ket="Young Explorers Network membantu pelajar Indonesia menyiapkan kuliah di luar negeri, dari memilih negara sampai naik pesawat."
+      judul={tr('Tentang kami')}
+      ket={tr(
+        'Young Explorers Network membantu pelajar Indonesia menyiapkan kuliah di luar negeri, dari memilih negara sampai naik pesawat.',
+      )}
     >
       <section>
         <div style={LEBAR}>
-          <h2 style={H2}>Masalah yang mau kami bantu</h2>
+          <h2 style={H2}>{tr('Masalah yang mau kami bantu')}</h2>
           <div style={KISI}>
-            {MASALAH.map(([judul, isi]) => (
+            {trs(MASALAH).map(([judul, isi]) => (
               <div key={judul} className="lift" style={KOLOM}>
                 <h3 style={{ ...JUDUL, fontSize: '25px', lineHeight: 1.2 }}>{judul}</h3>
                 <p style={{ margin: '10px 0 0', color: '#553447' }}>{isi}</p>
@@ -55,9 +59,9 @@ export function Tentang() {
       </section>
       <section style={{ background: '#E9DEFF' }}>
         <div style={LEBAR}>
-          <h2 style={H2}>Yang bisa kamu lakukan di sini</h2>
+          <h2 style={H2}>{tr('Yang bisa kamu lakukan di sini')}</h2>
           <ul style={{ margin: '28px 0 0', padding: 0, listStyle: 'none' }}>
-            {FITUR.map(([judul, isi, ke, nama]) => (
+            {trs(FITUR).map(([judul, isi, ke, nama]) => (
               <li
                 key={ke}
                 className="row"
@@ -82,7 +86,7 @@ export function Tentang() {
                     color: '#43209F',
                   }}
                 >
-                  Buka {nama}
+                  {tr('Buka {halaman}', { halaman: nama })}
                 </Link>
               </li>
             ))}
@@ -91,18 +95,19 @@ export function Tentang() {
       </section>
       <section>
         <div style={LEBAR}>
-          <h2 style={H2}>Datamu disimpan di mana?</h2>
+          <h2 style={H2}>{tr('Datamu disimpan di mana?')}</h2>
           <p style={{ maxWidth: '720px', margin: '14px 0 0', fontSize: '18px' }}>
-            Di browser yang kamu pakai. Ini masih versi demo, jadi akun, centang, dan tulisanmu di komunitas belum
-            dikirim ke server dan cuma kelihatan di perangkatmu. Kata sandi yang kamu ketik tidak disimpan.
+            {tr(
+              'Di browser yang kamu pakai. Ini masih versi demo, jadi akun, centang, dan tulisanmu di komunitas belum dikirim ke server dan cuma kelihatan di perangkatmu. Kata sandi yang kamu ketik tidak disimpan.',
+            )}
           </p>
         </div>
       </section>
       <section style={{ background: '#C8F7E9' }}>
         <div style={LEBAR}>
-          <h2 style={H2}>Yang bikin NomadScholar</h2>
+          <h2 style={H2}>{tr('Yang bikin NomadScholar')}</h2>
           <div style={{ ...KISI, gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))' }}>
-            {TIM.map(([nama, peran]) => (
+            {trs(TIM).map(([nama, peran]) => (
               <div key={nama} style={KOLOM}>
                 <b style={{ fontSize: '20px' }}>{nama}</b>
                 <p style={{ margin: '4px 0 0', color: '#0A4A3B' }}>{peran}</p>

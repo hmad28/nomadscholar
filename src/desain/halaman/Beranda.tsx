@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BingkaiGlobe, Globe } from '../globe/mesin.js';
 import { Nav } from '../komponen/Nav';
+import { useBahasa } from '../bahasa';
 
 const TUJUAN = [
   {
@@ -55,6 +56,7 @@ function geser(el: HTMLElement | null, x: number, y: number, on: boolean, tap: b
 }
 
 export function Beranda() {
+  const { tr, trs } = useBahasa();
   const [sel, setSel] = useState('JP');
   const [i, setI] = useState(0);
   const [solid, setSolid] = useState(false);
@@ -171,7 +173,7 @@ export function Beranda() {
     sc.scrollTo({ top: n * 1.6 * sc.clientHeight + 2, behavior: tenang ? 'auto' : 'smooth' });
   };
 
-  const urut = urutkan(sel);
+  const urut = trs(urutkan(sel));
   const v = {
     cvRef,
     scRef,
@@ -182,13 +184,13 @@ export function Beranda() {
     lAlt,
     waiting: no3d && i === 0,
     destName: urut[0].name,
-    altLabel: `atau ${urut[1].name}?`,
+    altLabel: tr('atau {negara}?', { negara: urut[1].name }),
     pickAlt: () => pilih(urut[1].c),
-    goLabel: `Terbang ke ${urut[0].name}`,
+    goLabel: tr('Terbang ke {negara}', { negara: urut[0].name }),
     start: () => ke(1),
     atas: !solid,
     picks: TUJUAN.map((x) => ({
-      name: x.name,
+      name: tr(x.name),
       on: x.c === sel,
       bg: x.c === sel ? '#FFFFFF' : 'transparent',
       fg: x.c === sel ? '#2A0B20' : '#FFFFFF',
@@ -239,13 +241,13 @@ export function Beranda() {
       <canvas
         ref={v.cvRef}
         role="img"
-        aria-label="Tiga Bumi 3D keluar dari portal: bumi kamu di Indonesia, bumi tujuan, dan bumi alternatif"
+        aria-label={tr('Tiga Bumi 3D keluar dari portal: bumi kamu di Indonesia, bumi tujuan, dan bumi alternatif')}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }}
       />
       <div
         ref={v.scRef}
         tabIndex={0}
-        aria-label="Isi halaman beranda"
+        aria-label={tr('Isi halaman beranda')}
         style={{
           position: 'absolute',
           inset: 0,
@@ -286,14 +288,14 @@ export function Beranda() {
               }}
             >
               <span className="t1">
-                Kuliah di
+                {tr('Kuliah di')}
                 <br />
-                luar negeri,
+                {tr('luar negeri,')}
               </span>
               <span className="t2" style={{ alignSelf: 'flex-end', width: 'min(600px, 100%)' }}>
-                mulai
+                {tr('mulai')}
                 <br />
-                dari sini.
+                {tr('dari sini.')}
               </span>
             </h1>
             <div
@@ -307,12 +309,12 @@ export function Beranda() {
               }}
             >
               <p style={{ margin: 0, fontSize: '18px', lineHeight: '1.45', color: '#F7E4EE' }}>
-                Cari beasiswa, cek biaya hidup, dan ikuti checklist persiapannya. Buat lulusan SMA, SMK, dan MA.
+                {tr('Cari beasiswa, cek biaya hidup, dan ikuti checklist persiapannya. Buat lulusan SMA, SMK, dan MA.')}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                 <div
                   role="group"
-                  aria-label="Pilih bumi tujuan"
+                  aria-label={tr('Pilih bumi tujuan')}
                   style={{
                     display: 'flex',
                     border: '1.5px solid #A97E99',
@@ -418,15 +420,15 @@ export function Beranda() {
                     style={{ margin: 0, display: 'flex', flexDirection: 'column', fontSize: '17px', lineHeight: '1.4' }}
                   >
                     <div style={{ padding: '11px 0', borderTop: '1px solid #E3CDDB' }}>
-                      <dt style={{ fontSize: '15px', color: '#6B4A60' }}>Siapa yang bisa daftar?</dt>
+                      <dt style={{ fontSize: '15px', color: '#6B4A60' }}>{tr('Siapa yang bisa daftar?')}</dt>
                       <dd style={{ margin: '1px 0 0', fontWeight: 600 }}>{s.who}</dd>
                     </div>
                     <div style={{ padding: '11px 0', borderTop: '1px solid #E3CDDB' }}>
-                      <dt style={{ fontSize: '15px', color: '#6B4A60' }}>Kuliahnya bayar?</dt>
+                      <dt style={{ fontSize: '15px', color: '#6B4A60' }}>{tr('Kuliahnya bayar?')}</dt>
                       <dd style={{ margin: '1px 0 0', fontWeight: 600 }}>{s.fee}</dd>
                     </div>
                     <div style={{ padding: '11px 0', borderTop: '1px solid #E3CDDB' }}>
-                      <dt style={{ fontSize: '15px', color: '#6B4A60' }}>Dapat uang saku?</dt>
+                      <dt style={{ fontSize: '15px', color: '#6B4A60' }}>{tr('Dapat uang saku?')}</dt>
                       <dd style={{ margin: '1px 0 0', fontWeight: 600 }}>{s.pocket}</dd>
                     </div>
                   </dl>
@@ -445,7 +447,9 @@ export function Beranda() {
                       textDecoration: 'none',
                     }}
                   >
-                    <span>Buka panduan {s.name}</span>
+                    <span>
+                      {tr('Buka panduan')} {s.name}
+                    </span>
                   </Link>
                 </div>
               </div>
@@ -482,10 +486,10 @@ export function Beranda() {
                 lineHeight: '1.05',
               }}
             >
-              Sudah kepikiran satu negara?
+              {tr('Sudah kepikiran satu negara?')}
             </h2>
             <p style={{ margin: 0, maxWidth: '440px', fontSize: '19px', color: '#F7E4EE' }}>
-              Lanjut ke persiapannya. Kamu tinggal ikuti urutannya dan centang yang sudah beres.
+              {tr('Lanjut ke persiapannya. Kamu tinggal ikuti urutannya dan centang yang sudah beres.')}
             </p>
             <Link
               className="btn cta"
@@ -502,7 +506,7 @@ export function Beranda() {
                 textDecoration: 'none',
               }}
             >
-              Mulai checklist
+              {tr('Mulai checklist')}
             </Link>
           </div>
         </section>
@@ -531,10 +535,10 @@ export function Beranda() {
                     color: '#2A0B20',
                   }}
                 >
-                  Ada apa saja di sini?
+                  {tr('Ada apa saja di sini?')}
                 </h2>
                 <p style={{ margin: '12px 0 0', fontSize: '19px', lineHeight: '1.5', color: '#553447' }}>
-                  Panduannya dipisah per topik, jadi kamu bisa langsung buka yang kamu butuh.
+                  {tr('Panduannya dipisah per topik, jadi kamu bisa langsung buka yang kamu butuh.')}
                 </p>
               </div>
               <div
@@ -564,10 +568,10 @@ export function Beranda() {
                       lineHeight: '1.15',
                     }}
                   >
-                    Beasiswa
+                    {tr('Beasiswa')}
                   </h3>
                   <p style={{ margin: 0, color: '#553447' }}>
-                    Apa saja yang ditanggung, dan siapa yang boleh daftar. Contoh dari Jepang:
+                    {tr('Apa saja yang ditanggung, dan siapa yang boleh daftar. Contoh dari Jepang:')}
                   </p>
                   <div style={{ flex: 1, fontSize: '16px', lineHeight: '1.45' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
@@ -586,7 +590,7 @@ export function Beranda() {
                         >
                           <path d="M2.5 8.5l3.5 3.5 7.5-8" />
                         </svg>
-                        <span>Biaya kuliah gratis</span>
+                        <span>{tr('Biaya kuliah gratis')}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '9px' }}>
                         <svg
@@ -603,7 +607,7 @@ export function Beranda() {
                         >
                           <path d="M2.5 8.5l3.5 3.5 7.5-8" />
                         </svg>
-                        <span>Uang saku tiap bulan</span>
+                        <span>{tr('Uang saku tiap bulan')}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '9px' }}>
                         <svg
@@ -620,7 +624,7 @@ export function Beranda() {
                         >
                           <path d="M2.5 8.5l3.5 3.5 7.5-8" />
                         </svg>
-                        <span>Tiket pergi dan pulang</span>
+                        <span>{tr('Tiket pergi dan pulang')}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '9px' }}>
                         <svg
@@ -637,7 +641,7 @@ export function Beranda() {
                         >
                           <path d="M2.5 8.5l3.5 3.5 7.5-8" />
                         </svg>
-                        <span>1 tahun sekolah bahasa</span>
+                        <span>{tr('1 tahun sekolah bahasa')}</span>
                       </div>
                     </div>
                   </div>
@@ -651,7 +655,7 @@ export function Beranda() {
                       fontWeight: 700,
                     }}
                   >
-                    Lihat beasiswa
+                    {tr('Lihat beasiswa')}
                   </Link>
                 </div>
                 <div
@@ -674,17 +678,17 @@ export function Beranda() {
                       lineHeight: '1.15',
                     }}
                   >
-                    Kampus
+                    {tr('Kampus')}
                   </h3>
                   <p style={{ margin: 0, color: '#553447' }}>
-                    Foto dan daftar kampus yang bisa kamu pilih di tiap negara. Contoh dari Jepang:
+                    {tr('Foto dan daftar kampus yang bisa kamu pilih di tiap negara. Contoh dari Jepang:')}
                   </p>
                   <div style={{ flex: 1, fontSize: '16px', lineHeight: '1.45' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 10px' }}>
                       <div>
                         <div
                           role="img"
-                          aria-label="Foto Univ. Tokyo"
+                          aria-label={tr('Foto Univ. Tokyo')}
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
@@ -693,12 +697,12 @@ export function Beranda() {
                             backgroundPosition: '0% 0%',
                           }}
                         />
-                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>Univ. Tokyo</div>
+                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>{tr('Univ. Tokyo')}</div>
                       </div>
                       <div>
                         <div
                           role="img"
-                          aria-label="Foto Univ. Kyoto"
+                          aria-label={tr('Foto Univ. Kyoto')}
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
@@ -707,12 +711,12 @@ export function Beranda() {
                             backgroundPosition: '25% 0%',
                           }}
                         />
-                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>Univ. Kyoto</div>
+                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>{tr('Univ. Kyoto')}</div>
                       </div>
                       <div>
                         <div
                           role="img"
-                          aria-label="Foto Univ. Osaka"
+                          aria-label={tr('Foto Univ. Osaka')}
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
@@ -721,12 +725,12 @@ export function Beranda() {
                             backgroundPosition: '75% 0%',
                           }}
                         />
-                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>Univ. Osaka</div>
+                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>{tr('Univ. Osaka')}</div>
                       </div>
                       <div>
                         <div
                           role="img"
-                          aria-label="Foto Univ. Tohoku"
+                          aria-label={tr('Foto Univ. Tohoku')}
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
@@ -735,12 +739,13 @@ export function Beranda() {
                             backgroundPosition: '100% 0%',
                           }}
                         />
-                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>Univ. Tohoku</div>
+                        <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>{tr('Univ. Tohoku')}</div>
                       </div>
                     </div>
                     <p style={{ margin: '10px 0 0', fontSize: '13px', lineHeight: '1.45', color: '#6B4A60' }}>
-                      Foto: Kakidai, CC BY-SA 4.0; Soraie8288, CC BY-SA 4.0; ignis, CC BY-SA 3.0; 掬茶, CC BY-SA 4.0.
-                      Lewat Wikimedia Commons.
+                      {tr(
+                        'Foto: Kakidai, CC BY-SA 4.0; Soraie8288, CC BY-SA 4.0; ignis, CC BY-SA 3.0; 掬茶, CC BY-SA 4.0. Lewat Wikimedia Commons.',
+                      )}
                     </p>
                   </div>
                   <Link
@@ -753,7 +758,7 @@ export function Beranda() {
                       fontWeight: 700,
                     }}
                   >
-                    Lihat kampus
+                    {tr('Lihat kampus')}
                   </Link>
                 </div>
                 <div
@@ -776,17 +781,17 @@ export function Beranda() {
                       lineHeight: '1.15',
                     }}
                   >
-                    Biaya hidup
+                    {tr('Biaya hidup')}
                   </h3>
                   <p style={{ margin: 0, color: '#553447' }}>
-                    Perkiraan uang yang kamu keluarkan tiap bulan di sana. Contoh di Tokyo:
+                    {tr('Perkiraan uang yang kamu keluarkan tiap bulan di sana. Contoh di Tokyo:')}
                   </p>
                   <div style={{ flex: 1, fontSize: '16px', lineHeight: '1.45' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
-                          <span>Sewa kamar</span>
-                          <b>Rp6,5 juta</b>
+                          <span>{tr('Sewa kamar')}</span>
+                          <b>{tr('Rp6,5 juta')}</b>
                         </div>
                         <div
                           className="bar"
@@ -801,8 +806,8 @@ export function Beranda() {
                       </div>
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
-                          <span>Makan</span>
-                          <b>Rp4,2 juta</b>
+                          <span>{tr('Makan')}</span>
+                          <b>{tr('Rp4,2 juta')}</b>
                         </div>
                         <div
                           className="bar"
@@ -817,8 +822,8 @@ export function Beranda() {
                       </div>
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
-                          <span>Transport</span>
-                          <b>Rp0,7 juta</b>
+                          <span>{tr('Transport')}</span>
+                          <b>{tr('Rp0,7 juta')}</b>
                         </div>
                         <div
                           className="bar"
@@ -843,7 +848,7 @@ export function Beranda() {
                       fontWeight: 700,
                     }}
                   >
-                    Hitung biaya hidup
+                    {tr('Hitung biaya hidup')}
                   </Link>
                 </div>
                 <div
@@ -866,10 +871,10 @@ export function Beranda() {
                       lineHeight: '1.15',
                     }}
                   >
-                    Checklist
+                    {tr('Checklist')}
                   </h3>
                   <p style={{ margin: 0, color: '#553447' }}>
-                    16 hal yang perlu kamu siapkan, urut dari sekarang sampai berangkat.
+                    {tr('16 hal yang perlu kamu siapkan, urut dari sekarang sampai berangkat.')}
                   </p>
                   <div style={{ flex: 1, fontSize: '16px', lineHeight: '1.45' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
@@ -900,7 +905,7 @@ export function Beranda() {
                             <path d="M2.5 8.5l3.5 3.5 7.5-8" />
                           </svg>
                         </span>
-                        <span>Pilih 2 negara tujuan</span>
+                        <span>{tr('Pilih 2 negara tujuan')}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                         <span
@@ -929,7 +934,7 @@ export function Beranda() {
                             <path d="M2.5 8.5l3.5 3.5 7.5-8" />
                           </svg>
                         </span>
-                        <span>Cek syarat umur dan nilai</span>
+                        <span>{tr('Cek syarat umur dan nilai')}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                         <span
@@ -945,7 +950,7 @@ export function Beranda() {
                             border: '2px solid #8F6A82',
                           }}
                         />
-                        <span>Bikin paspor</span>
+                        <span>{tr('Bikin paspor')}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                         <span
@@ -961,7 +966,7 @@ export function Beranda() {
                             border: '2px solid #8F6A82',
                           }}
                         />
-                        <span>Tulis esai motivasi</span>
+                        <span>{tr('Tulis esai motivasi')}</span>
                       </div>
                     </div>
                   </div>
@@ -975,7 +980,7 @@ export function Beranda() {
                       fontWeight: 700,
                     }}
                   >
-                    Buka checklist
+                    {tr('Buka checklist')}
                   </Link>
                 </div>
               </div>
@@ -1006,10 +1011,10 @@ export function Beranda() {
                       color: '#2A0B20',
                     }}
                   >
-                    Pendaftaran yang sudah dekat
+                    {tr('Pendaftaran yang sudah dekat')}
                   </h2>
                   <p style={{ margin: '12px 0 0', fontSize: '19px', lineHeight: '1.5', color: '#0A4A3B' }}>
-                    Diurutkan dari yang paling cepat tutup. Cek lagi situs resminya sebelum daftar.
+                    {tr('Diurutkan dari yang paling cepat tutup. Cek lagi situs resminya sebelum daftar.')}
                   </p>
                 </div>
               </div>
@@ -1027,11 +1032,11 @@ export function Beranda() {
                 >
                   <img className="fl" src="/gambar/bendera/hu.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
-                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>15 Januari 2027</b>
+                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('15 Januari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
-                      <b style={{ fontSize: '19px' }}>Hungaria</b>
+                      <b style={{ fontSize: '19px' }}>{tr('Hungaria')}</b>
                       <br />
-                      Batas dari Kemdiktisaintek. Situs resminya memperpanjang sampai 1 Februari.
+                      {tr('Batas dari Kemdiktisaintek. Situs resminya memperpanjang sampai 1 Februari.')}
                     </div>
                   </div>
                 </li>
@@ -1048,11 +1053,11 @@ export function Beranda() {
                 >
                   <img className="fl" src="/gambar/bendera/fi.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
-                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>22 Januari 2027</b>
+                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('22 Januari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
-                      <b style={{ fontSize: '19px' }}>Finlandia</b>
+                      <b style={{ fontSize: '19px' }}>{tr('Finlandia')}</b>
                       <br />
-                      S1 Aalto University, dibuka mulai 7 Januari.
+                      {tr('S1 Aalto University, dibuka mulai 7 Januari.')}
                     </div>
                   </div>
                 </li>
@@ -1069,11 +1074,11 @@ export function Beranda() {
                 >
                   <img className="fl" src="/gambar/bendera/cn.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
-                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>14 Februari 2027</b>
+                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('14 Februari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
-                      <b style={{ fontSize: '19px' }}>China</b>
+                      <b style={{ fontSize: '19px' }}>{tr('China')}</b>
                       <br />
-                      Butuh nilai CSCA dan surat pra-penerimaan.
+                      {tr('Butuh nilai CSCA dan surat pra-penerimaan.')}
                     </div>
                   </div>
                 </li>
@@ -1090,11 +1095,11 @@ export function Beranda() {
                 >
                   <img className="fl" src="/gambar/bendera/bn.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
-                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>15 Februari 2027</b>
+                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('15 Februari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
-                      <b style={{ fontSize: '19px' }}>Brunei</b>
+                      <b style={{ fontSize: '19px' }}>{tr('Brunei')}</b>
                       <br />
-                      Diploma dan S1, umur 18 sampai 25.
+                      {tr('Diploma dan S1, umur 18 sampai 25.')}
                     </div>
                   </div>
                 </li>
@@ -1111,11 +1116,11 @@ export function Beranda() {
                 >
                   <img className="fl" src="/gambar/bendera/tr.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
-                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>20 Februari 2027</b>
+                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('20 Februari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
-                      <b style={{ fontSize: '19px' }}>Turki</b>
+                      <b style={{ fontSize: '19px' }}>{tr('Turki')}</b>
                       <br />
-                      Biasanya dibuka 10 Januari. Tunggu tanggal resminya.
+                      {tr('Biasanya dibuka 10 Januari. Tunggu tanggal resminya.')}
                     </div>
                   </div>
                 </li>
@@ -1132,11 +1137,11 @@ export function Beranda() {
                 >
                   <img className="fl" src="/gambar/bendera/tw.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
-                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>15 Maret 2027</b>
+                    <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('15 Maret 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
-                      <b style={{ fontSize: '19px' }}>Taiwan</b>
+                      <b style={{ fontSize: '19px' }}>{tr('Taiwan')}</b>
                       <br />
-                      Untuk TaiwanICDF.
+                      {tr('Untuk TaiwanICDF.')}
                     </div>
                   </div>
                 </li>
@@ -1167,10 +1172,10 @@ export function Beranda() {
                     color: '#2A0B20',
                   }}
                 >
-                  Persiapannya, urut dari sekarang
+                  {tr('Persiapannya, urut dari sekarang')}
                 </h2>
                 <p style={{ margin: '12px 0 0', fontSize: '19px', lineHeight: '1.5', color: '#2A0B20' }}>
-                  Lima tahap dari pilih negara sampai naik pesawat. Kerjakan satu per satu.
+                  {tr('Lima tahap dari pilih negara sampai naik pesawat. Kerjakan satu per satu.')}
                 </p>
               </div>
               <ol style={{ margin: 0, padding: 0, listStyle: 'none', borderBottom: '1.5px solid #9C7FD6' }}>
@@ -1200,12 +1205,12 @@ export function Beranda() {
                       1
                     </span>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>Kenali pilihanmu</h3>
-                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>Mulai sekarang</p>
+                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>{tr('Kenali pilihanmu')}</h3>
+                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>{tr('Mulai sekarang')}</p>
                     </div>
                   </div>
                   <p style={{ margin: 0, alignSelf: 'center' }}>
-                    Pilih 2 negara tujuan, cek syarat umur dan nilai, bicarakan dengan orang tua.
+                    {tr('Pilih 2 negara tujuan, cek syarat umur dan nilai, bicarakan dengan orang tua.')}
                   </p>
                 </li>
                 <li
@@ -1234,12 +1239,12 @@ export function Beranda() {
                       2
                     </span>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>Siapkan kemampuan</h3>
-                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>Kelas 10 sampai 12</p>
+                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>{tr('Siapkan kemampuan')}</h3>
+                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>{tr('Kelas 10 sampai 12')}</p>
                     </div>
                   </div>
                   <p style={{ margin: 0, alignSelf: 'center' }}>
-                    Ukur kemampuan bahasa Inggrismu, belajar dasar bahasa negara tujuan, jaga nilai rapor.
+                    {tr('Ukur kemampuan bahasa Inggrismu, belajar dasar bahasa negara tujuan, jaga nilai rapor.')}
                   </p>
                 </li>
                 <li
@@ -1268,13 +1273,16 @@ export function Beranda() {
                       3
                     </span>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>Kumpulkan dokumen</h3>
-                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>6 bulan sebelum daftar</p>
+                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>{tr('Kumpulkan dokumen')}</h3>
+                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>
+                        {tr('6 bulan sebelum daftar')}
+                      </p>
                     </div>
                   </div>
                   <p style={{ margin: 0, alignSelf: 'center' }}>
-                    Bikin paspor, legalisir dan terjemahkan ijazah, tulis CV satu halaman, tulis esai motivasi, minta
-                    surat rekomendasi guru.
+                    {tr(
+                      'Bikin paspor, legalisir dan terjemahkan ijazah, tulis CV satu halaman, tulis esai motivasi, minta surat rekomendasi guru.',
+                    )}
                   </p>
                 </li>
                 <li
@@ -1303,11 +1311,13 @@ export function Beranda() {
                       4
                     </span>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>Daftar</h3>
-                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>Saat pendaftaran dibuka</p>
+                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>{tr('Daftar')}</h3>
+                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>
+                        {tr('Saat pendaftaran dibuka')}
+                      </p>
                     </div>
                   </div>
-                  <p style={{ margin: 0, alignSelf: 'center' }}>Isi formulir pendaftaran, latihan wawancara.</p>
+                  <p style={{ margin: 0, alignSelf: 'center' }}>{tr('Isi formulir pendaftaran, latihan wawancara.')}</p>
                 </li>
                 <li
                   className="row"
@@ -1335,12 +1345,12 @@ export function Beranda() {
                       5
                     </span>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>Siap berangkat</h3>
-                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>Setelah diterima</p>
+                      <h3 style={{ margin: 0, fontSize: '23px', lineHeight: '1.25' }}>{tr('Siap berangkat')}</h3>
+                      <p style={{ margin: '2px 0 0', color: '#43209F', fontWeight: 600 }}>{tr('Setelah diterima')}</p>
                     </div>
                   </div>
                   <p style={{ margin: 0, alignSelf: 'center' }}>
-                    Urus visa pelajar, siapkan uang bulan pertama, kenali aturan dan budaya setempat.
+                    {tr('Urus visa pelajar, siapkan uang bulan pertama, kenali aturan dan budaya setempat.')}
                   </p>
                 </li>
               </ol>
@@ -1360,7 +1370,7 @@ export function Beranda() {
                   textDecoration: 'none',
                 }}
               >
-                Mulai checklist
+                {tr('Mulai checklist')}
               </Link>
             </div>
           </section>
@@ -1388,10 +1398,10 @@ export function Beranda() {
                     color: '#FFFFFF',
                   }}
                 >
-                  Pilih negara tujuanmu
+                  {tr('Pilih negara tujuanmu')}
                 </h2>
                 <p style={{ margin: '12px 0 0', fontSize: '19px', lineHeight: '1.5', color: '#EBD3E1' }}>
-                  Tiga belas negara bisa dikejar langsung dari SMA, SMK, atau MA.
+                  {tr('Tiga belas negara bisa dikejar langsung dari SMA, SMK, atau MA.')}
                 </p>
               </div>
               <div
@@ -1419,8 +1429,8 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Jepang</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Beasiswa MEXT</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Jepang')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>{tr('Beasiswa MEXT')}</span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1440,8 +1450,8 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Korea Selatan</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Beasiswa GKS</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Korea Selatan')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>{tr('Beasiswa GKS')}</span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1461,8 +1471,8 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>China</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Beasiswa CSC</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('China')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>{tr('Beasiswa CSC')}</span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1482,8 +1492,10 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Turki</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Türkiye Bursları</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Turki')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
+                    {tr('Türkiye Bursları')}
+                  </span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1503,8 +1515,10 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Hungaria</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Stipendium Hungaricum</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Hungaria')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
+                    {tr('Stipendium Hungaricum')}
+                  </span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1524,8 +1538,8 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Brunei</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Beasiswa BDGS</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Brunei')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>{tr('Beasiswa BDGS')}</span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1545,8 +1559,8 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Arab Saudi</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Study in Saudi</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Arab Saudi')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>{tr('Study in Saudi')}</span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1566,9 +1580,9 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Jerman</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Jerman')}</span>
                   <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
-                    Kuliah tanpa UKT atau Ausbildung
+                    {tr('Kuliah tanpa UKT atau Ausbildung')}
                   </span>
                 </Link>
                 <Link
@@ -1589,8 +1603,10 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Rusia</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Kuota Pemerintah Rusia</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Rusia')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
+                    {tr('Kuota Pemerintah Rusia')}
+                  </span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1610,8 +1626,10 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Kanada</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Lester B. Pearson</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Kanada')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
+                    {tr('Lester B. Pearson')}
+                  </span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1631,8 +1649,10 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Taiwan</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Taiwan Scholarship</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Taiwan')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
+                    {tr('Taiwan Scholarship')}
+                  </span>
                 </Link>
                 <Link
                   className="kartu"
@@ -1652,9 +1672,9 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Finlandia</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Finlandia')}</span>
                   <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
-                    Beasiswa kampus Finlandia
+                    {tr('Beasiswa kampus Finlandia')}
                   </span>
                 </Link>
                 <Link
@@ -1675,8 +1695,8 @@ export function Beranda() {
                     alt=""
                     style={{ width: '84px', marginBottom: '14px' }}
                   />
-                  <span style={{ fontWeight: 700, fontSize: '19px' }}>Belanda</span>
-                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>NL Scholarship</span>
+                  <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Belanda')}</span>
+                  <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>{tr('NL Scholarship')}</span>
                 </Link>
               </div>
               <div
@@ -1690,9 +1710,9 @@ export function Beranda() {
                 }}
               >
                 <p style={{ flex: '1 1 280px', margin: 0, fontSize: '19px' }}>
-                  <b>Buat nanti, setelah lulus S1.</b>
+                  <b>{tr('Buat nanti, setelah lulus S1.')}</b>
                   <br />
-                  <span style={{ color: '#EBD3E1' }}>Beasiswa penuh di empat negara ini untuk S2 ke atas.</span>
+                  <span style={{ color: '#EBD3E1' }}>{tr('Beasiswa penuh di empat negara ini untuk S2 ke atas.')}</span>
                 </p>
                 <div
                   style={{
@@ -1720,8 +1740,10 @@ export function Beranda() {
                       alt=""
                       style={{ width: '84px', marginBottom: '14px' }}
                     />
-                    <span style={{ fontWeight: 700, fontSize: '19px' }}>Australia</span>
-                    <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Australia Awards</span>
+                    <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Australia')}</span>
+                    <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
+                      {tr('Australia Awards')}
+                    </span>
                   </Link>
                   <Link
                     className="kartu"
@@ -1741,9 +1763,9 @@ export function Beranda() {
                       alt=""
                       style={{ width: '84px', marginBottom: '14px' }}
                     />
-                    <span style={{ fontWeight: 700, fontSize: '19px' }}>Norwegia</span>
+                    <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Norwegia')}</span>
                     <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
-                      Erasmus Mundus dan beasiswa kampus
+                      {tr('Erasmus Mundus dan beasiswa kampus')}
                     </span>
                   </Link>
                   <Link
@@ -1764,9 +1786,9 @@ export function Beranda() {
                       alt=""
                       style={{ width: '84px', marginBottom: '14px' }}
                     />
-                    <span style={{ fontWeight: 700, fontSize: '19px' }}>Swiss</span>
+                    <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Swiss')}</span>
                     <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
-                      Beasiswa ETH, EPFL, dan pemerintah Swiss
+                      {tr('Beasiswa ETH, EPFL, dan pemerintah Swiss')}
                     </span>
                   </Link>
                   <Link
@@ -1787,8 +1809,10 @@ export function Beranda() {
                       alt=""
                       style={{ width: '84px', marginBottom: '14px' }}
                     />
-                    <span style={{ fontWeight: 700, fontSize: '19px' }}>Kolombia</span>
-                    <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>Beca Colombia</span>
+                    <span style={{ fontWeight: 700, fontSize: '19px' }}>{tr('Kolombia')}</span>
+                    <span style={{ fontSize: '15px', lineHeight: '1.35', color: '#EBD3E1' }}>
+                      {tr('Beca Colombia')}
+                    </span>
                   </Link>
                 </div>
               </div>
@@ -1819,10 +1843,10 @@ export function Beranda() {
                       color: '#2A0B20',
                     }}
                   >
-                    Yang sering ditanyain
+                    {tr('Yang sering ditanyain')}
                   </h2>
                   <p style={{ margin: '12px 0 0', fontSize: '19px', lineHeight: '1.5', color: '#553447' }}>
-                    Belum ketemu jawabannya? Buka utas di komunitas.
+                    {tr('Belum ketemu jawabannya? Buka utas di komunitas.')}
                   </p>
                 </div>
               </div>
@@ -1837,11 +1861,12 @@ export function Beranda() {
                       cursor: 'pointer',
                     }}
                   >
-                    Uang saku itu uang yang harus aku bayar?
+                    {tr('Uang saku itu uang yang harus aku bayar?')}
                   </summary>
                   <p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '18px', color: '#553447' }}>
-                    Bukan. Uang saku itu uang dari beasiswa yang dikasih ke kamu tiap bulan buat makan, transport, dan
-                    kebutuhan harian. Yang kamu keluarkan namanya biaya hidup, dan itu ada di tab sendiri.
+                    {tr(
+                      'Bukan. Uang saku itu uang dari beasiswa yang dikasih ke kamu tiap bulan buat makan, transport, dan kebutuhan harian. Yang kamu keluarkan namanya biaya hidup, dan itu ada di tab sendiri.',
+                    )}
                   </p>
                 </details>
                 <details style={{ borderTop: '1.5px solid #E3CDDB' }}>
@@ -1854,11 +1879,12 @@ export function Beranda() {
                       cursor: 'pointer',
                     }}
                   >
-                    Aku masih kelas 10, kecepatan nggak?
+                    {tr('Aku masih kelas 10, kecepatan nggak?')}
                   </summary>
                   <p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '18px', color: '#553447' }}>
-                    Justru pas. Nilai rapor dari semester 1 sudah dihitung di beberapa beasiswa, dan belajar bahasa
-                    butuh waktu lama.
+                    {tr(
+                      'Justru pas. Nilai rapor dari semester 1 sudah dihitung di beberapa beasiswa, dan belajar bahasa butuh waktu lama.',
+                    )}
                   </p>
                 </details>
                 <details style={{ borderTop: '1.5px solid #E3CDDB' }}>
@@ -1871,10 +1897,12 @@ export function Beranda() {
                       cursor: 'pointer',
                     }}
                   >
-                    Mulainya dari mana?
+                    {tr('Mulainya dari mana?')}
                   </summary>
                   <p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '18px', color: '#553447' }}>
-                    Pilih dua negara dulu, lalu cek tab Syarat. Setelah itu tinggal ikuti checklist dari atas ke bawah.
+                    {tr(
+                      'Pilih dua negara dulu, lalu cek tab Syarat. Setelah itu tinggal ikuti checklist dari atas ke bawah.',
+                    )}
                   </p>
                 </details>
                 <details style={{ borderTop: '1.5px solid #E3CDDB' }}>
@@ -1887,11 +1915,12 @@ export function Beranda() {
                       cursor: 'pointer',
                     }}
                   >
-                    Harus bikin akun?
+                    {tr('Harus bikin akun?')}
                   </summary>
                   <p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '18px', color: '#553447' }}>
-                    Nggak wajib. Semua panduan bisa dibaca tanpa akun. Akun dipakai buat menyimpan negara fokus,
-                    mencentang dokumen, dan ikut ngobrol di komunitas.
+                    {tr(
+                      'Nggak wajib. Semua panduan bisa dibaca tanpa akun. Akun dipakai buat menyimpan negara fokus, mencentang dokumen, dan ikut ngobrol di komunitas.',
+                    )}
                   </p>
                 </details>
                 <details style={{ borderTop: '1.5px solid #E3CDDB' }}>
@@ -1904,11 +1933,12 @@ export function Beranda() {
                       cursor: 'pointer',
                     }}
                   >
-                    Datanya dari mana?
+                    {tr('Datanya dari mana?')}
                   </summary>
                   <p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '18px', color: '#553447' }}>
-                    Dari situs resmi pemberi beasiswa, kedutaan, dan data biaya hidup, dicek 24 sampai 28 Desember 2026.
-                    Aturan bisa berubah tiap tahun, jadi cek lagi situs resminya sebelum daftar.
+                    {tr(
+                      'Dari situs resmi pemberi beasiswa, kedutaan, dan data biaya hidup, dicek 24 sampai 28 Desember 2026. Aturan bisa berubah tiap tahun, jadi cek lagi situs resminya sebelum daftar.',
+                    )}
                   </p>
                 </details>
               </div>
@@ -1929,10 +1959,11 @@ export function Beranda() {
             >
               <b>NomadScholar</b>
               <p style={{ margin: 0, maxWidth: '620px', fontSize: '16px', color: '#EBD3E1' }}>
-                Panduan persiapan kuliah di luar negeri dari Young Explorers Network. Angka rupiah memakai kurs 24
-                Desember 2026.{' '}
+                {tr(
+                  'Panduan persiapan kuliah di luar negeri dari Young Explorers Network. Angka rupiah memakai kurs 24 Desember 2026.',
+                )}{' '}
                 <Link to={'/about'} style={{ color: '#FFFFFF' }}>
-                  Tentang kami
+                  {tr('Tentang kami')}
                 </Link>
               </p>
             </div>
@@ -1981,7 +2012,7 @@ export function Beranda() {
             marginLeft: '-4px',
           }}
         >
-          kamu di sini
+          {tr('kamu di sini')}
         </span>
       </div>
       <div
@@ -2090,7 +2121,7 @@ export function Beranda() {
         <Nav active="beranda" clear={v.atas} />
       </div>
       <nav
-        aria-label="Rute negara"
+        aria-label={tr('Rute negara')}
         className="rail"
         ref={v.railRef}
         style={{

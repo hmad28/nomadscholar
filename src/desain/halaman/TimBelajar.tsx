@@ -1,5 +1,6 @@
 import { Nav } from '../komponen/Nav';
 import { jumlahSelesai, poin, ubah, useRencana } from '../rencana';
+import { useBahasa } from '../bahasa';
 
 /** Tim contoh. Poin dan jumlah anggota di sini belum termasuk kamu. */
 const TIM: [nama: string, kota: string, poin: number, anggota: number][] = [
@@ -11,6 +12,7 @@ const TIM: [nama: string, kota: string, poin: number, anggota: number][] = [
 ];
 
 export function TimBelajar() {
+  const { tr, locale } = useBahasa();
   const r = useRencana();
   const punya = r.tim === null ? null : TIM[r.tim];
   const urut = TIM.map(([n, k, p, a], i) => {
@@ -18,23 +20,25 @@ export function TimBelajar() {
     return { i, n, k, me, p: p + (me ? poin(r) : 0), a: a + (me ? 1 : 0) };
   }).sort((a, b) => b.p - a.p);
   const v = {
-    mine: punya ? `Timmu: ${punya[0]}` : 'Kamu belum punya tim',
-    mineK: punya
-      ? 'Ini perkembangan kamu dan dua teman satu tim.'
-      : 'Pilih satu tim, lalu lihat perkembangannya bareng dua teman contoh ini.',
+    mine: punya ? tr('Timmu: {nama}', { nama: tr(punya[0]) }) : tr('Kamu belum punya tim'),
+    mineK: tr(
+      punya
+        ? 'Ini perkembangan kamu dan dua teman satu tim.'
+        : 'Pilih satu tim, lalu lihat perkembangannya bareng dua teman contoh ini.',
+    ),
     beres: jumlahSelesai(r),
     teams: urut.map((x, n) => ({
       no: n + 1,
-      n: x.n,
-      k: x.k,
+      n: tr(x.n),
+      k: tr(x.k),
       a: x.a,
-      p: x.p.toLocaleString('id-ID'),
+      p: x.p.toLocaleString(locale),
       me: x.me,
       r: x.me ? '14px' : '0',
       bg: x.me ? '#C8F7E9' : 'transparent',
       bb: x.me ? '#0B6E57' : '#3A0F2D',
       bi: '#FFFFFF',
-      bt: x.me ? 'Timmu' : 'Gabung',
+      bt: tr(x.me ? 'Timmu' : 'Gabung'),
       join: () => ubah(() => ({ tim: x.i })),
     })),
   };
@@ -78,10 +82,10 @@ export function TimBelajar() {
                 lineHeight: '1.05',
               }}
             >
-              Tim belajar
+              {tr('Tim belajar')}
             </h1>
             <p style={{ margin: '12px 0 0', maxWidth: '620px', fontSize: '20px', color: '#F7E4EE' }}>
-              Siapkan kuliahmu bareng teman. Tiap langkah checklist yang kamu selesaikan menambah poin buat tim.
+              {tr('Siapkan kuliahmu bareng teman. Tiap langkah checklist yang kamu selesaikan menambah poin buat tim.')}
             </p>
           </div>
         </div>
@@ -109,9 +113,9 @@ export function TimBelajar() {
               lineHeight: '1.1',
             }}
           >
-            Peringkat tim
+            {tr('Peringkat tim')}
           </h2>
-          <p style={{ margin: '8px 0 18px', color: '#6B4A60' }}>Nama dan poin di halaman ini contoh.</p>
+          <p style={{ margin: '8px 0 18px', color: '#6B4A60' }}>{tr('Nama dan poin di halaman ini contoh.')}</p>
           <ol style={{ margin: 0, padding: 0, listStyle: 'none' }}>
             {v.teams.map((t, i) => (
               <li
@@ -144,10 +148,12 @@ export function TimBelajar() {
                   <b style={{ fontSize: '20px' }}>{t.n}</b>
                   <br />
                   <span style={{ color: '#6B4A60' }}>
-                    {t.k}, {t.a} anggota
+                    {t.k}, {t.a} {tr('anggota')}
                   </span>
                 </div>
-                <b style={{ fontSize: '20px' }}>{t.p} poin</b>
+                <b style={{ fontSize: '20px' }}>
+                  {t.p} {tr('poin')}
+                </b>
                 <button
                   className="btn"
                   type="button"
@@ -200,8 +206,10 @@ export function TimBelajar() {
               borderTop: '1px solid #C4B0EE',
             }}
           >
-            <b>Kamu</b>
-            <span>{v.beres} dari 16 langkah</span>
+            <b>{tr('Kamu')}</b>
+            <span>
+              {v.beres} {tr('dari 16 langkah')}
+            </span>
           </div>
           <div
             style={{
@@ -213,7 +221,7 @@ export function TimBelajar() {
             }}
           >
             <b>Rafi</b>
-            <span>7 dari 16 langkah</span>
+            <span>{tr('7 dari 16 langkah')}</span>
           </div>
           <div
             style={{
@@ -225,10 +233,10 @@ export function TimBelajar() {
             }}
           >
             <b>Nadia</b>
-            <span>4 dari 16 langkah</span>
+            <span>{tr('4 dari 16 langkah')}</span>
           </div>
-          <h3 style={{ margin: '22px 0 6px', fontSize: '20px' }}>Kerjakan bareng minggu ini</h3>
-          <p style={{ margin: 0 }}>Latihan wawancara, 30 menit lewat telepon video.</p>
+          <h3 style={{ margin: '22px 0 6px', fontSize: '20px' }}>{tr('Kerjakan bareng minggu ini')}</h3>
+          <p style={{ margin: 0 }}>{tr('Latihan wawancara, 30 menit lewat telepon video.')}</p>
         </aside>
       </section>
     </div>

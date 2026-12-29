@@ -495,3 +495,19 @@ summary:hover {
 .cp:hover {
   transform: rotate(-9deg) scale(1.1);
 }
+
+/* Tombol bahasa di menu layar kecil */
+.bhsm {
+  display: none;
+}
+@media (max-width: 860px) {
+  .bhsm {
+    display: block;
+    padding: 12px 0;
+    border: 0;
+    background: transparent;
+    color: #c9b0ff;
+    font-weight: 600;
+    text-align: left;
+  }
+}

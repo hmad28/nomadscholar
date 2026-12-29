@@ -5,6 +5,7 @@ import { NEGARA, type Pasangan } from '../data/negara';
 import type { Globe } from '../globe/mesin.js';
 import { Nav } from '../komponen/Nav';
 import { balik, pilihFokus, ubah, useRencana } from '../rencana';
+import { useBahasa } from '../bahasa';
 
 const TOPIK = [
   ['bea', 'Beasiswa'],
@@ -34,6 +35,7 @@ function pandang(globe: Globe, kode: string, lebar: number) {
 }
 
 export function HalamanNegara() {
+  const { tr, trs, locale } = useBahasa();
   const [cari] = useSearchParams();
   const pergiKe = useNavigate();
   const { fokus, dokNegara } = useRencana();
@@ -86,7 +88,7 @@ export function HalamanNegara() {
     if (globe.current && cvRef.current) globe.current.fly(pandang(globe.current, c, cvRef.current.clientWidth));
   };
 
-  const n = NEGARA.find((x) => x.c === at) ?? NEGARA[0];
+  const n = trs(NEGARA.find((x) => x.c === at) ?? NEGARA[0]);
   const saved = fokus.includes(at);
   const penuh = !saved && fokus.length >= MAKS_FOKUS;
   const kunci = (i: number) => at + i;
@@ -114,7 +116,7 @@ export function HalamanNegara() {
     kLagi: tampil.length < cocok.length,
     kNihil: cocok.length === 0,
     kSemua: () => setKAll(true),
-    kTombol: `Lihat semua ${cocok.length} kampus`,
+    kTombol: tr('Lihat semua {n} kampus', { n: cocok.length }),
     kampus: tampil.map(([a, b, i, kred = '', url = '']) => ({
       a,
       b,
@@ -127,22 +129,20 @@ export function HalamanNegara() {
       url,
     })),
     saved,
-    sTxt: saved
-      ? 'Sudah masuk negara fokusmu'
-      : penuh
-        ? 'Fokusmu sudah tiga, atur di paspor'
-        : 'Jadikan negara fokusku',
+    sTxt: tr(
+      saved ? 'Sudah masuk negara fokusmu' : penuh ? 'Fokusmu sudah tiga, atur di paspor' : 'Jadikan negara fokusku',
+    ),
     sBg: saved ? '#62E6C3' : '#FF5A4A',
     save: () => (penuh ? pergiKe('/dossier') : ubah((r) => ({ fokus: pilihFokus(r.fokus, at) }))),
     grps: SARING.map(([k, t]) => ({
-      t,
+      t: tr(t),
       on: g === k,
       bg: g === k ? '#62E6C3' : '#4A1A3A',
       ink: g === k ? '#2A0B20' : '#FFFFFF',
       pick: () => setG(k),
     })),
     tiles: NEGARA.filter((x) => !g || (g === 'buka' ? x.buka : x.grp === g)).map((x) => ({
-      name: x.name,
+      name: tr(x.name),
       img: x.img,
       on: x.c === at,
       bg: x.c === at ? '#1B0814' : 'transparent',
@@ -150,7 +150,7 @@ export function HalamanNegara() {
       pick: () => pilih(x.c),
     })),
     tabs: TOPIK.map(([k, t]) => ({
-      t,
+      t: tr(t),
       on: tab === k,
       ink: tab === k ? '#2A0B20' : '#6B4A60',
       line: tab === k ? 'inset 0 -5px 0 #FF5A4A' : 'none',
@@ -169,8 +169,17 @@ export function HalamanNegara() {
     })),
     hasTot: n.tot !== null,
     m,
+    lama: tr(m === 1 ? 'Kalau tinggal 1 bulan, kamu butuh sekitar' : 'Kalau tinggal {m} bulan, kamu butuh sekitar', {
+      m,
+    }),
     onM: (e: React.ChangeEvent<HTMLInputElement>) => setM(Number(e.target.value)),
-    total: `Rp${(n.totN * m).toFixed(1).replace('.', ',')} juta`,
+    total: tr('Rp{n} juta', {
+      n: (n.totN * m).toLocaleString(locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+        useGrouping: false,
+      }),
+    }),
     dok: n.dok.map((t, i) => ({
       t,
       on: dokNegara.includes(kunci(i)),
@@ -178,7 +187,7 @@ export function HalamanNegara() {
     })),
     dokN: n.dok.filter((_, i) => dokNegara.includes(kunci(i))).length,
     dokT: n.dok.length,
-    syaN: `${at === 'JP' ? 'Batas umur dan nilai memakai aturan angkatan 2024. ' : ''}Syarat bisa berubah tiap tahun, jadi cek lagi situs resminya sebelum daftar.`,
+    syaN: `${at === 'JP' ? `${tr('Batas umur dan nilai memakai aturan angkatan 2024.')} ` : ''}${tr('Syarat bisa berubah tiap tahun, jadi cek lagi situs resminya sebelum daftar.')}`,
     situs: n.situs[0],
     url: n.situs[1],
     opt: n.opt.map(([t, benar], i) => ({
@@ -188,7 +197,7 @@ export function HalamanNegara() {
       bd: ans === i ? (benar ? '#0B6E57' : '#B3261A') : '#8FCFBC',
       pick: () => setAns(i),
     })),
-    hasil: o ? (o[1] ? 'Betul. ' : 'Kurang tepat. ') + n.why : 'Pilih satu jawaban.',
+    hasil: o ? `${tr(o[1] ? 'Betul.' : 'Kurang tepat.')} ${n.why}` : tr('Pilih satu jawaban.'),
   };
   return (
     <div
@@ -205,7 +214,7 @@ export function HalamanNegara() {
         <Nav active="negara" />
       </div>
       <section
-        aria-label="Negara pilihan"
+        aria-label={tr('Negara pilihan')}
         ref={v.boxRef}
         style={{ position: 'relative', overflow: 'hidden', background: '#1B0814', color: '#FFFFFF' }}
       >
@@ -217,7 +226,7 @@ export function HalamanNegara() {
         <canvas
           ref={v.cvRef}
           role="img"
-          aria-label="Globe 3D yang menyorot negara pilihan"
+          aria-label={tr('Globe 3D yang menyorot negara pilihan')}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', opacity: v.glow }}
         />
         <div
@@ -243,7 +252,7 @@ export function HalamanNegara() {
               textShadow: '0 1px 16px #1B0814, 0 0 4px #1B0814',
             }}
           >
-            <img className="fl" src={v.n.img} alt={`Bendera ${v.n.name}`} style={{ width: '72px' }} />
+            <img className="fl" src={v.n.img} alt={`${tr('Bendera')} ${v.n.name}`} style={{ width: '72px' }} />
             <h1
               style={{
                 margin: 0,
@@ -290,7 +299,7 @@ export function HalamanNegara() {
             gap: '14px',
           }}
         >
-          <div role="group" aria-label="Saring negara" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div role="group" aria-label={tr('Saring negara')} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {v.grps.map((g, i) => (
               <button
                 key={i}
@@ -314,7 +323,7 @@ export function HalamanNegara() {
           </div>
           <div
             role="group"
-            aria-label="Pilih negara"
+            aria-label={tr('Pilih negara')}
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(min(112px, 29%), 1fr))',
@@ -349,7 +358,7 @@ export function HalamanNegara() {
       <div style={{ background: '#FFFFFF', borderBottom: '1.5px solid #E3CDDB' }}>
         <div
           role="tablist"
-          aria-label="Topik"
+          aria-label={tr('Topik')}
           style={{
             maxWidth: '1440px',
             margin: '0 auto',
@@ -411,7 +420,7 @@ export function HalamanNegara() {
               <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>{v.n.beaK}</p>
             </div>
             <div>
-              <h3 style={{ margin: '0 0 14px', fontSize: '21px' }}>Yang kamu dapat</h3>
+              <h3 style={{ margin: '0 0 14px', fontSize: '21px' }}>{tr('Yang kamu dapat')}</h3>
               <dl style={{ margin: 0 }}>
                 {v.dapat.map((d, i) => (
                   <div
@@ -454,14 +463,14 @@ export function HalamanNegara() {
                     lineHeight: '1.1',
                   }}
                 >
-                  Kampus yang bisa kamu pilih
+                  {tr('Kampus yang bisa kamu pilih')}
                 </h2>
                 <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>{v.n.kamK}</p>
               </div>
               <input
                 type="search"
-                aria-label="Cari kampus"
-                placeholder="Cari kampus atau kota"
+                aria-label={tr('Cari kampus')}
+                placeholder={tr('Cari kampus atau kota')}
                 value={v.kq}
                 onChange={v.onKq}
                 style={{
@@ -495,7 +504,7 @@ export function HalamanNegara() {
                         <div
                           className="ki"
                           role="img"
-                          aria-label={`Foto ${d.a}`}
+                          aria-label={`${tr('Foto')} ${d.a}`}
                           style={{
                             backgroundImage: `url(${v.n.foto})`,
                             backgroundSize: d.bs,
@@ -507,7 +516,7 @@ export function HalamanNegara() {
                           href={d.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Sumber foto ${d.a}`}
+                          aria-label={`${tr('Sumber foto')} ${d.a}`}
                         >
                           {d.kred}
                         </a>
@@ -556,10 +565,10 @@ export function HalamanNegara() {
               </button>
             )}
             {v.kNihil && (
-              <p style={{ margin: 0, fontSize: '19px' }}>Kampus itu nggak ada di daftar ini. Coba kata lain.</p>
+              <p style={{ margin: 0, fontSize: '19px' }}>{tr('Kampus itu nggak ada di daftar ini. Coba kata lain.')}</p>
             )}
             <p style={{ margin: 0, fontSize: '16px', color: '#6B4A60' }}>
-              Foto dari Wikimedia Commons. Tekan nama fotografer buat lihat sumber dan lisensinya.
+              {tr('Foto dari Wikimedia Commons. Tekan nama fotografer buat lihat sumber dan lisensinya.')}
             </p>
           </div>
         )}
@@ -576,10 +585,10 @@ export function HalamanNegara() {
                   lineHeight: '1.1',
                 }}
               >
-                Berapa biaya hidup di {v.n.kota}?
+                {tr('Berapa biaya hidup di')} {v.n.kota}?
               </h2>
               <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>
-                Ini perkiraan uang yang kamu keluarkan untuk hidup di sana, bukan biaya kuliah. {v.n.biK}
+                {tr('Ini perkiraan uang yang kamu keluarkan untuk hidup di sana, bukan biaya kuliah.')} {v.n.biK}
               </p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 72px', alignItems: 'flex-start' }}>
@@ -632,7 +641,7 @@ export function HalamanNegara() {
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: '18px' }}>Kalau tinggal {v.m} bulan, kamu butuh sekitar</div>
+                    <div style={{ fontSize: '18px' }}>{v.lama}</div>
                     <div
                       aria-live="polite"
                       style={{
@@ -647,7 +656,7 @@ export function HalamanNegara() {
                     </div>
                   </div>
                   <label style={{ display: 'flex', flexDirection: 'column', fontWeight: 600 }}>
-                    <span>Geser lama tinggalnya</span>
+                    <span>{tr('Geser lama tinggalnya')}</span>
                     <input
                       type="range"
                       min={1}
@@ -671,7 +680,7 @@ export function HalamanNegara() {
                 fontSize: '19px',
               }}
             >
-              <b>Jadi, cukup nggak?</b>
+              <b>{tr('Jadi, cukup nggak?')}</b>
               <br />
               {v.n.verd}
             </p>
@@ -690,10 +699,10 @@ export function HalamanNegara() {
                   lineHeight: '1.1',
                 }}
               >
-                Kamu bisa daftar kalau
+                {tr('Kamu bisa daftar kalau')}
               </h2>
               <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>
-                Cek satu-satu. Kalau ada yang belum masuk, coba negara lain dulu.
+                {tr('Cek satu-satu. Kalau ada yang belum masuk, coba negara lain dulu.')}
               </p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 72px' }}>
@@ -734,9 +743,9 @@ export function HalamanNegara() {
                   background: '#E9DEFF',
                 }}
               >
-                <h3 style={{ margin: '0 0 6px', fontSize: '23px' }}>Dokumen yang disiapkan</h3>
+                <h3 style={{ margin: '0 0 6px', fontSize: '23px' }}>{tr('Dokumen yang disiapkan')}</h3>
                 <p style={{ margin: '0 0 10px', color: '#43209F', fontWeight: 600 }}>
-                  {v.dokN} dari {v.dokT} sudah ada
+                  {v.dokN} {tr('dari')} {v.dokT} {tr('sudah ada')}
                 </p>
                 {v.dok.map((d, i) => (
                   <label
@@ -780,7 +789,7 @@ export function HalamanNegara() {
                   lineHeight: '1.1',
                 }}
               >
-                Cara daftarnya
+                {tr('Cara daftarnya')}
               </h2>
               <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>{v.n.caraN}</p>
             </div>
@@ -821,7 +830,9 @@ export function HalamanNegara() {
                 textDecoration: 'none',
               }}
             >
-              <span>Buka situs {v.situs}</span>
+              <span>
+                {tr('Buka situs')} {v.situs}
+              </span>
             </a>
           </div>
         )}
@@ -838,10 +849,10 @@ export function HalamanNegara() {
                   lineHeight: '1.1',
                 }}
               >
-                Kenalan sama bahasa dan budayanya
+                {tr('Kenalan sama bahasa dan budayanya')}
               </h2>
               <p style={{ margin: '10px 0 0', fontSize: '19px', color: '#553447' }}>
-                Tiga ucapan yang langsung kepakai, plus satu situasi buat latihan.
+                {tr('Tiga ucapan yang langsung kepakai, plus satu situasi buat latihan.')}
               </p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 72px' }}>
@@ -930,7 +941,7 @@ export function HalamanNegara() {
               lineHeight: '1.15',
             }}
           >
-            Cocok? Lanjut siapkan dirimu.
+            {tr('Cocok? Lanjut siapkan dirimu.')}
           </p>
           <Link
             className="btn"
@@ -949,7 +960,7 @@ export function HalamanNegara() {
               textDecoration: 'none',
             }}
           >
-            Buka checklist persiapan
+            {tr('Buka checklist persiapan')}
           </Link>
         </div>
       </section>

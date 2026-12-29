@@ -5,8 +5,10 @@ import { JENIS, LANGKAH, type Jenis } from '../data/langkah';
 import { Nav } from '../komponen/Nav';
 import { Stempel } from '../komponen/Stempel';
 import { balik, jumlahSelesai, pilihFokus, poin, tanggalStempel, ubah, useRencana } from '../rencana';
+import { useBahasa } from '../bahasa';
 
 export function Paspor() {
+  const { tr, bahasa } = useBahasa();
   const r = useRencana();
   const [buka, setBuka] = useState(false);
   if (!r.masuk || !r.akun) return <Navigate to="/masuk" replace />;
@@ -19,18 +21,18 @@ export function Paspor() {
     .sort((a, b) => butuh(b).length - butuh(a).length);
   const lanjut = LANGKAH.find((l) => !r.selesai[l.id]) ?? LANGKAH[LANGKAH.length - 1];
   const v = {
-    siapa: `${r.akun.nama}, ${KELAS[r.akun.kelas].toLowerCase()}`,
+    siapa: `${r.akun.nama}, ${tr(KELAS[r.akun.kelas]).toLowerCase()}`,
     beres: jumlahSelesai(r),
     poin: poin(r),
     buka,
-    ubahT: buka ? 'Selesai' : 'Ubah negara',
+    ubahT: tr(buka ? 'Selesai' : 'Ubah negara'),
     ubah: () => setBuka(!buka),
     kosong: fokus.length === 0,
     semua: NEGARA_FOKUS.map((n) => {
       const on = r.fokus.includes(n.c);
       const off = !on && r.fokus.length >= MAKS_FOKUS;
       return {
-        n: n.n,
+        n: tr(n.n),
         on,
         off,
         bg: on ? '#3A0F2D' : '#F0E1EA',
@@ -42,40 +44,41 @@ export function Paspor() {
       const ada = n.d.filter((d) => r.dokumen.includes(d)).length;
       const tutup = TUTUP[n.c];
       return {
-        n: n.n,
+        n: tr(n.n),
         img: n.img,
-        info: tutup ? `Tutup ${tutup}` : n.bea,
+        info: tutup ? tr('Tutup {tanggal}', { tanggal: tr(tutup) }) : tr(n.bea),
         ada,
         tot: n.d.length,
         w: `${(ada / n.d.length) * 100}%`,
       };
     }),
     dok: dokumen.map((d) => ({
-      t: DOKUMEN[d][0],
-      k: DOKUMEN[d][1],
+      t: tr(DOKUMEN[d][0]),
+      k: tr(DOKUMEN[d][1]),
       untuk: butuh(d)
-        .map((n) => n.n)
+        .map((n) => tr(n.n))
         .join(', '),
       on: r.dokumen.includes(d),
       tick: () => ubah((x) => ({ dokumen: balik(x.dokumen, d) })),
     })),
-    lanjut: { ...lanjut, url: `/tracks/${lanjut.id}` },
+    kota: tr('BERES'),
+    lanjut: { t: tr(lanjut.t), why: tr(lanjut.why), url: `/tracks/${lanjut.id}` },
     jenis: (Object.keys(JENIS) as Jenis[]).map((j) => {
       const semua = LANGKAH.filter((l) => l.k === j);
       const sudah = semua.filter((l) => r.selesai[l.id]).length;
       return {
-        nama: JENIS[j][0],
+        nama: tr(JENIS[j][0]),
         warna: JENIS[j][1],
-        jumlah: `${sudah} dari ${semua.length}`,
+        jumlah: tr('{a} dari {b}', { a: sudah, b: semua.length }),
         w: `${Math.round((sudah / semua.length) * 100)}%`,
       };
     }),
     stempel: LANGKAH.map((l) => {
       const pada = r.selesai[l.id];
       return {
-        t: l.t,
-        st: l.st,
-        date: pada ? tanggalStempel(pada) : '',
+        t: tr(l.t),
+        st: tr(l.st),
+        date: pada ? tanggalStempel(pada, bahasa) : '',
         cat: JENIS[l.k][3],
         locked: !pada,
         ink: pada ? '#2A0B20' : '#6B4A60',
@@ -122,7 +125,7 @@ export function Paspor() {
                 lineHeight: '1.05',
               }}
             >
-              Paspor saya
+              {tr('Paspor saya')}
             </h1>
             <p style={{ margin: '12px 0 0', maxWidth: '620px', fontSize: '20px', color: '#F7E4EE' }}>{v.siapa}</p>
           </div>
@@ -140,7 +143,7 @@ export function Paspor() {
                 {v.beres}
                 <span style={{ fontSize: '26px' }}> / 16</span>
               </div>
-              <div>langkah beres</div>
+              <div>{tr('langkah beres')}</div>
             </div>
             <div>
               <div
@@ -154,7 +157,7 @@ export function Paspor() {
               >
                 {v.poin}
               </div>
-              <div>poin terkumpul</div>
+              <div>{tr('poin terkumpul')}</div>
             </div>
           </div>
         </div>
@@ -190,10 +193,10 @@ export function Paspor() {
                 lineHeight: '1.1',
               }}
             >
-              Negara fokusmu
+              {tr('Negara fokusmu')}
             </h2>
             <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
-              Pilih sampai tiga. Daftar dokumen di bawah ikut menyesuaikan.
+              {tr('Pilih sampai tiga. Daftar dokumen di bawah ikut menyesuaikan.')}
             </p>
           </div>
           <button
@@ -214,7 +217,11 @@ export function Paspor() {
           </button>
         </div>
         {v.buka && (
-          <div role="group" aria-label="Ubah negara fokus" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div
+            role="group"
+            aria-label={tr('Ubah negara fokus')}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}
+          >
             {v.semua.map((n, i) => (
               <button
                 key={i}
@@ -277,7 +284,7 @@ export function Paspor() {
                   />
                 </div>
                 <div style={{ marginTop: '5px', fontSize: '16px', fontWeight: 600 }}>
-                  {n.ada} dari {n.tot} dokumen siap
+                  {n.ada} {tr('dari')} {n.tot} {tr('dokumen siap')}
                 </div>
               </div>
             </div>
@@ -285,7 +292,7 @@ export function Paspor() {
         </div>
         {v.kosong && (
           <p style={{ margin: 0, fontSize: '19px' }}>
-            Belum ada negara fokus. Tekan Ubah negara, lalu pilih satu dulu.
+            {tr('Belum ada negara fokus. Tekan Ubah negara, lalu pilih satu dulu.')}
           </p>
         )}
       </section>
@@ -312,11 +319,12 @@ export function Paspor() {
                 lineHeight: '1.1',
               }}
             >
-              Dokumenmu
+              {tr('Dokumenmu')}
             </h2>
             <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
-              Centang yang sudah kamu punya. Satu dokumen bisa dipakai untuk beberapa negara, jadi cukup disiapkan
-              sekali.
+              {tr(
+                'Centang yang sudah kamu punya. Satu dokumen bisa dipakai untuk beberapa negara, jadi cukup disiapkan sekali.',
+              )}
             </p>
           </div>
           <div
@@ -365,7 +373,7 @@ export function Paspor() {
             ))}
           </div>
           <p style={{ margin: 0, fontSize: '16px', color: '#6B4A60' }}>
-            Di sini kamu cuma mencentang. File paspor atau ijazahmu nggak diunggah, jadi tetap aman di kamu.
+            {tr('Di sini kamu cuma mencentang. File paspor atau ijazahmu nggak diunggah, jadi tetap aman di kamu.')}
           </p>
         </div>
       </section>
@@ -394,7 +402,7 @@ export function Paspor() {
             gap: '10px',
           }}
         >
-          <p style={{ margin: 0, fontWeight: 600, color: '#0A4A3B' }}>Langkah berikutnya di checklist</p>
+          <p style={{ margin: 0, fontWeight: 600, color: '#0A4A3B' }}>{tr('Langkah berikutnya di checklist')}</p>
           <h2
             style={{
               margin: 0,
@@ -425,7 +433,7 @@ export function Paspor() {
               textDecoration: 'none',
             }}
           >
-            Lihat caranya
+            {tr('Lihat caranya')}
           </Link>
         </div>
         <div style={{ flex: '1 1 420px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
@@ -439,7 +447,7 @@ export function Paspor() {
               lineHeight: '1.1',
             }}
           >
-            Sudah sejauh mana?
+            {tr('Sudah sejauh mana?')}
           </h2>
           {v.jenis.map((j, i) => (
             <div key={i}>
@@ -485,10 +493,10 @@ export function Paspor() {
                 lineHeight: '1.1',
               }}
             >
-              Stempelmu
+              {tr('Stempelmu')}
             </h2>
             <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
-              Satu langkah selesai, satu stempel. Yang masih putus-putus belum kamu kerjakan.
+              {tr('Satu langkah selesai, satu stempel. Yang masih putus-putus belum kamu kerjakan.')}
             </p>
           </div>
           <div
@@ -510,7 +518,7 @@ export function Paspor() {
                 }}
               >
                 <div style={{ width: '100%', maxWidth: '116px' }}>
-                  <Stempel label={x.st} city="BERES" date={x.date} cat={x.cat} locked={x.locked} />
+                  <Stempel label={x.st} city={v.kota} date={x.date} cat={x.cat} locked={x.locked} />
                 </div>
                 <span style={{ fontSize: '15px', lineHeight: '1.35', color: x.ink }}>{x.t}</span>
               </div>
