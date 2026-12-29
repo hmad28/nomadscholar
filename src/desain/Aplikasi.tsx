@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useBahasa } from './bahasa';
+import { useAnimasiMasuk } from './komponen/animasiMasuk';
 import { Kaki } from './komponen/Kaki';
 
 // Tiap halaman diunduh saat dibutuhkan, supaya beranda tidak ikut membawa data 17 negara.
@@ -32,6 +33,7 @@ const TANPA_KAKI = ['/', '/masuk']; // Beranda memasang kakinya sendiri di dalam
 export function Aplikasi() {
   const { pathname, search } = useLocation();
   const { bahasa, tr } = useBahasa();
+  useAnimasiMasuk();
   useEffect(() => {
     document.documentElement.lang = bahasa;
     document.title = tr('NomadScholar: persiapan kuliah di luar negeri');

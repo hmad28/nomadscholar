@@ -18,5 +18,6 @@ export function tutupPembuka(): void {
   const el = layar();
   if (!el || el.classList.contains('buka')) return;
   el.classList.add('buka');
+  window.setTimeout(() => window.dispatchEvent(new Event('pembuka-terbuka')), 250);
   window.setTimeout(() => el.remove(), 1000);
 }

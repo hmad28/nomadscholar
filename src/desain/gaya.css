@@ -126,27 +126,9 @@ summary:hover {
   input[type='checkbox']:checked {
     animation: pop 0.32s ease-out;
   }
-  .bar {
-    transform-origin: left;
-    animation: tumbuh 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  [role='tabpanel'],
   .muncul,
   details[open] > p {
     animation: naik 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .kepala > div > * {
-    animation: naik 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .kepala > div > *:nth-child(2) {
-    animation-delay: 0.1s;
-  }
-  @supports (animation-timeline: view()) {
-    section:not([aria-label]):not(.kepala) > div:not(.hero):not(.stop) > * {
-      animation: naikjauh linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 160px;
-    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -165,21 +147,10 @@ summary:hover {
     transform: none;
   }
 }
-@keyframes tumbuh {
-  from {
-    transform: scaleX(0);
-  }
-}
 @keyframes naik {
   from {
     opacity: 0;
     transform: translateY(16px);
-  }
-}
-@keyframes naikjauh {
-  from {
-    opacity: 0;
-    transform: translateY(46px);
   }
 }
 
@@ -689,5 +660,87 @@ summary:hover {
   }
   .kaki-jam {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Animasi masuk. Tandanya dipasang komponen/animasiMasuk.ts, jadi tanpa JavaScript semuanya tetap terlihat. */
+.bar {
+  transform-origin: left;
+}
+[data-masuk]:not([data-tampak]) {
+  opacity: 0;
+}
+[data-tampak] {
+  animation: masuk-naik 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--tunda, 0ms) backwards;
+}
+[data-masuk='judul'][data-tampak] {
+  animation-name: masuk-judul;
+  animation-duration: 0.9s;
+}
+[data-masuk='kiri'][data-tampak] {
+  animation-name: masuk-kiri;
+  animation-duration: 0.8s;
+}
+[data-masuk='pop'][data-tampak] {
+  animation-name: masuk-pop;
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-masuk='cap'][data-tampak] {
+  animation-name: masuk-cap;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+[data-masuk='batang'][data-tampak] {
+  animation-name: masuk-batang;
+  animation-duration: 1.1s;
+}
+[data-masuk='nama'][data-tampak] {
+  animation-name: masuk-nama;
+  animation-duration: 1.2s;
+}
+@keyframes masuk-naik {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+}
+/* Judul muncul dari balik garis bawahnya sendiri. */
+@keyframes masuk-judul {
+  from {
+    clip-path: inset(-20% -10% 100% -10%);
+    transform: translateY(85%);
+  }
+  to {
+    clip-path: inset(-20% -10% -25% -10%);
+  }
+}
+@keyframes masuk-kiri {
+  from {
+    opacity: 0;
+    transform: translateX(-70px) rotate(-2deg);
+  }
+}
+@keyframes masuk-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+@keyframes masuk-cap {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(14deg);
+  }
+}
+@keyframes masuk-batang {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes masuk-nama {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
   }
 }

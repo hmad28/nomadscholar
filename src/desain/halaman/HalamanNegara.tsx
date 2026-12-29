@@ -253,6 +253,7 @@ export function HalamanNegara() {
           }}
         >
           <div
+            key={at}
             style={{
               width: 'min(500px, 100%)',
               display: 'flex',
@@ -413,7 +414,7 @@ export function HalamanNegara() {
         }}
       >
         {v.is.bea && (
-          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div key={at} role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div style={{ maxWidth: '720px' }}>
               <h2
                 style={{
@@ -452,7 +453,7 @@ export function HalamanNegara() {
           </div>
         )}
         {v.is.kam && (
-          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div key={at} role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div
               style={{
                 display: 'flex',
@@ -583,7 +584,7 @@ export function HalamanNegara() {
           </div>
         )}
         {v.is.bia && (
-          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div key={at} role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div style={{ maxWidth: '720px' }}>
               <h2
                 style={{
@@ -697,7 +698,7 @@ export function HalamanNegara() {
           </div>
         )}
         {v.is.sya && (
-          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div key={at} role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div style={{ maxWidth: '720px' }}>
               <h2
                 style={{
@@ -787,7 +788,7 @@ export function HalamanNegara() {
           </div>
         )}
         {v.is.car && (
-          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div key={at} role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div style={{ maxWidth: '720px' }}>
               <h2
                 style={{
@@ -847,7 +848,7 @@ export function HalamanNegara() {
           </div>
         )}
         {v.is.bah && (
-          <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div key={at} role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div style={{ maxWidth: '720px' }}>
               <h2
                 style={{

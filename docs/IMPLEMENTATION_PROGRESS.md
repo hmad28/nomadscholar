@@ -503,6 +503,22 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Sistem Animasi Entrance Lintas Halaman (`v2`)
+
+- **Tanggal:** 2026-12-29
+- **Catatan:** Menambahkan sistem animasi masuk terpadu di seluruh halaman (`src/desain/komponen/animasiMasuk.ts`, `src/desain/gaya.css`, `Aplikasi.tsx`, `HalamanNegara.tsx`, `pembuka.ts`): judul naik dari balik garis (hero dimulai setelah portal loading selesai), kartu/daftar/FAQ/dokumen muncul bergantian (jeda 65ms), bendera & filter nge-pop, stempel paspor efek cap jatuh, batang progres & biaya memanjang saat terlihat, wordmark footer naik dari bawah, re-trigger saat ganti negara/tab, dan otomatis nonaktif pada `prefers-reduced-motion: reduce`.
+
+### Hasil Verifikasi Nyata (Animasi Entrance)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` + `api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | 0 error, 2 warning pre-existing |
+| `npm test` (`--maxWorkers=2`) | **LULUS** | **20 file, 106/106 tes lulus** (termasuk 19/19 `desain.test.tsx`) |
+| `npm run build` | **LULUS** | `dist/` terbundel bersih |
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
