@@ -558,6 +558,22 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `M5` & `S5` (Bagian 2 — Tuntas `✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Malik Ibrahim (`M5` Bag. 2 PR #17 `a57c21a`, melengkapi PR #14) & Shilah (`S5` Bag. 2 PR #18 `e2fa800`, melengkapi PR #15)
+
+### Perubahan yang Diterapkan
+1. **`M5` Bag. 2 (PR #17):** verifikasi live URL `https://nomadscholar.vercel.app/` (9 rute mengembalikan HTTP 200 dengan `<title>` dan `og:image` per halaman di `https://nomadscholar.hammad.studio/og/*.jpg`), menambahkan tautan Live URL + 2 screenshot asli (`docs/screenshots/beranda-desktop-1280.png` & `beranda-mobile-375.png`) ke `README.md`.
+2. **`S5` Bag. 2 (PR #18):** mengambil 40 screenshot full-page dari live URL (10 rute × ID/EN × 375px/1280px) + `docs/proposal/screenshots/MANIFEST.md`, serta menyusun `docs/proposal/riset.md` (3 masalah inti brief YEN + 2 pembanding resmi terverifikasi 29 Des 2026: Schoters by Ruangguru & AFS Indonesia).
+
+### Status Lanjutan
+- **`M5` ✅** → membuka **`M6`** (`🟡 SIAP DIKERJAKAN`: Proposal Bab 4–5 + edit video pitching).
+- **`S5` ✅** → membuka **`S6`** (`🟡 SIAP DIKERJAKAN`: Proposal Bab 1–3, 6, 9–10 + gabung PDF + naskah video).
+- **`H5`** tinggal menunggu **`A5` bag. 2** (Alghifary: QA live URL v2 & pembaruan `docs/TEST_REPORT.md`) untuk membuka `A6`.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

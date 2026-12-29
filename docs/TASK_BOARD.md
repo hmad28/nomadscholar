@@ -43,8 +43,8 @@ flowchart TD
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `✅ DISETUJUI HAMMAD` — Tahap 4 tuntas (`M4`/`S4`/`A4` ✅) | **`M4`** `✅ DISETUJUI HAMMAD` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
-| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — v2 + `ID \| EN` + Kalkulator 15 negara + Checklist catatan + Globe 3D (tiang bendera 17 ibu kota, awan zoom, globe `/masuk`, 60 FPS) + OG per halaman + `api/` di `main` (**113/113 tes LULUS**); tunggu proofread `inggris.ts`, deploy Vercel + OG, & QA HP/browser | **`M5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #14); Bag. 2 (v2): deploy Vercel + cek OG WhatsApp + sambung/cut-off Neon + README | **`S5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #15); Bag. 2 (v2): **proofread `src/desain/data/inggris.ts`** + audit copy + screenshot live URL & `riset.md` | **`A5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #16); Bag. 2 (v2): QA 3 browser & HP asli (60 FPS mobile, geser globe `/masuk`, bendera/awan, Kalkulator, Checklist catatan) + `api.me` bila Neon aktif → `TEST_REPORT.md` |
-| **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
+| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — `M5` ✅ (PR #14 + #17), `S5` ✅ (PR #15 + #18), live URL `https://nomadscholar.vercel.app/` aktif (9 rute HTTP 200); tinggal `A5` bag. 2 untuk tutup `H5` | **`M5`** `✅ DISETUJUI HAMMAD` — 6 rute + `vercel.json` (PR #14) + live URL & screenshot README (PR #17) | **`S5`** `✅ DISETUJUI HAMMAD` — Copy `ProfileForm`/`AboutPage` (PR #15) + 40 screenshot live ID/EN & `riset.md` (PR #18) | **`A5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #16); Bag. 2 (v2): QA live URL `https://nomadscholar.vercel.app/` (3 browser & HP asli) → update `TEST_REPORT.md` |
+| **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔵 SEDANG DIKERJAKAN` — Pantau Proposal PDF + Video + Surat Orisinalitas (target internal 30 Des 21.00 WIB) | **`M6`** `🟡 SIAP DIKERJAKAN` — Proposal Bab 4–5 + edit video pitching ≤5 menit *(buka 29 Des pasca `M5` ✅)* | **`S6`** `🟡 SIAP DIKERJAKAN` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF ≤30 hal + naskah video *(buka 29 Des pasca `S5` ✅)* | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final *(menunggu `A5` bag. 2)* |
 
 ---
 
@@ -81,11 +81,11 @@ flowchart TD
   2. Jalankan alur demo lengkap (dok. 04 bagian 2) segera setelah `M5` menyambungkan seluruh 6 rute & deploy Vercel.
 
 ### Tugas `H5` — ACC Rilis
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-29: desain v2 + `ID | EN` penuh + Kalkulator 15 negara + Checklist tulis catatan + tombol Keluar + sinkron dokumen Negara→Paspor + Globe 3D 60 FPS dengan tiang bendera 17 ibu kota, awan zoom, & globe interaktif `/masuk` + 5 gambar OG per halaman + `api/` sudah masuk `main`, **20 file / 113 tes LULUS**; sisa: proofread `inggris.ts`, deploy Vercel + cek preview OG WhatsApp, serta QA HP asli & 3 browser)* · **Membuka kunci:** `M6`, `S6`, `A6`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-29: `M5` ✅ PR #14+#17, `S5` ✅ PR #15+#18, live URL `https://nomadscholar.vercel.app/` terverifikasi HTTP 200 + OG di 9 rute; tinggal `A5` bag. 2 Alghifary untuk tutup `H5` & buka `A6`)* · **Membuka kunci:** `M6` *(sudah dibuka)*, `S6` *(sudah dibuka)*, `A6`
 - **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
 
 ### Tugas `H6` — Submission Final
-- **Status:** `🔒 TERKUNCI`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai paralel 2026-12-29 untuk kejar deadline 30 Des 21.00 WIB; `M6` & `S6` sudah dibuka)*
 - **Langkah:** cek folder Google Drive publik berisi: Proposal PDF (`IDNFEST_WEBDEV_FinalSubmission_NamaTim.pdf`, ≤30 halaman), Surat Orisinalitas bertanda tangan + meterai, link repo publik, live URL, link YouTube publik ≤5 menit. **Submit sebelum 30 Des 21.00 WIB.**
 
 ---
@@ -161,22 +161,18 @@ flowchart TD
   - [x] ID tidak valid tidak bikin crash *(state ramah 404 teruji)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(19 file, 86/86 tes lulus di lokal)*
 
-### Tugas `M5` — Polishing, Deploy Vercel & README
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #14 `bdb676d`; **PERHATIAN v2:** `src/main.tsx` kini menjalankan **`src/desain/Aplikasi.tsx`**, bukan `src/App.tsx` — jalankan `git pull origin main && npm install` sebelum lanjut Bag. 2)*
-- **Branch:** `feat/malik-m5-deploy` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/malik-m5-v2-deploy` untuk Bag. 2)*
-- **File:** `vercel.json` (sudah memakai `/((?!api/).*)`), konfigurasi deploy Vercel, wiring `Masuk`/`Komunitas` dengan `src/api/client.ts` (lihat `docs/11_BACKEND_DAN_API.md`), `README.md`
-- **Langkah konkret (Bag. 2 pada v2):**
-  1. Jalankan `git pull origin main && npm install` (menambah `three`, `three-conic-polygon-geometry`, `@neondatabase/serverless`, `@types/node`).
-  2. Deploy ke Vercel (`vercel.json` sudah menjaga `/api/*` agar tidak tertelan SPA rewrite), set env `DATABASE_URL` Neon + jalankan `db/schema.sql` jika backend diaktifkan, lalu verifikasi refresh di semua rute tidak 404.
-  3. Sambungkan halaman `src/desain/halaman/Masuk.tsx` & `Komunitas.tsx` ke `src/api/client.ts` bersama Alghifary *(aturan cut-off `docs/11`: bila login/Neon belum stabil 30 Des 12.00 WIB, rilis dalam mode demo lokal bersih)*.
-  4. Perbarui `README.md`: live URL publik, screenshot asli, dan perbaiki bug milik Malik dari `docs/TEST_REPORT.md` (`A5`).
+### Tugas `M5` — Polishing, Deploy Vercel & README *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #14 `bdb676d` + PR #17 `a57c21a`)
+- **Branch:** `feat/malik-m5-deploy` *(merged & deleted)* · `feat/malik-m5-v2-readme` *(merged & deleted)*
+- **File:** `src/App.tsx`, `src/pages/TrackDetailPage*`, `vercel.json`, `README.md`, `docs/screenshots/beranda-{desktop-1280,mobile-375}.png`
 - **Checklist ACC Hammad:**
-  - [ ] Live URL bisa dibuka publik, refresh di semua rute tidak 404
-  - [x] Laporan anti-slop PASS untuk halaman Malik *(PR #14: seluruh 6 rute + `CultureCoach`/`ProfilePrompt` teruji)*
-  - [ ] README berisi live URL + screenshot asli
+  - [x] Live URL bisa dibuka publik, refresh di semua rute tidak 404 *(terverifikasi HTTP 200 + OG pada 9 rute di `https://nomadscholar.vercel.app/`)*
+  - [x] Laporan anti-slop PASS untuk halaman Malik *(PR #14 + PR #17)*
+  - [x] README berisi live URL + screenshot asli *(`docs/screenshots/beranda-desktop-1280.png` & `beranda-mobile-375.png`)*
 
 ### Tugas `M6` — Proposal Bab 4–5 & Edit Video
-- **Status:** `🔒 TERKUNCI` *(menunggu `M5`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `M5` ✅ — prioritas hari ini, deadline besok 30 Des target internal 21.00 WIB)*
+- **Branch:** `feat/malik-m6-proposal-video`
 - **File:** `docs/proposal/bab-04-fitur-teknologi.md`, `docs/proposal/bab-05-sitemap-arsitektur.md`, file video
 - **Langkah konkret:**
   1. Bab 4: deskripsi fitur + alasan memilih Vite/React/TS/Tailwind. Bab 5: sitemap & diagram arsitektur (boleh ekspor diagram Mermaid dari README).
@@ -249,16 +245,14 @@ flowchart TD
   - [x] Tabel pemetaan fitur brief tampil di halaman Tentang *(5 baris fitur wajib teruji di `AboutPage.test.tsx`)*
   - [x] `typecheck`, `lint`, `build` lulus *(+ 18 file, 83/83 tes lulus di lokal)*
 
-### Tugas `S5` — Polishing, Audit Copy & Screenshot
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #15 `315093b`; versi Inggris penuh + toggle `ID | EN` desktop/mobile sudah aktif di `src/desain/**` — sekarang jalankan `git pull origin main` dan lanjut **proofread `src/desain/data/inggris.ts`** + `riset.md` + screenshot live URL!)*
-- **Branch:** `feat/shilah-s5-polish` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/shilah-s5-v2-copy` untuk Bag. 2)*
-- **Langkah konkret (Bag. 2 pada v2):**
-  1. **PRIORITAS #1 (Proofread terjemahan AI):** baca ulang dan perbaiki seluruh copy bahasa Inggris di `src/desain/data/inggris.ts` dan teks antarmuka di `src/desain/bahasa.ts` (pastikan natural, konsisten, konteks Indonesia jelas bagi juri internasional, nol klaim AI palsu, data contoh tetap jelas).
-  2. Lengkapi wawancara nyata 3–5 pelajar + 2 pembanding resmi di `docs/proposal/riset.md` sebelum `S6`.
-  3. Ambil screenshot asli semua halaman v2 (375px & 1280px, termasuk tampilan ID & EN) dari live URL Vercel untuk proposal Bab 6 → `docs/proposal/screenshots/`.
+### Tugas `S5` — Polishing, Audit Copy & Screenshot *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #15 `315093b` + PR #18 `e2fa800`)
+- **Branch:** `feat/shilah-s5-polish` *(merged & deleted)* · `feat/shilah-s5-v2-copy` *(merged & deleted)*
+- **Hasil:** perbaikan `ProfileForm` (`L(...)`, nol `as`, tes bilingual) & 3 sub-tema `AboutPage` (`PR #15`), 40 screenshot full-page live ID/EN 375px/1280px + `MANIFEST.md`, dan `docs/proposal/riset.md` (3 masalah inti + 2 pembanding resmi Schoters & AFS Indonesia, 29 Des 2026).
 
 ### Tugas `S6` — Proposal PDF & Naskah Video
-- **Status:** `🔒 TERKUNCI` *(menunggu `S5`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `S5` ✅ — prioritas hari ini, deadline besok 30 Des target internal 21.00 WIB)*
+- **Branch:** `feat/shilah-s6-proposal`
 - **File:** `docs/proposal/**`
 - **Langkah konkret:**
   1. Tulis Bab 1–3, 6, 9–10 mengikuti Lampiran B guidebook. **Bab 10 wajib mengutip `docs/AI_USAGE.md`.**

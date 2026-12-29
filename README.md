@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Desain v2 (`src/desain/Aplikasi.tsx` + Globe 3D 60 FPS dengan tiang bendera berkibar 17 ibu kota, awan melengkung saat zoom, & globe 3D interaktif di halaman Masuk + `ID | EN` penuh + Kalkulator 15 negara + Checklist catatan + tombol Keluar + loading portal + footer modern + animasi entrance + 5 gambar Meta OG) + fondasi backend Neon (`api/**`) + `M5`/`S5`/`A5` bag. 1 sudah di `main` (20 file, 113/113 tes LULUS)!** Lanjut Tahap 5 Bag. 2 di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **Shilah** (proofread `inggris.ts` + `riset.md` + screenshot live URL), **Malik** (deploy Vercel + cek OG WhatsApp + sambung/cut-off Neon + live URL & screenshot di README), dan **Alghifary** (QA HP asli & 3 browser termasuk geser globe di `/masuk` + 60 FPS mobile + `TEST_REPORT.md`).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Live URL [`https://nomadscholar.vercel.app/`](https://nomadscholar.vercel.app/) aktif (HTTP 200 + OG di 9 rute, 20 file / 113 tes LULUS)! `M5` (PR #14 + #17) dan `S5` (PR #15 + #18: 40 screenshot live ID/EN + `riset.md`) resmi TUNTAS ✅ — tim mulai Tahap 6 (Proposal & Video)!** Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M6`** Proposal Bab 4–5 + edit video (Malik), **`S6`** Proposal Bab 1–3, 6, 9–10 + gabung PDF + naskah video (Shilah), dan **`A5` bag. 2** QA live URL v2 + update `docs/TEST_REPORT.md` (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 5 (v2 + **`ID \| EN`** + Kalkulator 15 Negara + Mobile 60 FPS + OG per Halaman + API) · **20 file, 113/113 tes LULUS** · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 5–6 · **`M5` & `S5` ✅** · Live URL aktif (113/113 tes) · `M6` & `S6` `🟡 SIAP`, `A5` bag. 2 aktif · **deadline 30 Des 2026** |
 | **Live URL** | [https://nomadscholar.vercel.app/](https://nomadscholar.vercel.app/) |
 | **Tech stack** | Vite · React · TypeScript · Three.js (Globe 3D) · Tailwind CSS · react-router-dom · Vercel Functions · Neon Postgres |
 | **Backend** | Opsional Vercel Serverless Functions + Neon Postgres (`api/**`, lihat `docs/11_BACKEND_DAN_API.md`) + fallback `localStorage` |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(v2 lengkap + 113/113 tes di `main`)* | Seluruh UX Negara/Checklist/Tim, Kalkulator 15 negara (rumus tim), mobile 60 FPS, tiang bendera 3D + awan zoom + globe interaktif `/masuk`, tombol Keluar, dan 5 gambar OG sudah lulus penuh di `main` (20 file, 113/113 tes). Memantau proofread `inggris.ts`, deploy Vercel + cek OG WhatsApp, dan QA HP asli sebelum tutup `H5`. |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2)* | `git pull origin main`, deploy live URL Vercel (cek preview OG WhatsApp tiap halaman & set `SITE_URL` bila domain kustom), putuskan sambung/cut-off Neon (30 Des 12.00 WIB), lalu update `README.md` (live URL + screenshot asli). |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 2 pada v2 — proofread `inggris.ts`)* | `git pull origin main`, baca ulang & perbaiki terjemahan Inggris di `src/desain/data/inggris.ts` + `src/desain/bahasa.ts`, lengkapi wawancara nyata di `docs/proposal/riset.md`, dan ambil screenshot 375px/1280px (ID & EN) dari live URL. |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #16; lanjut Bag. 2 pada v2)* | `git pull origin main`, uji performa Globe 3D (60 FPS) + kalkulator 15 negara + tulis catatan checklist + `ID \| EN` di 3 browser & HP asli, sambungkan `rencana.ts` ↔ `api.me` bila Neon diaktifkan, dan perbarui `docs/TEST_REPORT.md`. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H5` & `H6`** `🔵 SEDANG DIKERJAKAN` *(`M5` ✅, `S5` ✅)* | `M5` (PR #17, live URL + screenshot README) & `S5` (PR #18, 40 screenshot live ID/EN + `riset.md`) resmi ACC & merge! Menunggu `A5` bag. 2 (QA live URL v2) untuk tutup `H5` & memantau Proposal PDF + Video + Surat Orisinalitas sebelum 30 Des 21.00 WIB. |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M6`** `🟡 SIAP DIKERJAKAN` *(`M5` ✅)* | `git pull origin main`, buat `feat/malik-m6-proposal-video`: tulis `docs/proposal/bab-04-fitur-teknologi.md` & `bab-05-sitemap-arsitektur.md` (mencakup desain v2, Globe 3D, Kalkulator 15 negara, `ID \| EN`, `vercel.json`, & `api/`), lalu edit video pitching ≤5 menit (YouTube publik). |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S6`** `🟡 SIAP DIKERJAKAN` *(`S5` ✅)* | `git pull origin main`, buat `feat/shilah-s6-proposal`: tulis Proposal Bab 1–3, 6 (pakai 40 screenshot di `docs/proposal/screenshots/`), 9–10 (kutip `docs/AI_USAGE.md`), tulis naskah video ≤5 menit, lalu gabung Bab 4–5 & 7–8 menjadi PDF ≤30 halaman. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #16; lanjut Bag. 2 di live URL)* | `git pull origin main`, uji live URL `https://nomadscholar.vercel.app/` (3 browser & HP asli: Globe 3D 60 FPS, geser globe `/masuk`, Kalkulator 15 negara, Checklist catatan, `ID \| EN`), perbarui `docs/TEST_REPORT.md` agar `H5` tuntas dan `A6` (Bab 7–8 + rekam demo) terbuka. |
 
 ---
 
