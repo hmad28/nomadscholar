@@ -1382,4 +1382,10 @@ export const INGGRIS: Record<string, string> = {
   'Woudloper, domain publik': 'Woudloper, public domain',
   'St. Gallen, bisnis': 'St. Gallen, business',
   'Yves André  Unine at French Wikiped, domain publik': 'Yves André  Unine at French Wikiped, public domain',
+  'Mulai dari satu langkah kecil hari ini.': 'Start with one small step today.',
+  'Tautan bawah': 'Footer links',
+  'Kembali ke atas': 'Back to top',
+  'Jam di negara tujuan': 'Local time in destination countries',
+  'Di sana sekarang jam berapa?': 'What time is it over there?',
+  'Angka rupiah memakai kurs 24 Desember 2026.': 'Rupiah figures use exchange rates from 24 December 2026.',
 };

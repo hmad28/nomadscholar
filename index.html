@@ -16,8 +16,125 @@
       rel="stylesheet"
     />
     <title>NomadScholar: persiapan kuliah di luar negeri</title>
+    <style>
+      @property --maju {
+        syntax: '<number>';
+        inherits: true;
+        initial-value: 0;
+      }
+      @property --bulat {
+        syntax: '<integer>';
+        inherits: true;
+        initial-value: 0;
+      }
+      @property --lubang {
+        syntax: '<length>';
+        inherits: true;
+        initial-value: 0px;
+      }
+      body {
+        margin: 0;
+        background: #1b0814;
+      }
+      #pembuka {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 50%, #4a1a3a, #1b0814 58%);
+        color: #fff;
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        transition:
+          --maju 0.5s ease-out,
+          --bulat 0.5s ease-out;
+        animation: pembuka-darurat 0s 12s forwards;
+      }
+      #pembuka > * {
+        grid-area: 1 / 1;
+      }
+      .cincin {
+        width: max(248px, calc(var(--lubang) * 2 + 20px));
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: conic-gradient(
+          from -90deg,
+          #62e6c3,
+          #c9b0ff calc(var(--maju) * 0.5%),
+          #ff5a4a calc(var(--maju) * 1%),
+          rgba(255, 255, 255, 0.14) 0
+        );
+        -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+        mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+      }
+      .cahaya {
+        filter: blur(22px);
+        -webkit-mask: none;
+        mask: none;
+        opacity: 0.5;
+      }
+      .angka {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        transition: opacity 0.18s;
+      }
+      .angka b {
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .angka b::before {
+        counter-reset: n var(--bulat);
+        content: counter(n) '%';
+      }
+      .angka span {
+        font: 600 17px 'Figtree', system-ui, sans-serif;
+        color: #f7e4ee;
+      }
+      #pembuka.buka {
+        --lubang: 125vmax;
+        pointer-events: none;
+        transition: --lubang 0.85s cubic-bezier(0.6, 0, 0.3, 1);
+        -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--lubang), #000 calc(var(--lubang) + 1px));
+        mask: radial-gradient(circle at 50% 50%, transparent var(--lubang), #000 calc(var(--lubang) + 1px));
+      }
+      #pembuka.buka .angka {
+        opacity: 0;
+      }
+      @keyframes pembuka-darurat {
+        to {
+          visibility: hidden;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #pembuka.buka {
+          opacity: 0;
+          transition: opacity 0.2s;
+          -webkit-mask: none;
+          mask: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="pembuka" role="progressbar" aria-label="NomadScholar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="cincin cahaya"></div>
+      <div class="cincin"></div>
+      <div class="angka"><b></b><span>Membuka portal</span></div>
+    </div>
+    <script>
+      // Layar pembuka cuma untuk beranda. Halaman lain langsung tampil.
+      (function (el) {
+        if (location.pathname !== '/') return el.remove();
+        try {
+          if (JSON.parse(localStorage.getItem('nomadscholar_rencana_v1')).bahasa === 'en')
+            el.querySelector('span').textContent = 'Opening the portal';
+        } catch (e) {}
+      })(document.getElementById('pembuka'));
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

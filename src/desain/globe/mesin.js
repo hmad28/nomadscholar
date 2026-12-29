@@ -1,7 +1,5 @@
 // NomadScholar globe engine: kamera digerakkan oleh nilai p (posisi rute), bukan oleh waktu.
 import * as THREE from 'three';
-import ConicPolygonGeometry from 'three-conic-polygon-geometry';
-import geo from './geo.json';
 const R = Math.PI / 180;
 const ll = (lat, lon, r = 1) =>
   new THREE.Vector3(
@@ -56,19 +54,13 @@ const SUN = ll(-23.4, 150); // 24 Des, sekitar 09.00 WIB
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
   ease = (t) => t * t * (3 - 2 * t),
   mix = (a, b, t) => a + (b - a) * t;
-let texP;
-const loadTex = () =>
-  texP ||
-  (texP = Promise.all(
-    ['day', 'night', 'clouds', 'topo'].map((n) =>
-      fetch('/globe/' + n + '.jpg')
-        .then((r) => {
-          if (!r.ok) throw new Error('Tekstur globe gagal dimuat');
-          return r.blob();
-        })
-        .then((b) => createImageBitmap(b, { imageOrientation: 'flipY' })),
-    ),
-  ));
+/** Kebalikan dari simpanSelisih di skrip/panggang-globe.mjs. */
+function urai({ kepala, data }, { posisi, n }, sumbu) {
+  const d = new Int16Array(data, posisi, n * sumbu),
+    hasil = new Int16Array(n * sumbu);
+  for (let s = 0; s < sumbu; s++) for (let i = 0, v = 0; i < n; i++) hasil[i * sumbu + s] = v += d[s * n + i];
+  return hasil;
+}
 const VS = `varying vec3 vP;varying vec3 vW;varying vec2 vUv;void main(){vUv=uv;vP=(modelMatrix*vec4(position,1.)).xyz;vW=vP;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 // lat/lon dihitung per piksel supaya tekstur juga pas di potongan negara
 const COMMON = `uniform sampler2D day,night,clouds,topo;uniform vec3 sun;uniform float cloudAmt,shift;varying vec3 vP;varying vec2 vUv;
@@ -136,14 +128,22 @@ function mount(canvas, o = {}) {
   );
   scene.add(atm);
   // garis pantai & batas negara (vektor, tetap tajam saat zoom)
-  const lp = [];
-  geo.l.forEach((s) => {
-    for (let i = 1; i < s.length; i++) {
-      const a = ll(s[i - 1][1], s[i - 1][0], 1.0007),
-        b = ll(s[i][1], s[i][0], 1.0007);
-      lp.push(a.x, a.y, a.z, b.x, b.y, b.z);
+  const { kepala } = o.bentuk;
+  const gp = urai(o.bentuk, kepala.garis, 2),
+    lp = new Float32Array((kepala.garis.n - kepala.garis.ruas.length) * 6);
+  let titik = 0,
+    isi = 0;
+  for (const banyak of kepala.garis.ruas) {
+    let lalu = null;
+    for (let i = 0; i < banyak; i++, titik++) {
+      const v = ll(gp[titik * 2 + 1] / kepala.skalaGaris, gp[titik * 2] / kepala.skalaGaris, 1.0007);
+      if (lalu) {
+        lp.set([lalu.x, lalu.y, lalu.z, v.x, v.y, v.z], isi);
+        isi += 6;
+      }
+      lalu = v;
     }
-  });
+  }
   const lg = new THREE.BufferGeometry();
   lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
   const lines = new THREE.LineSegments(
@@ -153,12 +153,12 @@ function mount(canvas, o = {}) {
   scene.add(lines);
   // negara tujuan: potongan yang terangkat dari permukaan
   const lands = {};
-  for (const k in geo.c) {
+  for (const k in kepala.negara) {
     const grp = new THREE.Group();
     const m = new THREE.ShaderMaterial({
       uniforms: { ...U, dim: { value: 0 }, hue: { value: new THREE.Vector3(...HUE[k]) } },
       side: THREE.DoubleSide,
-      vertexShader: `varying vec3 vP;varying vec2 vUv;varying float vr;void main(){vUv=uv;vr=length(position);vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+      vertexShader: `varying vec3 vP;varying vec2 vUv;varying float vr;void main(){vUv=vec2(0.);vr=length(position);vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
       fragmentShader:
         COMMON +
         `varying float vr;uniform float dim;uniform vec3 hue;void main(){vec3 n=normalize(vP);vec2 u=uvOf(n);vec3 b=bump(n,u,5.);vec3 d=tx(day,u).rgb;float lum=dot(d,vec3(.3,.6,.1));
@@ -166,12 +166,19 @@ function mount(canvas, o = {}) {
   vec3 top=mix(hue*.86,mix(hue,vec3(1.),.22),clamp(lum*1.5,0.,1.))*clamp(l,.55,1.04);top=mix(top,d*(.35+1.1*clamp(dot(b,sun),0.,1.))+hue*.02,dim);vec3 side=mix(hue*.45,hue*.18+.05,dim);
   gl_FragColor=vec4(vr<.9996?side:top,1.);}`,
     });
-    geo.c[k].forEach((p) => {
-      try {
-        grp.add(new THREE.Mesh(new ConicPolygonGeometry(p, 0.985, 1, false, true, true, k === 'BN' ? 0.5 : 3), m));
-      } catch (e) {}
-    });
-    // ConicPolygonGeometry memakai konvensi sumbu yang sama dengan ll()
+    const info = kepala.negara[k];
+    const lgeo = new THREE.BufferGeometry();
+    lgeo.setAttribute(
+      'position',
+      new THREE.BufferAttribute(
+        Float32Array.from(urai(o.bentuk, info, 3), (v) => v / kepala.skala),
+        3,
+      ),
+    );
+    lgeo.setIndex(
+      new THREE.BufferAttribute(new Uint16Array(urai(o.bentuk, { posisi: info.indeks, n: info.m }, 1).buffer), 1),
+    );
+    grp.add(new THREE.Mesh(lgeo, m));
     grp.userData.m = m;
     scene.add(grp);
     lands[k] = grp;
@@ -528,11 +535,11 @@ function mount(canvas, o = {}) {
         continue;
       }
       if (a.o < 1) {
-        a.o = Math.min(1, a.o + dt / 0.75);
+        a.o = Math.min(1, a.o + dt / 0.6);
         live = true;
       }
       if (a.o >= 1 && a.e < 1) {
-        a.e = Math.min(1, a.e + dt / 1.7);
+        a.e = Math.min(1, a.e + dt / 1.15);
         live = true;
       }
     }
@@ -830,41 +837,44 @@ function mount(canvas, o = {}) {
     }
   }
 
-  loadTex()
-    .then((b) => {
-      if (!alive) return;
-      ['day', 'night', 'clouds', 'topo'].forEach((k, i) => {
-        const t = new THREE.Texture(b[i]);
-        t.flipY = false;
-        t.wrapS = THREE.RepeatWrapping;
-        t.anisotropy = 8;
-        t.colorSpace = THREE.NoColorSpace;
-        t.generateMipmaps = true;
-        t.minFilter = THREE.LinearMipmapLinearFilter;
-        t.needsUpdate = true;
-        U[k].value = t;
-      });
-      dirty = true;
-      size();
-      draw(0);
-      canvas.dataset.ready = '1';
-      if (hero) {
-        if (reduce.matches) {
-          for (const k in P) P[k].o = P[k].e = 1;
-        }
-        P.dest.code = order[0];
-        P.alt.code = order[1];
-        P.home.delay = 0.3;
-        P.dest.delay = 1.5;
-        P.alt.delay = 2.5;
+  const pasang = (k, gambar) => {
+    const lama = U[k].value,
+      t = new THREE.Texture(gambar);
+    t.flipY = false;
+    t.wrapS = THREE.RepeatWrapping;
+    t.anisotropy = 8;
+    t.colorSpace = THREE.NoColorSpace;
+    t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.needsUpdate = true;
+    renderer.initTexture(t);
+    U[k].value = t;
+    if (lama) lama.dispose();
+    dirty = true;
+  };
+  const siap = () => {
+    if (!alive) return;
+    for (const k in o.tekstur) pasang(k, o.tekstur[k]);
+    size();
+    if (hero) {
+      if (reduce.matches) {
+        for (const k in P) P[k].o = P[k].e = 1;
       }
-      draw(0);
-      o.onReady && o.onReady();
-    })
-    .catch(() => {
-      texP = null;
-      if (alive && o.onError) o.onError();
-    });
+      P.dest.code = order[0];
+      P.alt.code = order[1];
+      P.home.delay = 0.15;
+      P.dest.delay = 0.55;
+      P.alt.delay = 0.95;
+    }
+    draw(0);
+    canvas.dataset.ready = '1';
+    o.onReady && o.onReady();
+  };
+  // Shader disiapkan di belakang layar supaya halaman tidak sempat membeku.
+  renderer
+    .compileAsync(scene, cam)
+    .then(siap, siap)
+    .catch(() => alive && o.onError && o.onError());
   const io = new IntersectionObserver((e) => {
     vis = e[0].isIntersecting;
   });
@@ -959,6 +969,7 @@ function mount(canvas, o = {}) {
       yT = pT = 0;
       dirty = true;
     },
+    pasang,
     to(v) {
       target = v;
     },

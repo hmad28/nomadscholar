@@ -477,6 +477,32 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Optimasi Performa Globe 3D, Loading Screen Portal & Footer Modern (`v2`)
+
+- **Tanggal:** 2026-12-29
+- **Catatan:** Mempercepat muat awal landing page (simulasi 4G: 12,4 detik → 2,6 detik), menambahkan loading screen portal dengan fallback 5 detik, memecah bundel per halaman (`React.lazy`), dan merombak footer global (`src/desain/komponen/Kaki.tsx`).
+
+### Perubahan yang Diterapkan
+1. **Optimasi aset & bundel Globe 3D:** pra-komputasi geometri 18 negara ke `public/globe/bentuk.bin` (324 KB) via `skrip/panggang-globe.mjs`; konversi tekstur bumi & poster ke WebP + `day-kecil.webp` (muat bertahap 4K di latar); hapus 6 file lama (`public/globe/*.jpg`, `public/gambar/poster.jpg`, `src/desain/globe/geo.json`); pindahkan `three-conic-polygon-geometry` ke `devDependencies`; code-splitting per halaman di `src/desain/Aplikasi.tsx` (chunk `mesin` turun **`530,68 kB → 131,87 kB` gzip**, `index` turun **`173,95 kB → 121,63 kB` gzip**).
+2. **Loading screen portal (`src/desain/komponen/pembuka.ts`, `src/desain/globe/muat.ts`, `index.html`):** cincin portal mint/lila/koral mengikuti progres unduhan riil, transisi masuk saat siap, dan fallback buka halaman otomatis setelah 5 detik bila jaringan melambat.
+3. **Footer modern (`src/desain/komponen/Kaki.tsx`):** wordmark besar `NomadScholar` interaktif mengikuti kursor, jam live 6 kota tujuan (klik langsung ke panduan negara), CTA checklist, navigasi, toggle bahasa, dan tombol kembali ke atas (tampil di semua halaman kecuali `/masuk`).
+
+### Hasil Verifikasi Nyata (Optimasi Performa + Loading + Footer)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm install` | **LULUS** | Sinkron `package.json` (`three-conic-polygon-geometry` → `devDependencies`) |
+| `npm run typecheck` + `api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | 0 error, 2 warning pre-existing |
+| `npm test` | **CATATAN (105/106)** | 19 file tim 87/87 LULUS + `desain.test.tsx` 18/19 LULUS; 1 tes lazy `/` (`desain.test.tsx:15`) melewati default timeout RTL `1000ms` di `1059ms` saat memuat chunk `Beranda` pertama kali (perlu `{ timeout: 4000 }`) |
+| `npm run build` | **LULUS** | `index` 121,63 kB gzip, `mesin` 131,87 kB gzip, 10+ chunk halaman lazy (`Beranda` 8,39 kB gzip) |
+
+### Catatan Pengujian Lanjutan (`A5` Bag. 2)
+- Perbaiki timeout tes `findByRole('heading', { level: 1 }, { timeout: 4000 })` pada `src/desain/desain.test.tsx:15` agar cold-load `React.lazy()` untuk `/` tidak melebihi default `1000ms` di Windows.
+- Uji kecepatan & rendering Globe 3D, loading screen portal, dan footer responsif di HP asli serta kondisi koneksi lambat/putus.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

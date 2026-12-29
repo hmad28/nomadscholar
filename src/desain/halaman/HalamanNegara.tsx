@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { MAKS_FOKUS } from '../data/fokus';
 import { NEGARA, type Pasangan } from '../data/negara';
 import type { Globe } from '../globe/mesin.js';
+import { muatGlobe, muatTeksturTajam } from '../globe/muat';
 import { Nav } from '../komponen/Nav';
 import { balik, pilihFokus, ubah, useRencana } from '../rencana';
 import { useBahasa } from '../bahasa';
@@ -54,18 +55,26 @@ export function HalamanNegara() {
 
   useEffect(() => {
     let pergi = false;
-    import('../globe/mesin.js')
-      .then(({ mount }) => {
+    let tajam = 0;
+    muatGlobe()
+      .then(({ mount, bentuk, tekstur }) => {
         const cv = cvRef.current;
         if (pergi || !cv) return;
         const awal = { lat: 14, lon: 96, tr: 0, d: 4.4, pitch: 0, ox: 0.18 };
         globe.current = mount(cv, {
+          bentuk,
+          tekstur,
           stops: [awal, awal],
           route: false,
           speed: 2.6,
           dragOn: boxRef.current,
           onReady: () => {
             setLive(true);
+            tajam = window.setTimeout(() => {
+              void muatTeksturTajam().then((g) => {
+                if (g && !pergi) globe.current?.pasang('day', g);
+              });
+            }, 1500);
             if (globe.current) globe.current.fly(pandang(globe.current, atRef.current, cv.clientWidth));
           },
         });
@@ -73,6 +82,7 @@ export function HalamanNegara() {
       .catch(() => undefined); // Tanpa WebGL, foto negaranya tetap tampil.
     return () => {
       pergi = true;
+      window.clearTimeout(tajam);
       globe.current?.destroy();
       globe.current = null;
     };

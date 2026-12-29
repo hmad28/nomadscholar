@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BingkaiGlobe, Globe } from '../globe/mesin.js';
+import { muatGlobe, muatTeksturTajam } from '../globe/muat';
+import { Kaki } from '../komponen/Kaki';
 import { Nav } from '../komponen/Nav';
+import { tutupPembuka } from '../komponen/pembuka';
 import { useBahasa } from '../bahasa';
 
 const TUJUAN = [
@@ -55,12 +58,15 @@ function geser(el: HTMLElement | null, x: number, y: number, on: boolean, tap: b
   el.style.pointerEvents = on && tap ? 'auto' : 'none';
 }
 
+const TUNGGU_MAKS = 5000;
+
 export function Beranda() {
   const { tr, trs } = useBahasa();
   const [sel, setSel] = useState('JP');
   const [i, setI] = useState(0);
   const [solid, setSolid] = useState(false);
   const [no3d, setNo3d] = useState(false);
+  const [lambat, setLambat] = useState(false);
   const cvRef = useRef<HTMLCanvasElement>(null);
   const scRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
@@ -123,10 +129,24 @@ export function Beranda() {
     };
     sc.addEventListener('scroll', atur, { passive: true });
     window.addEventListener('resize', atur);
-    import('../globe/mesin.js')
-      .then(({ mount }) => {
+    let tajam = 0;
+    // Kalau jaringannya lambat, tampilkan gambar dulu dan biarkan orang mulai membaca.
+    const batas = window.setTimeout(() => {
+      setLambat(true);
+      tutupPembuka();
+    }, TUNGGU_MAKS);
+    const gagal = () => {
+      if (pergi) return;
+      window.clearTimeout(batas);
+      setNo3d(true);
+      tutupPembuka();
+    };
+    muatGlobe()
+      .then(({ mount, bentuk, tekstur }) => {
         if (pergi || !cvRef.current) return;
         globe.current = mount(cvRef.current, {
+          bentuk,
+          tekstur,
           dragOn: sc,
           order: kodeUrut(selRef.current),
           layout: (W, H) =>
@@ -142,17 +162,27 @@ export function Beranda() {
                   dest: [0.8 * W, 0.345 * H, 0.152 * H],
                 },
           onFrame: tempatkan,
-          onError: () => setNo3d(true),
+          onError: gagal,
+          onReady: () => {
+            window.clearTimeout(batas);
+            setLambat(false);
+            tutupPembuka();
+            tajam = window.setTimeout(() => {
+              void muatTeksturTajam().then((g) => {
+                if (g && !pergi) globe.current?.pasang('day', g);
+              });
+            }, 3500);
+          },
         });
-        if (!globe.current) setNo3d(true);
+        if (!globe.current) gagal();
         atur();
       })
-      .catch(() => {
-        if (!pergi) setNo3d(true);
-      });
+      .catch(gagal);
     atur();
     return () => {
       pergi = true;
+      window.clearTimeout(batas);
+      window.clearTimeout(tajam);
       sc.removeEventListener('scroll', atur);
       window.removeEventListener('resize', atur);
       globe.current?.destroy();
@@ -182,7 +212,7 @@ export function Beranda() {
     lHome,
     lDest,
     lAlt,
-    waiting: no3d && i === 0,
+    waiting: (no3d || lambat) && i === 0,
     destName: urut[0].name,
     altLabel: tr('atau {negara}?', { negara: urut[1].name }),
     pickAlt: () => pilih(urut[1].c),
@@ -233,7 +263,7 @@ export function Beranda() {
       {v.waiting && (
         <img
           className="poster"
-          src="/gambar/poster.jpg"
+          src="/gambar/poster.webp"
           alt=""
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
@@ -246,6 +276,7 @@ export function Beranda() {
       />
       <div
         ref={v.scRef}
+        data-gulir
         tabIndex={0}
         aria-label={tr('Isi halaman beranda')}
         style={{
@@ -409,6 +440,7 @@ export function Beranda() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                     <img
+                      loading="lazy"
                       className="fl"
                       src={s.flag}
                       alt=""
@@ -692,8 +724,8 @@ export function Beranda() {
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
-                            backgroundImage: 'url(/gambar/kampus/jp.webp)',
-                            backgroundSize: '500% 500%',
+                            backgroundImage: 'url(/gambar/kampus/jp-kecil.webp)',
+                            backgroundSize: '400% 100%',
                             backgroundPosition: '0% 0%',
                           }}
                         />
@@ -706,9 +738,9 @@ export function Beranda() {
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
-                            backgroundImage: 'url(/gambar/kampus/jp.webp)',
-                            backgroundSize: '500% 500%',
-                            backgroundPosition: '25% 0%',
+                            backgroundImage: 'url(/gambar/kampus/jp-kecil.webp)',
+                            backgroundSize: '400% 100%',
+                            backgroundPosition: '33.333% 0%',
                           }}
                         />
                         <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>{tr('Univ. Kyoto')}</div>
@@ -720,9 +752,9 @@ export function Beranda() {
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
-                            backgroundImage: 'url(/gambar/kampus/jp.webp)',
-                            backgroundSize: '500% 500%',
-                            backgroundPosition: '75% 0%',
+                            backgroundImage: 'url(/gambar/kampus/jp-kecil.webp)',
+                            backgroundSize: '400% 100%',
+                            backgroundPosition: '66.667% 0%',
                           }}
                         />
                         <div style={{ marginTop: '5px', fontSize: '15px', fontWeight: 600 }}>{tr('Univ. Osaka')}</div>
@@ -734,8 +766,8 @@ export function Beranda() {
                           style={{
                             aspectRatio: '3 / 2',
                             borderRadius: '10px',
-                            backgroundImage: 'url(/gambar/kampus/jp.webp)',
-                            backgroundSize: '500% 500%',
+                            backgroundImage: 'url(/gambar/kampus/jp-kecil.webp)',
+                            backgroundSize: '400% 100%',
                             backgroundPosition: '100% 0%',
                           }}
                         />
@@ -1030,7 +1062,7 @@ export function Beranda() {
                     borderTop: '1.5px solid #2FA88A',
                   }}
                 >
-                  <img className="fl" src="/gambar/bendera/hu.webp" alt="" style={{ width: '64px' }} />
+                  <img loading="lazy" className="fl" src="/gambar/bendera/hu.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
                     <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('15 Januari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
@@ -1051,7 +1083,7 @@ export function Beranda() {
                     borderTop: '1.5px solid #2FA88A',
                   }}
                 >
-                  <img className="fl" src="/gambar/bendera/fi.webp" alt="" style={{ width: '64px' }} />
+                  <img loading="lazy" className="fl" src="/gambar/bendera/fi.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
                     <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('22 Januari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
@@ -1072,7 +1104,7 @@ export function Beranda() {
                     borderTop: '1.5px solid #2FA88A',
                   }}
                 >
-                  <img className="fl" src="/gambar/bendera/cn.webp" alt="" style={{ width: '64px' }} />
+                  <img loading="lazy" className="fl" src="/gambar/bendera/cn.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
                     <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('14 Februari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
@@ -1093,7 +1125,7 @@ export function Beranda() {
                     borderTop: '1.5px solid #2FA88A',
                   }}
                 >
-                  <img className="fl" src="/gambar/bendera/bn.webp" alt="" style={{ width: '64px' }} />
+                  <img loading="lazy" className="fl" src="/gambar/bendera/bn.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
                     <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('15 Februari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
@@ -1114,7 +1146,7 @@ export function Beranda() {
                     borderTop: '1.5px solid #2FA88A',
                   }}
                 >
-                  <img className="fl" src="/gambar/bendera/tr.webp" alt="" style={{ width: '64px' }} />
+                  <img loading="lazy" className="fl" src="/gambar/bendera/tr.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
                     <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('20 Februari 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
@@ -1135,7 +1167,7 @@ export function Beranda() {
                     borderTop: '1.5px solid #2FA88A',
                   }}
                 >
-                  <img className="fl" src="/gambar/bendera/tw.webp" alt="" style={{ width: '64px' }} />
+                  <img loading="lazy" className="fl" src="/gambar/bendera/tw.webp" alt="" style={{ width: '64px' }} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 24px' }}>
                     <b style={{ flex: '0 0 200px', fontSize: '21px' }}>{tr('15 Maret 2027')}</b>
                     <div style={{ flex: '1 1 320px' }}>
@@ -1424,6 +1456,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/jp.webp"
                     alt=""
@@ -1445,6 +1478,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/kr.webp"
                     alt=""
@@ -1466,6 +1500,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/cn.webp"
                     alt=""
@@ -1487,6 +1522,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/tr.webp"
                     alt=""
@@ -1510,6 +1546,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/hu.webp"
                     alt=""
@@ -1533,6 +1570,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/bn.webp"
                     alt=""
@@ -1554,6 +1592,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/sa.webp"
                     alt=""
@@ -1575,6 +1614,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/de.webp"
                     alt=""
@@ -1598,6 +1638,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/ru.webp"
                     alt=""
@@ -1621,6 +1662,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/ca.webp"
                     alt=""
@@ -1644,6 +1686,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/tw.webp"
                     alt=""
@@ -1667,6 +1710,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/fi.webp"
                     alt=""
@@ -1690,6 +1734,7 @@ export function Beranda() {
                   }}
                 >
                   <img
+                    loading="lazy"
                     className="fl"
                     src="/gambar/bendera/nl.webp"
                     alt=""
@@ -1735,6 +1780,7 @@ export function Beranda() {
                     }}
                   >
                     <img
+                      loading="lazy"
                       className="fl"
                       src="/gambar/bendera/au.webp"
                       alt=""
@@ -1758,6 +1804,7 @@ export function Beranda() {
                     }}
                   >
                     <img
+                      loading="lazy"
                       className="fl"
                       src="/gambar/bendera/no.webp"
                       alt=""
@@ -1781,6 +1828,7 @@ export function Beranda() {
                     }}
                   >
                     <img
+                      loading="lazy"
                       className="fl"
                       src="/gambar/bendera/ch.webp"
                       alt=""
@@ -1804,6 +1852,7 @@ export function Beranda() {
                     }}
                   >
                     <img
+                      loading="lazy"
                       className="fl"
                       src="/gambar/bendera/co.webp"
                       alt=""
@@ -1944,30 +1993,7 @@ export function Beranda() {
               </div>
             </div>
           </section>
-          <footer style={{ background: '#1B0814', color: '#FFFFFF' }}>
-            <div
-              style={{
-                maxWidth: '1440px',
-                margin: '0 auto',
-                boxSizing: 'border-box',
-                padding: '40px clamp(20px, 5.5vw, 80px)',
-                display: 'flex',
-                flexWrap: 'wrap',
-                justifyContent: 'space-between',
-                gap: '12px 48px',
-              }}
-            >
-              <b>NomadScholar</b>
-              <p style={{ margin: 0, maxWidth: '620px', fontSize: '16px', color: '#EBD3E1' }}>
-                {tr(
-                  'Panduan persiapan kuliah di luar negeri dari Young Explorers Network. Angka rupiah memakai kurs 24 Desember 2026.',
-                )}{' '}
-                <Link to={'/about'} style={{ color: '#FFFFFF' }}>
-                  {tr('Tentang kami')}
-                </Link>
-              </p>
-            </div>
-          </footer>
+          <Kaki />
         </div>
       </div>
       <div

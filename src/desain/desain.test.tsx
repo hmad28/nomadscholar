@@ -5,17 +5,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Aplikasi } from './Aplikasi';
 import { KOSONG, KUNCI, muatUlang, periksa, pilihFokus, poin, type Rencana } from './rencana';
 
-const tampilkan = (alamat: string) => {
+const tampilkan = async (alamat: string) => {
   muatUlang();
   render(
     <MemoryRouter initialEntries={[alamat]}>
       <Aplikasi />
     </MemoryRouter>,
   );
+  await screen.findByRole('heading', { level: 1 });
 };
-const buka = (alamat: string, isi: Partial<Rencana> = {}) => {
+const buka = async (alamat: string, isi: Partial<Rencana> = {}) => {
   localStorage.setItem(KUNCI, JSON.stringify({ ...KOSONG, ...isi }));
-  tampilkan(alamat);
+  await tampilkan(alamat);
 };
 const RARA = { akun: { nama: 'Rara', email: 'rara@contoh.com', kelas: 1 }, masuk: true };
 
@@ -48,59 +49,59 @@ describe('Isian pengguna', () => {
 });
 
 describe('Halaman', () => {
-  it('mengarahkan tamu dari paspor ke halaman masuk', () => {
-    buka('/dossier');
+  it('mengarahkan tamu dari paspor ke halaman masuk', async () => {
+    await buka('/dossier');
     expect(screen.getByRole('heading', { name: 'Bikin akun' })).toBeInTheDocument();
   });
 
-  it('menutup komunitas untuk tamu', () => {
-    buka('/komunitas');
+  it('menutup komunitas untuk tamu', async () => {
+    await buka('/komunitas');
     expect(screen.getByRole('heading', { name: 'Masuk dulu buat ikut ngobrol' })).toBeInTheDocument();
   });
 
-  it('tetap tampil setelah pindah halaman lewat menu', () => {
-    buka('/checklist');
-    fireEvent.click(screen.getByRole('link', { name: 'Tim belajar' }));
-    expect(screen.getByRole('heading', { name: 'Tim belajar' })).toBeInTheDocument();
+  it('tetap tampil setelah pindah halaman lewat menu', async () => {
+    await buka('/checklist');
+    fireEvent.click(screen.getAllByRole('link', { name: 'Tim belajar' })[0]);
+    expect(await screen.findByRole('heading', { name: 'Tim belajar' })).toBeInTheDocument();
   });
 
-  it('menyimpan centang checklist dan menampilkannya di paspor', () => {
-    buka('/checklist', RARA);
+  it('menyimpan centang checklist dan menampilkannya di paspor', async () => {
+    await buka('/checklist', RARA);
     fireEvent.click(screen.getByRole('checkbox', { name: 'Pilih 2 negara tujuan' }));
     cleanup();
-    tampilkan('/dossier');
+    await tampilkan('/dossier');
     expect(screen.getByText('Rara, kelas 11')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Stempel NEGARA' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Stempel PASPOR, belum didapat' })).toBeInTheDocument();
   });
 
-  it('memberi stempel setelah semua langkah kecil dicentang', () => {
-    buka('/tracks/paspor');
+  it('memberi stempel setelah semua langkah kecil dicentang', async () => {
+    await buka('/tracks/paspor');
     expect(screen.getByRole('button', { name: 'Tandai selesai' })).toBeDisabled();
     screen.getAllByRole('checkbox').forEach((c) => fireEvent.click(c));
     fireEvent.click(screen.getByRole('button', { name: 'Tandai selesai' }));
     expect(screen.getByRole('button', { name: 'Sudah selesai' })).toBeDisabled();
   });
 
-  it('menampilkan halaman tidak ada untuk langkah yang salah', () => {
-    buka('/tracks/ngawur');
+  it('menampilkan halaman tidak ada untuk langkah yang salah', async () => {
+    await buka('/tracks/ngawur');
     expect(screen.getByRole('heading', { name: 'Halaman ini nggak ada' })).toBeInTheDocument();
   });
 
-  it('mengganti bahasa lewat tombol dan mengingatnya', () => {
-    buka('/checklist');
+  it('mengganti bahasa lewat tombol dan mengingatnya', async () => {
+    await buka('/checklist');
     fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
     expect(screen.getByRole('heading', { name: 'Preparation checklist' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
     cleanup();
-    tampilkan('/squads');
+    await tampilkan('/squads');
     expect(screen.getByRole('heading', { name: 'Study teams' })).toBeInTheDocument();
   });
 
   it.each(['/', '/explore', '/checklist', '/tracks/paspor', '/dossier', '/komunitas', '/squads', '/about', '/ngawur'])(
     'tidak menyisakan bahasa Indonesia di versi Inggris: %s',
-    (alamat) => {
-      buka(alamat, { ...RARA, bahasa: 'en', fokus: ['JP', 'HU'], selesai: { negara: '2026-12-24' } });
+    async (alamat) => {
+      await buka(alamat, { ...RARA, bahasa: 'en', fokus: ['JP', 'HU'], selesai: { negara: '2026-12-24' } });
       expect(document.body.textContent).not.toMatch(/\b(yang|kamu|dari|untuk|dengan|biaya|belum|sudah|juta|negara)\b/i);
     },
   );

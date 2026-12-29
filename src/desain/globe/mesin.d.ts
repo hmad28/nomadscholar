@@ -32,9 +32,32 @@ export interface BingkaiGlobe {
   hero: { h: number; dest: BumiHero; home: BumiHero; alt: BumiHero } | null;
 }
 
+interface Larik {
+  n: number;
+  posisi: number;
+}
+
+/** Hasil skrip/panggang-globe.mjs. */
+export interface Bentuk {
+  kepala: {
+    skala: number;
+    skalaGaris: number;
+    negara: Record<string, Larik & { m: number; indeks: number }>;
+    garis: Larik & { ruas: number[] };
+  };
+  data: ArrayBuffer;
+}
+
+export type NamaTekstur = 'day' | 'night' | 'clouds' | 'topo';
+
+export interface Aset {
+  bentuk: Bentuk;
+  tekstur: Record<NamaTekstur, ImageBitmap>;
+}
+
 type Lingkaran = [x: number, y: number, r: number];
 
-export interface OpsiGlobe {
+export interface OpsiGlobe extends Aset {
   dragOn?: HTMLElement | null;
   order?: string[];
   stops?: TitikPandang[];
@@ -51,8 +74,10 @@ export interface Globe {
   setOrder(urutan: string[]): void;
   fly(tujuan: TitikPandang): void;
   to(p: number): void;
+  /** Mengganti satu tekstur, misalnya dengan versi yang lebih tajam. */
+  pasang(nama: NamaTekstur, gambar: ImageBitmap): void;
   destroy(): void;
 }
 
 /** Mengembalikan null kalau perangkat tidak mendukung WebGL. */
-export function mount(canvas: HTMLCanvasElement, opsi?: OpsiGlobe): Globe | null;
+export function mount(canvas: HTMLCanvasElement, opsi: OpsiGlobe): Globe | null;
