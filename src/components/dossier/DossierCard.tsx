@@ -25,7 +25,7 @@ function getInitials(name: string | null | undefined): string {
   return `${parts[0][0] ?? ''}${parts[1][0] ?? ''}`.toUpperCase();
 }
 
-export function buildDossierNumber(name: string | null | undefined, xp: number): string {
+function buildDossierNumber(name: string | null | undefined, xp: number): string {
   const safeName = (name ?? '').trim();
   const safeXp = Number.isFinite(xp) && xp > 0 ? Math.round(xp) : 0;
   const initials = getInitials(safeName);

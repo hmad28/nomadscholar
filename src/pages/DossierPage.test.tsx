@@ -67,6 +67,10 @@ describe('DossierPage (A4)', () => {
     expect(
       screen.getByRole('heading', { name: 'Lengkapi profil penjelajahmu' }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Isi profil' })).toHaveAttribute(
+      'href',
+      '/about',
+    );
     unmount();
 
     seedState({

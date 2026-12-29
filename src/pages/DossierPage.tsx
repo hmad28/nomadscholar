@@ -4,13 +4,13 @@ import {
   Compass,
   FileCheck2,
   Trash2,
-  UserCircle2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DossierCard } from '../components/dossier/DossierCard';
 import { GlobalChecklist } from '../components/dossier/GlobalChecklist';
 import { ReadinessRing } from '../components/dossier/ReadinessRing';
 import { VisaStamp } from '../components/dossier/VisaStamp';
+import { ProfilePrompt } from '../components/profile';
 import {
   Badge,
   Button,
@@ -130,42 +130,7 @@ export function DossierPage() {
         </div>
       </Card>
 
-      {state.profile === null ? (
-        <Card
-          as="section"
-          accent="leadership"
-          className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="flex items-start gap-3">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-amber-light text-amber-ink"
-            >
-              <UserCircle2 className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 className="font-heading text-base font-bold text-ink">
-                {L({
-                  id: 'Lengkapi profil penjelajahmu',
-                  en: 'Complete your explorer profile',
-                })}
-              </h2>
-              <p className="mt-0.5 text-sm leading-relaxed text-ink-muted">
-                {L({
-                  id: 'Tambahkan nama, sekolah, dan minat agar nomor dossier serta rekomendasi belajarmu tampil sesuai profil.',
-                  en: 'Add your name, school, and interests so your dossier number and learning focus match your profile.',
-                })}
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/explore"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-control bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky motion-reduce:transition-none"
-          >
-            {t('home.exploreCta')}
-          </Link>
-        </Card>
-      ) : null}
+      <ProfilePrompt />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="min-w-0 lg:col-span-2">

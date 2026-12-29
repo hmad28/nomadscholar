@@ -71,9 +71,9 @@ describe('SquadsPage (A3)', () => {
     expect(
       screen.getByRole('heading', { name: 'Lengkapi profil penjelajahmu' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Buka dossier' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Isi profil' })).toHaveAttribute(
       'href',
-      '/dossier',
+      '/about',
     );
     unmount();
 
