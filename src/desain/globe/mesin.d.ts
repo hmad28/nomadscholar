@@ -29,7 +29,13 @@ export interface BingkaiGlobe {
   pins: Record<string, PinLayar>;
   W: number;
   H: number;
-  hero: { h: number; dest: BumiHero; home: BumiHero; alt: BumiHero } | null;
+  hero: {
+    h: number;
+    /** 0 terpisah, 1 bertabrakan. */ dekat: number;
+    dest: BumiHero;
+    home: BumiHero;
+    alt: BumiHero;
+  } | null;
 }
 
 interface Larik {

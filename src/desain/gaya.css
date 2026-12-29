@@ -1297,3 +1297,16 @@ summary:hover {
     margin-left: auto;
   }
 }
+
+/* Penanda kalau yang tampil foto kota, bukan gedung kampusnya */
+.kota-label {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: #62e6c3;
+  color: #2a0b20;
+  font-size: 14px;
+  font-weight: 700;
+}

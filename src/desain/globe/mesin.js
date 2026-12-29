@@ -96,6 +96,129 @@ const LEMAH =
   (navigator.deviceMemory || 8) <= 4 ||
   (navigator.hardwareConcurrency || 8) <= 4;
 const LEBAR_HP = 760;
+/** Bola yang sudah dipotong menjadi keping tak beraturan. Tiap titik tahu keping mana yang memilikinya. */
+function buatPecahan(U, time, derau) {
+  const dasar = new THREE.IcosahedronGeometry(1, 2).attributes.position,
+    pos = [],
+    pusat = [],
+    info = [];
+  const goyang = (i) => {
+    // Titik yang sama selalu bergeser sama jauh, jadi antar-keping tetap rapat sebelum pecah.
+    const v = new THREE.Vector3().fromBufferAttribute(dasar, i),
+      h = (a) => Math.sin(Math.round(v.x * 99) * a + Math.round(v.y * 99) * 7.3 + Math.round(v.z * 99) * 3.1) * 0.12;
+    return new THREE.Vector3(v.x + h(1.7), v.y + h(2.9), v.z + h(4.1)).normalize();
+  };
+  const S = 3;
+  for (let f = 0; f < dasar.count; f += 3) {
+    const A = goyang(f),
+      B = goyang(f + 1),
+      C = goyang(f + 2),
+      G = A.clone().add(B).add(C).normalize(),
+      acak = Math.abs(Math.sin(f * 12.9898) * 43758.5453) % 1,
+      dalam = G.clone().multiplyScalar(0.5 + acak * 0.32);
+    const titik = (i, j) =>
+      A.clone()
+        .multiplyScalar(S - i - j)
+        .addScaledVector(B, i)
+        .addScaledVector(C, j)
+        .normalize();
+    const taruh = (v, sisi) => {
+      pos.push(v.x, v.y, v.z);
+      pusat.push(G.x, G.y, G.z);
+      info.push(acak, sisi);
+    };
+    for (let i = 0; i < S; i++)
+      for (let j = 0; j < S - i; j++) {
+        [titik(i, j), titik(i + 1, j), titik(i, j + 1)].forEach((v) => taruh(v, 0));
+        if (i + j < S - 1) [titik(i + 1, j), titik(i + 1, j + 1), titik(i, j + 1)].forEach((v) => taruh(v, 0));
+      }
+    for (let i = 0; i < S; i++)
+      for (const [a, b] of [
+        [titik(i, 0), titik(i + 1, 0)],
+        [titik(S - i, i), titik(S - i - 1, i + 1)],
+        [titik(0, S - i), titik(0, S - i - 1)],
+      ]) {
+        taruh(b, 1);
+        taruh(a, 1);
+        taruh(dalam, 1);
+      }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('pusat', new THREE.Float32BufferAttribute(pusat, 3));
+  g.setAttribute('info', new THREE.Float32BufferAttribute(info, 2));
+  const u = { ...U, time, derau: { value: derau }, t: { value: 0 }, dorong: { value: new THREE.Vector3() } };
+  const mesh = new THREE.Mesh(
+    g,
+    new THREE.ShaderMaterial({
+      uniforms: u,
+      side: THREE.DoubleSide,
+      vertexShader: `attribute vec3 pusat;attribute vec2 info;uniform float t;uniform vec3 dorong;varying vec3 vP,vN;varying vec2 vI;
+  vec3 putar(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}
+  void main(){vP=position;vI=info;float r=info.x;vec3 k=normalize(vec3(sin(r*40.),cos(r*71.),sin(r*113.)+.01));float a=(1.-exp(-t*.9))*(r-.35)*5.;
+  float jauh=(1.-exp(-t*1.05))*(.35+2.9*r*r*r);vec3 titik=pusat*.8;vec3 p=putar(position-titik,k,a)*(1.-smoothstep(1.5,3.3,t+r*.5));vN=putar(normalize(position),k,a);
+  p+=titik+(pusat*.85+dorong*(.35+r*.7))*jauh;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+      fragmentShader: `uniform sampler2D day,derau;uniform vec3 sun;uniform float t;varying vec3 vP,vN;varying vec2 vI;
+  void main(){vec3 n=normalize(vP);vec2 u=vec2(atan(n.x,n.z)/6.2831853+.5,asin(clamp(n.y,-1.,1.))/3.14159265+.5);float dingin=exp(-t*.75);
+  float g=textureLod(derau,vP.xy*.045+vP.z*.03,0.).r;vec3 c;
+  if(vI.y<.5){c=textureLod(day,u,1.).rgb*(.24+1.15*max(dot(normalize(vN),sun),0.));c=mix(c,vec3(1.,.36,.10)*(.6+g),dingin*.42*smoothstep(.35,.8,g));}
+  else{float l=smoothstep(.5,1.,length(vP));vec3 batu=mix(vec3(.20,.11,.10),vec3(.36,.25,.21),l)*(.45+g);float urat=smoothstep(.52,.8,g+.35*dingin*(1.-l));c=mix(batu,mix(vec3(1.,.74,.28),vec3(1.,.26,.06),l),urat*(.15+.85*dingin));}
+  gl_FragColor=vec4(c,1.);}`,
+    }),
+  );
+  mesh.frustumCulled = false;
+  mesh.visible = false;
+  return { mesh, u };
+}
+/** Cahaya di antara tiga bumi, kilat saat bertabrakan, gelombang kejut, dan percikan. Digambar di atas semuanya. */
+function buatLedakan(time) {
+  const u = {
+    time,
+    t: { value: -1 },
+    dekat: { value: 0 },
+    asp: { value: 1 },
+    pusat: { value: new THREE.Vector3() },
+    dpr: { value: 1 },
+  };
+  const layar = new THREE.Mesh(
+    new THREE.PlaneGeometry(2, 2),
+    new THREE.ShaderMaterial({
+      uniforms: u,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `varying vec2 q;void main(){q=position.xy;gl_Position=vec4(position.xy,0.,1.);}`,
+      fragmentShader: `uniform float t,dekat,asp,time;uniform vec3 pusat;varying vec2 q;void main(){vec2 p=vec2(q.x*asp,q.y)-vec2(pusat.x*asp,pusat.y);float d=length(p)/pusat.z;vec3 c=vec3(0.);
+  if(t<0.){float g=pow(dekat,3.)*(.85+.15*sin(time*31.));c=vec3(1.,.34,.12)*exp(-d*d*.55)*g*.9+vec3(1.,.8,.5)*exp(-d*d*4.)*g;}
+  else{float k=exp(-t*3.4);c=vec3(1.,.93,.82)*k*1.5*exp(-d*.16)+vec3(1.,.42,.14)*exp(-t*1.3)*exp(-d*d*.16)*.9;float r=d-t*7.5;c+=vec3(1.,.72,.5)*exp(-r*r*5.)*exp(-t*2.4)*.8;}
+  gl_FragColor=vec4(c,1.);}`,
+    }),
+  );
+  const N = 260,
+    acak = new Float32Array(N * 4);
+  let z = 77;
+  for (let i = 0; i < N * 4; i++) acak[i] = (z = (z * 16807) % 2147483647) / 2147483647;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  g.setAttribute('s', new THREE.BufferAttribute(acak, 4));
+  const percik = new THREE.Points(
+    g,
+    new THREE.ShaderMaterial({
+      uniforms: u,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `attribute vec4 s;uniform float t,asp,dpr;uniform vec3 pusat;varying float l;void main(){float a=s.x*6.2832,j=(1.-exp(-t*(1.+s.z)))*(1.5+7.*s.y)*pusat.z;vec2 p=pusat.xy+vec2(cos(a)/asp,sin(a))*j;l=clamp(1.-t/(1.3+2.*s.w),0.,1.);gl_Position=vec4(p,0.,1.);gl_PointSize=dpr*(1.5+4.5*s.w*s.w)*l;}`,
+      fragmentShader: `varying float l;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(vec3(1.,.30,.08),vec3(1.,.9,.66),l),smoothstep(.5,.08,d)*l);}`,
+    }),
+  );
+  layar.frustumCulled = percik.frustumCulled = false;
+  const scene = new THREE.Scene();
+  scene.add(layar, percik);
+  return { scene, u, percik };
+}
 function mount(canvas, o = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let renderer;
@@ -537,9 +660,140 @@ function mount(canvas, o = {}) {
     g.add(hole, fire, emb);
     g.visible = false;
     scene.add(g);
-    return { g, u, o: 0, e: 0, delay: 0, next: null, tilt: 0 };
+    return { g, u, o: 0, e: 0, c: 0, delay: 0, next: null, tilt: 0 };
   }
   const P = hero ? { home: portal('home', 1.7), dest: portal('dest', 5.3), alt: portal('alt', 9.1) } : null;
+  // ---------- bumi pecah ----------
+  const pecah = hero ? buatPecahan(U, time, derau) : null;
+  if (pecah) scene.add(pecah.mesh);
+  const ledak = hero ? buatLedakan(time) : null;
+  // Pesawat kecil dengan jejak yang mengitari bumi setelah portalnya menutup.
+  const jalur = new THREE.CatmullRomCurve3(
+    Array.from({ length: 48 }, (_, i) => {
+      const a = (i / 48) * Math.PI * 2;
+      return new THREE.Vector3(Math.cos(a) * 1.07, 0, Math.sin(a) * 1.07);
+    }),
+    true,
+  );
+  const jejak = new THREE.Mesh(
+    new THREE.TubeGeometry(jalur, 160, 0.0055, 5, true),
+    new THREE.ShaderMaterial({
+      uniforms: { kepala: { value: 0 }, op: { value: 0 } },
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `varying float x;void main(){x=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader: `uniform float kepala,op;varying float x;void main(){float d=fract(kepala-x);if(d>.3)discard;float a=1.-d/.3;gl_FragColor=vec4(1.,.97,.98,a*a*op*.85);}`,
+    }),
+  );
+  jejak.renderOrder = 1;
+  const pesawat = new THREE.Mesh(plane.geometry, plane.material);
+  pesawat.matrixAutoUpdate = false;
+  jejak.visible = pesawat.visible = false;
+  scene.add(jejak, pesawat);
+  function terbang(k, tampak) {
+    const op = tampak * clamp(1 - kiamat.dekat * 2.5);
+    jejak.visible = pesawat.visible = op > 0.02;
+    if (!jejak.visible) return;
+    const maju = (time.value * (k === 'home' ? 0.055 : 0.075) + (k === 'home' ? 0 : 0.45)) % 1;
+    jejak.quaternion.setFromEuler(k === 'home' ? new THREE.Euler(0.55, 0.3, 0.5) : new THREE.Euler(0.8, 1.9, -0.6));
+    jejak.updateMatrixWorld();
+    jejak.material.uniforms.kepala.value = maju;
+    jejak.material.uniforms.op.value = op;
+    const Q = jalur.getPointAt(maju).applyQuaternion(jejak.quaternion),
+      X = jalur.getTangentAt(maju).applyQuaternion(jejak.quaternion).normalize(),
+      Z = Q.clone().normalize(),
+      sc = 0.085 * op;
+    pesawat.matrix
+      .makeBasis(X.clone().cross(Z).multiplyScalar(sc), X.clone().multiplyScalar(sc), Z.multiplyScalar(sc))
+      .setPosition(Q);
+    pesawat.matrixWorldNeedsUpdate = true;
+  }
+  // Cerita di hero: bumi lahir dari portal, tenang, saling mendekat, lalu hancur dan mulai lagi.
+  const kiamat = { fase: 'lahir', t: 0, dekat: 0, putaran: 0 };
+  const TENANG = [6, 14],
+    MENDEKAT = 8,
+    HANCUR = 3.6;
+  const batalkan = () => {
+    kiamat.fase = 'tenang';
+    kiamat.t = 0;
+  };
+  function stepKiamat(dt) {
+    const K = kiamat;
+    K.t += dt;
+    const utuh = P.home.c >= 1 && P.dest.c >= 1 && P.alt.c >= 1;
+    if (K.fase === 'lahir') {
+      if (utuh) batalkan();
+      return false;
+    }
+    // Menggulir, memilih negara lain, atau perangkat yang berat membatalkan tabrakannya.
+    if (p > 0.02 || !utuh || diam) {
+      batalkan();
+      K.dekat = K.dekat < 0.002 ? 0 : K.dekat * Math.exp(-dt * 5);
+      return K.dekat > 0;
+    }
+    if (K.fase === 'tenang') {
+      K.dekat = K.dekat < 0.002 ? 0 : K.dekat * Math.exp(-dt * 5);
+      if (K.t > TENANG[Math.min(K.putaran, 1)]) {
+        K.fase = 'mendekat';
+        K.t = 0;
+      }
+      return K.dekat > 0;
+    }
+    if (K.fase === 'mendekat') {
+      K.dekat = Math.pow(clamp(K.t / MENDEKAT), 2.6);
+      if (K.t >= MENDEKAT) {
+        K.fase = 'hancur';
+        K.t = 0;
+      }
+      return true;
+    }
+    if (K.t > HANCUR) {
+      K.fase = 'lahir';
+      K.t = K.dekat = 0;
+      K.putaran++;
+      ['home', 'dest', 'alt'].forEach((k, i) => {
+        P[k].o = P[k].e = P[k].c = 0;
+        P[k].delay = [0.1, 0.45, 0.8][i];
+      });
+    }
+    return true;
+  }
+  const hancur = () => kiamat.fase === 'hancur';
+  /** Tempat tiga bumi: dari susunan awal menuju titik tabrakan di tengah. */
+  function tempat(L) {
+    const m = kiamat.dekat,
+      R1 = W < LEBAR_HP ? 0.19 * W : 0.155 * H,
+      X = W * 0.5,
+      Y = H * (W < LEBAR_HP ? 0.43 : 0.44),
+      getar = Math.pow(m, 5) * 7,
+      T = { home: [-0.866, 0.5], dest: [0.866, 0.5], alt: [0, -1] },
+      hasil = {};
+    for (const k in T) {
+      const g = time.value * 47 + L[k][2];
+      hasil[k] = [
+        mix(L[k][0], X + T[k][0] * R1 * 1.13, m) + Math.sin(g) * getar,
+        mix(L[k][1], Y + T[k][1] * R1 * 1.13, m) + Math.cos(g * 1.3) * getar,
+        mix(L[k][2], R1, m),
+      ];
+    }
+    hasil.pusat = [X, Y, R1];
+    return hasil;
+  }
+  /** Mengganti bumi utuh dengan pecahannya yang terlempar menjauhi titik tabrakan. */
+  function tampilPecahan(k, b, L) {
+    const on = hancur();
+    pecah.mesh.visible = on;
+    if (!on) return false;
+    const dx = L[k][0] - L.pusat[0],
+      dy = L[k][1] - L.pusat[1],
+      n = Math.hypot(dx, dy) || 1;
+    pecah.u.t.value = kiamat.t;
+    pecah.u.dorong.value
+      .set(0, 0, 0)
+      .addScaledVector(b.E, dx / n)
+      .addScaledVector(b.No, -dy / n);
+    return true;
+  }
   let pend = null,
     mx = 0,
     my = 0,
@@ -652,8 +906,8 @@ function mount(canvas, o = {}) {
     for (const k in P) {
       const a = P[k];
       if (W < LEBAR_HP && k !== 'dest') {
-        // Di HP cukup satu bumi, supaya layarnya lega dan ringan.
-        a.o = a.e = 0;
+        // Di HP cukup satu bumi. Dua lainnya menunggu di luar layar sampai waktunya bertabrakan.
+        if (kiamat.fase !== 'lahir' || P.dest.c >= 1) a.o = a.e = a.c = 1;
         if (a.next) a.code = a.next;
         a.next = null;
         continue;
@@ -663,7 +917,7 @@ function mount(canvas, o = {}) {
           a.code = a.next;
           a.next = null;
         }
-        a.o = a.e = 1;
+        a.o = a.e = a.c = 1;
         a.delay = 0;
         continue;
       }
@@ -674,7 +928,8 @@ function mount(canvas, o = {}) {
       }
       if (a.next) {
         live = true;
-        if (a.e > 0) a.e = Math.max(0, a.e - dt / 0.45);
+        if (a.c > 0) a.c = Math.max(0, a.c - dt / 0.35);
+        else if (a.e > 0) a.e = Math.max(0, a.e - dt / 0.45);
         else if (a.o > 0) a.o = Math.max(0, a.o - dt / 0.3);
         else {
           a.code = a.next;
@@ -696,6 +951,11 @@ function mount(canvas, o = {}) {
         a.e = Math.min(1, a.e + dt / 1.15);
         live = true;
       }
+      // Buminya sudah keluar, jadi portalnya menutup dan tinggal bumi polos.
+      if (a.e >= 1 && a.c < 1) {
+        a.c = Math.min(1, a.c + dt / 0.8);
+        live = true;
+      }
     }
     return live;
   }
@@ -707,22 +967,23 @@ function mount(canvas, o = {}) {
       a.u.main.value.set(...F[1]);
       a.u.deep.value.set(...F[2]);
     }
-    if (a.o <= 0 || fade <= 0.01) {
+    const buka = a.o * (1 - a.c * a.c * (3 - 2 * a.c));
+    if (buka <= 0.001 || fade <= 0.01) {
       g.visible = false;
       return;
     }
     g.visible = true;
-    const o = back(a.o);
+    const o = a.c > 0 ? buka : back(a.o);
     g.position.copy(N).multiplyScalar(zoff);
     g.quaternion.copy(cam.quaternion);
     g.rotateY(a.tilt);
     g.rotateZ(0.1);
     g.scale.set(
-      Math.max(0.015, o * Math.min(1, 0.05 + a.o * a.o * 1.1)) * sc,
-      Math.min(1.06, Math.max(0.02, 1 - Math.pow(1 - a.o, 4))) * sc,
+      Math.max(0.015, o * Math.min(1, 0.05 + buka * buka * 1.1)) * sc,
+      Math.min(1.06, Math.max(0.02, 1 - Math.pow(1 - buka, 4))) * sc,
       sc,
     );
-    a.u.o.value = Math.min(1, a.o);
+    a.u.o.value = Math.min(1, buka);
     a.u.fade.value = fade;
     a.u.dpr.value = renderer.getPixelRatio();
   }
@@ -749,7 +1010,7 @@ function mount(canvas, o = {}) {
   // satu bumi di hero (bukan bumi tujuan)
   function small(k, x, y, r, light) {
     const a = P[k];
-    if (a.o <= 0) return;
+    if (a.o <= 0 || x < -r * 2.4 || x > W + r * 2.4 || y > H + r * 2.4) return;
     only(k);
     const z = zOf(a.e),
       D = dist(r) + z,
@@ -766,11 +1027,13 @@ function mount(canvas, o = {}) {
     segs.forEach((q) => (q.mesh.visible = false));
     plane.visible = false;
     const show = a.e > 0;
-    earth.visible = atm.visible = show;
+    const remuk = tampilPecahan(k, b, tempatKini);
+    terbang(k, k === 'home' && !remuk ? a.c : 0);
+    earth.visible = show && !remuk;
     lines.visible = false;
-    atm.visible = a.e > 0.35;
+    atm.visible = a.e > 0.35 && !remuk;
     for (const c in lands) {
-      lands[c].visible = show && c === a.code;
+      lands[c].visible = show && !remuk && c === a.code;
       lands[c].userData.m.uniforms.dim.value = 0;
       lands[c].scale.setScalar(1.006);
     }
@@ -784,6 +1047,7 @@ function mount(canvas, o = {}) {
     a.pin = { x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H };
     a.at = [x, y, r];
   }
+  let tempatKini = null;
   function draw(now) {
     const sm = W < 760 && !o.stops;
     const n = stops.length - 1,
@@ -795,16 +1059,18 @@ function mount(canvas, o = {}) {
     const e = ease(clamp((f - (hero && i === 0 ? 0.02 : 0.14)) / (hero && i === 0 ? 0.9 : 0.72)));
     const inHero = hero && q < 1 && e < 1,
       h = inHero ? e : 1;
-    const L = hero ? (o.layout || LAY)(W, H) : null;
+    const L = hero ? tempat((o.layout || LAY)(W, H)) : null;
+    tempatKini = L;
     renderer.setRenderTarget(null);
     renderer.clear();
     bgU.asp.value = W / H;
     const put = (u, l, a, k) => u.value.set((l[0] / W) * 2 - 1, 1 - (l[1] / H) * 2, (l[2] / H) * 2 * 2.1, a * k);
     if (hero) {
       const z = 1 - h;
-      put(bgU.A, L.home, P.home.o, z);
-      put(bgU.B, L.dest, P.dest.o, Math.max(z, 0.0));
-      put(bgU.C, L.alt, P.alt.o, z);
+      const sisa = (a) => a.o * (1 - 0.7 * a.c);
+      put(bgU.A, L.home, sisa(P.home), z);
+      put(bgU.B, L.dest, sisa(P.dest), Math.max(z, 0.0));
+      put(bgU.C, L.alt, sisa(P.alt), z);
     }
     if (!o.bare) {
       if (bgLalu < 0 || time.value - bgLalu > 0.08) {
@@ -865,9 +1131,12 @@ function mount(canvas, o = {}) {
       if (inHero) setPortal(P.dest, b.N, zp, 1 + h * 1.6, clamp(1 - h * 2.4));
       else P.dest.g.visible = false;
     }
-    const showE = !inHero || P.dest.e > 0;
+    const remuk = hero && inHero && tampilPecahan('dest', b, L);
+    if (hero && !inHero) pecah.mesh.visible = false;
+    if (hero) terbang('dest', inHero && !remuk ? P.dest.c * clamp(1 - h * 3) : 0);
+    const showE = (!inHero || P.dest.e > 0) && !remuk;
     earth.visible = showE;
-    atm.visible = !inHero || P.dest.e > 0.35;
+    atm.visible = !inHero || (P.dest.e > 0.35 && !remuk);
     lines.visible = !inHero || e > 0.1;
     const alt = cam.position.length() - 1;
     for (let k = 0; k < segs.length; k++) {
@@ -957,13 +1226,24 @@ function mount(canvas, o = {}) {
         [0.7, 0.5, 0.36],
       );
     }
+    if (inHero && (kiamat.dekat > 0.05 || remuk)) {
+      ledak.u.t.value = remuk ? kiamat.t : -1;
+      ledak.u.dekat.value = kiamat.dekat;
+      ledak.u.asp.value = W / H;
+      ledak.u.dpr.value = renderer.getPixelRatio();
+      ledak.u.pusat.value.set((L.pusat[0] / W) * 2 - 1, 1 - (L.pusat[1] / H) * 2, (L.pusat[2] / H) * 2);
+      ledak.percik.visible = remuk;
+      renderer.render(ledak.scene, bgCam);
+    }
     if (o.onFrame)
       o.onFrame({
         p: q,
         pins,
         W,
         H,
-        hero: hero ? { h: inHero ? h : 1, L, mx, my, dest: P.dest, home: P.home, alt: P.alt } : null,
+        hero: hero
+          ? { dekat: kiamat.dekat, h: inHero ? h : 1, L, mx, my, dest: P.dest, home: P.home, alt: P.alt }
+          : null,
       });
   }
   let dn = null;
@@ -988,6 +1268,7 @@ function mount(canvas, o = {}) {
     const inH = hero && p < 1;
     let live = false;
     if (inH) live = stepPortals(dt);
+    if (inH && !calm) live = stepKiamat(dt) || live;
     else if (hero && pend) {
       order = pend;
       pend = null;
@@ -1018,7 +1299,7 @@ function mount(canvas, o = {}) {
         if (ratio > 0.55) {
           ratio *= slow > 0.06 ? 0.6 : 0.8;
           W = 0;
-        } else diam = true;
+        } else if (slow > 0.045) diam = true;
         fps = amati = 0;
       }
     }
@@ -1060,7 +1341,7 @@ function mount(canvas, o = {}) {
     size();
     if (hero) {
       if (reduce.matches) {
-        for (const k in P) P[k].o = P[k].e = 1;
+        for (const k in P) P[k].o = P[k].e = P[k].c = 1;
       }
       P.dest.code = order[0];
       P.alt.code = order[1];
@@ -1159,6 +1440,7 @@ function mount(canvas, o = {}) {
         dirty = true;
         return;
       }
+      if (kiamat.fase !== 'lahir') batalkan();
       P.dest.next = n[0];
       P.alt.next = n[1];
       P.alt.delay = 0.15;
@@ -1167,14 +1449,14 @@ function mount(canvas, o = {}) {
     replay() {
       P &&
         ['home', 'dest', 'alt'].forEach((k, i) => {
-          P[k].o = P[k].e = 0;
+          P[k].o = P[k].e = P[k].c = 0;
           P[k].delay = [0.3, 1.5, 2.5][i];
         });
       dirty = true;
     },
     settle() {
       for (const k in P) {
-        P[k].o = P[k].e = 1;
+        P[k].o = P[k].e = P[k].c = 1;
         P[k].delay = 0;
       }
       dirty = true;

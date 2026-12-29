@@ -6,7 +6,7 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Live URL [`https://nomadscholar.vercel.app/`](https://nomadscholar.vercel.app/) aktif (HTTP 200 + OG di 9 rute, 20 file / 113 tes LULUS)! `M5` (PR #14 + #17) dan `S5` (PR #15 + #18: 40 screenshot live ID/EN + `riset.md`) resmi TUNTAS ✅ — tim mulai Tahap 6 (Proposal & Video)!** Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M6`** Proposal Bab 4–5 + edit video (Malik), **`S6`** Proposal Bab 1–3, 6, 9–10 + gabung PDF + naskah video (Shilah), dan **`A5` bag. 2** QA live URL v2 + update `docs/TEST_REPORT.md` (Alghifary).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Live URL [`https://nomadscholar.vercel.app/`](https://nomadscholar.vercel.app/) aktif (HTTP 200 + OG di 9 rute, 20 file / 113 tes LULUS; update terbaru: animasi portal incursion + pesawat + tabrakan bumi & 384 foto kampus lengkap)! `M5` (PR #14 + #17) dan `S5` (PR #15 + #18: 40 screenshot live ID/EN + `riset.md`) resmi TUNTAS ✅ — tim mulai Tahap 6 (Proposal & Video)!** Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M6`** Proposal Bab 4–5 + edit video (Malik), **`S6`** Proposal Bab 1–3, 6, 9–10 + gabung PDF + naskah video (Shilah), dan **`A5` bag. 2** QA live URL v2 + update `docs/TEST_REPORT.md` (Alghifary).
 
 | | |
 | :--- | :--- |

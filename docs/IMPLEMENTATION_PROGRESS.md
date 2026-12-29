@@ -574,6 +574,22 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Animasi Portal Incursion + Pesawat & Kelengkapan 384 Foto Kampus (`v2`)
+
+- **Tanggal:** 2026-12-29
+- **Catatan:** Menindaklanjuti masukan Malik Ibrahim untuk membersihkan cincin permanen di pinggir bumi: portal kini hanya terbuka sementara saat bumi keluar lalu menutup menjadi bumi polos dengan pesawat kecil berjejak mengitari bumi, dilanjutkan animasi 3 bumi mendekat → tabrakan hancur menjadi kepingan berbatu → mengulang dengan jeda tenang 14 detik (batal otomatis saat user scroll/pilih negara; dilewati pada perangkat berat, 60 FPS di simulasi tanpa GPU). Seluruh 384 kampus kini memiliki foto (32 kampus kosong mendapat foto kampus asli, 25 sisanya memakai foto kota berlabel jelas, serta perbaikan 2 foto salah pasang pada Wonkwang & Hansung University).
+
+### Hasil Verifikasi Nyata (Portal Incursion & 384 Foto Kampus)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` + `api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | 0 error, 3 warning non-blocking `react-refresh` |
+| `npm test` (`--maxWorkers=2`) | **LULUS** | **20 file, 113/113 tes lulus** (`desain.test.tsx` 26/26) |
+| `npm run build` | **LULUS** | `dist/` terbundel bersih |
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

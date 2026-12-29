@@ -136,7 +136,7 @@ export function HalamanNegara() {
     kNihil: cocok.length === 0,
     kSemua: () => setKAll(true),
     kTombol: tr('Lihat semua {n} kampus', { n: cocok.length }),
-    kampus: tampil.map(([a, b, i, kred = '', url = '']) => ({
+    kampus: tampil.map(([a, b, i, kred = '', url = '', fotoKota = '']) => ({
       a,
       b,
       kota: b.split(',')[0],
@@ -146,6 +146,7 @@ export function HalamanNegara() {
       bp: `${(i % FOTO_SEBARIS) * 25}% ${baris > 1 ? (Math.floor(i / FOTO_SEBARIS) / (baris - 1)) * 100 : 0}%`,
       kred,
       url,
+      labelKota: fotoKota && tr('Foto kota {kota}', { kota: fotoKota }),
     })),
     saved,
     penuh,
@@ -545,13 +546,14 @@ export function HalamanNegara() {
                         <div
                           className="ki"
                           role="img"
-                          aria-label={`${tr('Foto')} ${d.a}`}
+                          aria-label={d.labelKota || `${tr('Foto')} ${d.a}`}
                           style={{
                             backgroundImage: `url(${v.n.foto})`,
                             backgroundSize: d.bs,
                             backgroundPosition: d.bp,
                           }}
                         />
+                        {d.labelKota && <span className="kota-label">{d.labelKota}</span>}
                         <a
                           className="kc"
                           href={d.url}

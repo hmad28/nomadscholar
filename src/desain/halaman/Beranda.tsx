@@ -89,10 +89,10 @@ export function Beranda() {
       geser(pinRef.current[c], q.x - 5.5, q.y - 22, on, true);
     }
     if (!hero) return;
-    const tenang = hero.h < 0.1;
+    const tenang = hero.h < 0.1 && hero.dekat < 0.12;
     const { alt, dest, home } = hero;
     const d = pins[dest.code];
-    if (home.pin) geser(lHome.current, home.pin.x - 6.5, home.pin.y - 13, tenang && home.e > 0.85, false);
+    if (home.pin) geser(lHome.current, home.pin.x - 6.5, home.pin.y - 13, tenang && W >= 760 && home.e > 0.85, false);
     if (d) geser(lDest.current, d.x - 6.5, d.y - 13, tenang && dest.e > 0.85 && !dest.next, false);
     const w = lAlt.current?.offsetWidth ?? 0;
     if (alt.at) {
@@ -100,7 +100,7 @@ export function Beranda() {
         lAlt.current,
         Math.min(W - w - 8, alt.at[0] - w / 2),
         alt.at[1] + alt.at[2] * 2.05,
-        tenang && alt.e > 0.85 && !alt.next,
+        tenang && W >= 760 && alt.e > 0.85 && !alt.next,
         true,
       );
     }
@@ -153,8 +153,8 @@ export function Beranda() {
           layout: (W, H) =>
             W < 760
               ? {
-                  home: [0.19 * W, 0.4 * H, 0.23 * W],
-                  alt: [0.8 * W, 0.225 * H, 0.08 * W],
+                  home: [-0.55 * W, 0.8 * H, 0.2 * W],
+                  alt: [1.5 * W, 0.2 * H, 0.17 * W],
                   dest: [0.5 * W, 0.44 * H, 0.27 * W],
                 }
               : {
