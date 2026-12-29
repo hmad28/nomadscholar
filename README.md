@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** Tahap 1–3 (`H1–H3`), **`A4` (PR #10)**, dan **`S4` (PR #13: `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md`)** sudah masuk `main` (**18 file, 83/83 tes lulus**). Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M4`** `🔴 REVISI` cepat PR #12 (Malik: 2 poin — penentu tutup `H4` & buka `M5`/`A5`), **`S5`** `🟡 SIAP DIKERJAKAN` (Shilah: 2 perbaikan `S4` + polishing + audit copy ID/EN), dan `A5` menunggu `M4` (Alghifary).
+> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Seluruh Tahap 1–4 (`H1–H4`, `M1–M4`, `S1–S4`, `A1–A4`) resmi tuntas di `main` (19 file, 86/86 tes lulus)!** Tim masuk **Tahap 5 (Integrasi Akhir, Polishing, Uji & Deploy Vercel)** di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M5`** (Malik — prioritas wiring 6 rute + deploy Vercel), **`S5`** (Shilah — 2 perbaikan `S4` + audit copy ID/EN + screenshot live URL), dan **`A5`** (Alghifary — `<ProfilePrompt />` + QA lintas browser `docs/TEST_REPORT.md`).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 4–5 · `H1–H3` ✅ · `M1–M3`, `S1–S4`, `A1–A4` ✅ (83/83 tes) · `M4` `🔴 REVISI`, `S5` `🟡 SIAP` · **deadline 30 Des 2026** |
+| **Status** | Sprint Tahap 5 · `H1–H4` ✅ · `M1–M4`, `S1–S4`, `A1–A4` ✅ (86/86 tes) · `M5`, `S5`, `A5` `🟡 SIAP` · **deadline 30 Des 2026** |
 | **Live URL** | _menyusul setelah deploy Vercel (27 Des)_ |
 | **Tech stack** | Vite · React · TypeScript · Tailwind CSS · react-router-dom · lucide-react |
 | **Backend** | Tidak ada. Data contoh statis + `localStorage` (diizinkan brief) |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H4`** `🔵 SEDANG DIKERJAKAN` *(`A4` ✅, `S4` ✅)* | `S4` (PR #13 `56cec9d`, 83/83 tes) sudah merge. Tinggal menunggu push revisi 2 menit `M4` (PR #12) untuk menutup `H4` dan membuka `M5` (wiring semua rute + deploy Vercel) serta `A5` (QA lintas browser). |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M4`** `🔴 REVISI` *(PR #12 — prioritas mendesak)* | Perbaiki 2 poin cepat di `feat/malik-m4-track-detail`: tambah `focus-within:outline` pada `<label>` di `StepChecklist.tsx` dan hapus 1 baris kosong di tabel `docs/AI_USAGE.md`. |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🟡 SIAP DIKERJAKAN` *(`S4` ✅)* | `git pull origin main`, buat `feat/shilah-s5-polish`: bereskan 2 catatan `S4` (`L(...)` + nol `as` di `ProfileForm.tsx`, 3 sub-tema `Technology/Language/Leadership` di `AboutPage.tsx`), audit copy ID/EN + unslop, dan lengkapi `docs/proposal/riset.md` (screenshot tunggu live URL `M5`). |
-| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A4`** `✅ DISETUJUI HAMMAD` *(tunggu `M4` untuk `A5`)* | `A1–A4` tuntas (`b8ac02d`). `A5` (polishing + integrasi `<ProfilePrompt />` + uji lintas browser `docs/TEST_REPORT.md`) dibuka begitu `M4` (PR #12) merge ke `main`. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H5`** `🔵 SEDANG DIKERJAKAN` *(`H1–H4` ✅)* | Seluruh Tahap 4 (`M4` PR #12 `51869fa`, `S4` PR #13, `A4` PR #10 — 86/86 tes) tuntas! Memantau `M5` (wiring semua 6 rute + deploy Vercel), `S5` (polishing + audit copy + screenshot), dan `A5` (QA lintas browser) agar `M6`/`S6`/`A6` siap besok 30 Des. |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M5`** `🟡 SIAP DIKERJAKAN` *(`M4` ✅ — prioritas pertama)* | `git pull origin main`, buat `feat/malik-m5-deploy`: sambungkan `<HomePage />` (`/`) & `<AboutPage />` (`/about`) di `src/App.tsx`, pasang `<CultureCoach countryCode={country.code} />`, `<PhraseList />` & `<ProfilePrompt />` di `TrackDetailPage.tsx`, tambah `vercel.json`, deploy Vercel, dan perbarui `README.md`. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S5`** `🟡 SIAP DIKERJAKAN` *(`S4` ✅)* | `git pull origin main`, buat `feat/shilah-s5-polish`: bereskan 2 catatan `S4` (`L(...)` + nol `as` di `ProfileForm.tsx`, 3 sub-tema `Technology/Language/Leadership` di `AboutPage.tsx`), audit copy ID/EN + unslop, lengkapi `docs/proposal/riset.md`, dan ambil screenshot 375px/1280px dari live URL `M5`. |
+| **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🟡 SIAP DIKERJAKAN` *(`A4` ✅)* | `git pull origin main`, buat `feat/alghifary-a5-qa`: ganti ajakan profil inline di `DossierPage` & `SquadsPage` memakai `<ProfilePrompt />`, jalankan audit unslop/anti-slop + QA 3 browser × 3 viewport (Chrome/Edge/Firefox × 375/768/1280px), dan tulis `docs/TEST_REPORT.md`. |
 
 ---
 

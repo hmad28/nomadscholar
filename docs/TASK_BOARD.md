@@ -42,8 +42,8 @@ flowchart TD
 | **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `✅ DISETUJUI HAMMAD` — Tahap 1 tuntas (`main` terproteksi, 4 collaborator, `M1`/`A1`/`S1` ✅) | **`M1`** `✅ DISETUJUI HAMMAD` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `✅ DISETUJUI HAMMAD` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` (PR #4) | **`A1`** `✅ DISETUJUI HAMMAD` — `types/` (PR #1) + `utils/` & unit test (PR #3) |
 | **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
-| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `🔵 SEDANG DIKERJAKAN` — `A4` ✅ (PR #10), `S4` ✅ (PR #13); tinggal `M4` `🔴 REVISI` (PR #12) | **`M4`** `🔴 REVISI` — Detail Action Track + ClaimPanel + `/dossier` (PR #12: `focus-within:outline` & `AI_USAGE.md`) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
-| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔒 TERKUNCI` — ACC rilis, demo end-to-end di live URL | **`M5`** `🔒 TERKUNCI` — Polishing + deploy Vercel + README *(menunggu `M4`)* | **`S5`** `🟡 SIAP DIKERJAKAN` — Polishing + 2 perbaikan `S4` + audit copy ID/EN *(screenshot tunggu live URL `M5`)* | **`A5`** `🔒 TERKUNCI` — Polishing + uji lintas browser + `TEST_REPORT.md` *(menunggu `M4`)* |
+| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `✅ DISETUJUI HAMMAD` — Tahap 4 tuntas (`M4`/`S4`/`A4` ✅) | **`M4`** `✅ DISETUJUI HAMMAD` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
+| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — Pantau integrasi akhir, deploy Vercel & QA (`M5`/`S5`/`A5` aktif) | **`M5`** `🟡 SIAP DIKERJAKAN` — Wiring `/`, `/about`, `<CultureCoach />`, `<ProfilePrompt />` + deploy Vercel + README | **`S5`** `🟡 SIAP DIKERJAKAN` — Polishing + 2 perbaikan `S4` + audit copy ID/EN + screenshot live URL | **`A5`** `🟡 SIAP DIKERJAKAN` — Polishing + `<ProfilePrompt />` (Dossier/Squads) + QA lintas browser + `TEST_REPORT.md` |
 | **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔒 TERKUNCI` — Cek berkas akhir & submit sebelum 21.00 WIB | **`M6`** `🔒 TERKUNCI` — Bab 4–5 + edit video | **`S6`** `🔒 TERKUNCI` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF + naskah | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final |
 
 ---
@@ -74,14 +74,14 @@ flowchart TD
 - **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29) · **Membuka kunci:** `M4`, `S4`, `A4` → **semua terbuka** *(`A3` PR #8 `e427f91`, `M3` PR #9 `0eddb1c`, `S3` PR #11 `4afbdd7`)*
 - **Langkah:** klik negara di peta Beranda → Explore terfilter; kombinasi filter + search; gabung/keluar squad; kalkulator menghitung benar *(terverifikasi 16 file, 80/80 tes lulus di `main`)*.
 
-### Tugas `H4` — ACC Tahap 4 & Pendaftaran Lomba
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(`A4` ✅ PR #10 `b8ac02d`, `S4` ✅ PR #13 `56cec9d`; tinggal `M4` PR #12 `🔴 REVISI`)* · **Membuka kunci:** `M5`, `S5` *(sudah dibuka paralel untuk polishing/copy)*, `A5`
+### Tugas `H4` — ACC Tahap 4 & Pendaftaran Lomba *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29) · **Membuka kunci:** `M5`, `S5`, `A5` → **semua terbuka** *(`A4` PR #10 `b8ac02d`, `S4` PR #13 `56cec9d`, `M4` PR #12 `51869fa` — 19 file, 86/86 tes lulus)*
 - **Langkah:**
-  1. **Pastikan ketua tim sudah mendaftar di itfest.idn.sch.id dan berstatus "Terverifikasi" paling lambat 25 Des.**
-  2. Jalankan alur demo lengkap (dok. 04 bagian 2) di `npm run dev`: profil → peta → track → claim → dossier → squad.
+  1. **Pastikan ketua tim sudah mendaftar di itfest.idn.sch.id dan berstatus "Terverifikasi".**
+  2. Jalankan alur demo lengkap (dok. 04 bagian 2) segera setelah `M5` menyambungkan seluruh 6 rute & deploy Vercel.
 
 ### Tugas `H5` — ACC Rilis
-- **Status:** `🔒 TERKUNCI` · **Membuka kunci:** `M6`, `S6`, `A6`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai 2026-12-29 pasca `H4` tuntas; `M5`, `S5`, `A5` semua aktif paralel)* · **Membuka kunci:** `M6`, `S6`, `A6`
 - **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
 
 ### Tugas `H6` — Submission Final
@@ -145,10 +145,10 @@ flowchart TD
   - [x] Grid 1/2/3 kolom sesuai lebar layar *(+ breakpoint `Navbar`/`MobileNav` `lg` bebas overflow 768px)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(12 file, 65/65 tes lulus)*
 
-### Tugas `M4` — Halaman Detail Action Track & Claim
-- **Status:** `🔴 REVISI` *(PR #12 `3044482` lulus 77/77 tes; revisi cepat 2 poin: tambah `focus-within:outline` pada `<label>` di `StepChecklist.tsx` dan hapus 1 baris kosong di tabel `docs/AI_USAGE.md`)*
-- **Branch:** `feat/malik-m4-track-detail`
-- **File:** `src/pages/TrackDetailPage.tsx`, `src/components/track/StepChecklist.tsx`, `src/components/track/ClaimPanel.tsx`
+### Tugas `M4` — Halaman Detail Action Track & Claim *(Selesai)*
+- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #12 `51869fa`, memuat `3044482` + revisi `a2c42b0`)
+- **Branch:** `feat/malik-m4-track-detail` *(merged & deleted)*
+- **File:** `src/pages/TrackDetailPage.tsx`, `src/pages/TrackDetailPage.test.tsx`, `src/components/track/StepChecklist.tsx`, `src/components/track/ClaimPanel.tsx`, `src/App.tsx`, `src/components/ui/ui.test.tsx`
 - **Langkah konkret:**
   1. Layout 2 kolom (desktop) / 1 kolom (mobile). Kiri: tujuan, info peluang induk, `StepChecklist` (memanggil `toggleStep`). Kanan: sticky `ClaimPanel`.
   2. Widget kontekstual: `widget === 'cost-calculator'` → `<CostCalculator>` (Alghifary), `'culture-coach'` → `<CultureCoach>` (Shilah).
@@ -156,20 +156,21 @@ flowchart TD
   4. Kalau belum ada profil: tampilkan ajakan isi profil (komponen dari Shilah). Kalau `:id` tidak ada: state tidak ditemukan.
   5. Link "Track berikutnya" ke track lain yang belum selesai.
 - **Checklist ACC Hammad:**
-  - [ ] Tombol claim terkunci sampai semua langkah dicentang
-  - [ ] Setelah klaim: status Selesai, XP naik, data bertahan setelah refresh
-  - [ ] ID tidak valid tidak bikin crash
-  - [ ] `typecheck`, `lint`, `test`, `build` lulus
+  - [x] Tombol claim terkunci sampai semua langkah dicentang *(teruji di `TrackDetailPage.test.tsx`; + `focus-within:outline` di `StepChecklist.tsx` pada `a2c42b0`)*
+  - [x] Setelah klaim: status Selesai, XP naik, data bertahan setelah refresh *(teruji persistensi `localStorage` di `TrackDetailPage.test.tsx`)*
+  - [x] ID tidak valid tidak bikin crash *(state ramah 404 teruji)*
+  - [x] `typecheck`, `lint`, `test`, `build` lulus *(19 file, 86/86 tes lulus di lokal)*
 
 ### Tugas `M5` — Polishing, Deploy Vercel & README
-- **Status:** `🔒 TERKUNCI` *(menunggu `M4`, `S4`, `A4`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `M4`/`S4`/`A4` ACC — prioritas hari ini agar live URL segera siap untuk screenshot `S5` & QA `A5`)*
 - **Branch:** `feat/malik-m5-deploy`
-- **File:** halaman & komponen milik Malik, `vercel.json` (rewrite SPA ke `index.html`), `README.md`
+- **File:** halaman & komponen milik Malik (`src/App.tsx`, `src/pages/TrackDetailPage.tsx`, `src/pages/ExplorePage.tsx`, `src/components/explore/**`), `vercel.json` (rewrite SPA ke `index.html`), `README.md`
 - **Langkah konkret:**
-  1. Jalankan **unslop** + **anti-slop** di Explore & Detail Track, perbaiki semua FAIL.
-  2. Deploy ke Vercel (import repo GitHub). Tambah `vercel.json` agar refresh di `/tracks/xyz` tidak 404.
-  3. Perbarui `README.md`: live URL, screenshot asli, cara run, struktur folder final.
-  4. Perbaiki bug yang dilaporkan Alghifary di `TEST_REPORT.md` untuk file milik Malik.
+  1. **Integrasi final lintas tugas:** (a) sambungkan `<HomePage />` pada `/` dan `<AboutPage />` pada `/about` di `src/App.tsx`; (b) pasang `<CultureCoach countryCode={country.code} />` + `<PhraseList countryCode={country.code} />` (dari `src/components/culture`) untuk `widget === 'culture-coach'` dan ganti ajakan profil inline dengan `<ProfilePrompt />` (dari `src/components/profile`) di `src/pages/TrackDetailPage.tsx`.
+  2. Jalankan **unslop** + **anti-slop** di Explore & Detail Track, perbaiki semua FAIL.
+  3. Deploy ke Vercel (import repo GitHub). Tambah `vercel.json` agar refresh di `/tracks/xyz` tidak 404.
+  4. Perbarui `README.md`: live URL, screenshot asli, cara run, struktur folder final.
+  5. Perbaiki bug yang dilaporkan Alghifary di `TEST_REPORT.md` untuk file milik Malik.
 - **Checklist ACC Hammad:**
   - [ ] Live URL bisa dibuka publik, refresh di semua rute tidak 404
   - [ ] Laporan anti-slop PASS untuk halaman Malik
@@ -335,11 +336,11 @@ flowchart TD
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(gabungan `main`: 14 file, 74/74 tes lulus)*
 
 ### Tugas `A5` — Polishing & Uji Lintas Browser
-- **Status:** `🔒 TERKUNCI` *(menunggu `A4`, `M4`, `S4`)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `M4`/`S4`/`A4` ACC — ganti ajakan profil inline di `DossierPage` & `SquadsPage` dengan `<ProfilePrompt />` dari `src/components/profile`, rapikan 3 warning `react-refresh` bila perlu, lalu lakukan QA lintas browser begitu `M5` aktifkan seluruh 6 rute/deploy Vercel)*
 - **Branch:** `feat/alghifary-a5-qa`
-- **File:** halaman milik Alghifary, `docs/TEST_REPORT.md`, (opsional) `tests/e2e/**`
+- **File:** halaman & komponen milik Alghifary, `docs/TEST_REPORT.md`, (opsional) `tests/e2e/**`
 - **Langkah konkret:**
-  1. **unslop** + **anti-slop** di Dossier & Squad.
+  1. **Integrasi & polishing:** ganti ajakan profil inline di `DossierPage.tsx` dan `SquadsPage.tsx` dengan `<ProfilePrompt />` (dari `src/components/profile`), lalu jalankan **unslop** + **anti-slop** di Dossier & Squad.
   2. Jalankan checklist dok. 09 di Chrome, Edge, Firefox × 375px, 768px, 1280px. Opsional: skrip Playwright (skill `webapp-testing`) untuk alur demo.
   3. Tulis `docs/TEST_REPORT.md`: tabel **temuan → perbaikan → lokasi → status**. Kirim bug ke pemilik file lewat Permintaan Serah Terima.
 - **Checklist ACC Hammad:**

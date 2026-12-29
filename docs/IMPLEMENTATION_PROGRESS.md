@@ -350,6 +350,38 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `M4` — Halaman Detail Action Track & Claim (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Malik Ibrahim
+- **PR / Commit:** #12 (`51869fa`, memuat `3044482` + revisi `a2c42b0`)
+
+### Perubahan yang Diterapkan
+1. **Detail Action Track (`src/pages/TrackDetailPage.tsx`, `StepChecklist.tsx`, `ClaimPanel.tsx`):** layout 2 kolom desktop / 1 kolom mobile; `StepChecklist` dengan target sentuh `min-h-11`, `ProgressBar`, dan `focus-within:outline` (`a2c42b0`); `ClaimPanel` sticky menampilkan `<VisaStamp />` (Alghifary), pratinjau kenaikan `readinessScore()`, tombol Klaim terkunci sampai seluruh langkah tercentang, lalu memanggil `completeTrack()` + toast `+XP`; widget `<CostCalculator />` untuk `widget === 'cost-calculator'`, kartu frasa sementara untuk `culture-coach`, tautan track berikutnya, dan state ramah 404 untuk ID tidak valid.
+2. **Routing & tes integrasi (`src/App.tsx`, `TrackDetailPage.test.tsx`, `ui.test.tsx`):** menyambungkan `<TrackDetailPage />` pada `/tracks/:id` dan `<DossierPage />` pada `/dossier` di `src/App.tsx`, ditambah 3 tes integrasi (kunci klaim + persistensi `localStorage`, widget kalkulator/frasa, state invalid ID + rute `/dossier`).
+
+### Hasil Verifikasi Nyata (`M4`)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
+| `npm run lint` | **LULUS** | `eslint .`, 0 error (3 warning pre-existing `react-refresh/only-export-components`) |
+| `npm test` | **LULUS** | 19 file, 86/86 tes lulus |
+| `npm run build` | **LULUS** | `dist/` JS 120.43 kB gzip, CSS 6.30 kB gzip |
+
+### Keterbatasan yang Diketahui (Dilanjutkan di `M5`)
+- Wiring `<HomePage />` (`/`), `<AboutPage />` (`/about`), `<CultureCoach countryCode={country.code} />` + `<PhraseList />`, serta `<ProfilePrompt />` di `TrackDetailPage.tsx` dilanjutkan Malik di `M5`.
+
+---
+
+## Tugas `H4` — ACC Tahap 4 (`✅ DISETUJUI HAMMAD`)
+
+- **Tanggal:** 2026-12-29
+- **Pemilik:** Hammad (Tech Lead / Pengawas)
+- **Hasil:** Seluruh Tahap 4 (`A4` PR #10 `b8ac02d`, `S4` PR #13 `56cec9d`, `M4` PR #12 `51869fa`) lulus verifikasi lokal (19 file, 86/86 tes) dan merge ke `main`. Memulai `H5` dan membuka seluruh Tahap 5 secara paralel (`M5`, `S5`, `A5` semua `🟡 SIAP DIKERJAKAN`).
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
