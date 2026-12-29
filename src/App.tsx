@@ -11,7 +11,6 @@ import {
   Route,
   Routes,
   useNavigate,
-  useParams,
 } from 'react-router-dom';
 import {
   Footer,
@@ -28,9 +27,11 @@ import {
 } from './components/ui';
 import { useApp } from './hooks/useApp';
 import type { TranslationKey } from './data/translations';
+import { DossierPage } from './pages/DossierPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SquadsPage } from './pages/SquadsPage';
+import { TrackDetailPage } from './pages/TrackDetailPage';
 import type { Category } from './types';
 
 function HomeShellView() {
@@ -153,16 +154,12 @@ function RoutePlaceholderView({
   title,
   stageCode,
   summary,
-  icon,
 }: {
   title: string;
   stageCode: string;
   summary: string;
-  icon: 'dossier' | 'about';
 }) {
   const { t } = useApp();
-  const IconComponent =
-    icon === 'dossier' ? FileCheck2 : Globe2;
 
   return (
     <Card as="section" accent="navy" padding="lg">
@@ -173,7 +170,7 @@ function RoutePlaceholderView({
         <Badge tone="neutral">{t('common.sample')}</Badge>
       </div>
       <div className="mt-3 flex items-center gap-2.5">
-        <IconComponent className="h-6 w-6 text-navy" aria-hidden="true" />
+        <Globe2 className="h-6 w-6 text-navy" aria-hidden="true" />
         <h1 className="font-heading text-2xl font-bold text-ink">{title}</h1>
       </div>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
@@ -183,50 +180,6 @@ function RoutePlaceholderView({
         <Link
           to="/"
           className="inline-flex min-h-11 items-center justify-center rounded-control bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-light motion-reduce:transition-none"
-        >
-          {t('common.back')}
-        </Link>
-      </div>
-    </Card>
-  );
-}
-
-function TrackDetailPlaceholderView() {
-  const { id } = useParams<{ id: string }>();
-  const { t, L } = useApp();
-
-  return (
-    <Card as="section" accent="technology" padding="lg">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge tone="navy" mono>
-          M4
-        </Badge>
-        <Badge category="technology" mono>
-          {id ?? 'track-id'}
-        </Badge>
-      </div>
-      <h1 className="mt-3 font-heading text-2xl font-bold text-ink">
-        {t('track.heading')}
-      </h1>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-        {L({
-          id: 'Rute dinamis aktif untuk Action Track dengan ID:',
-          en: 'Dynamic route active for Action Track ID:',
-        })}{' '}
-        <code className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-xs text-ink">
-          {id}
-        </code>
-      </p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <Link
-          to="/explore"
-          className="inline-flex min-h-11 items-center justify-center rounded-control bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-light motion-reduce:transition-none"
-        >
-          {t('nav.explore')}
-        </Link>
-        <Link
-          to="/"
-          className="inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-surface-muted motion-reduce:transition-none"
         >
           {t('common.back')}
         </Link>
@@ -252,21 +205,8 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomeShellView />} />
           <Route path="/explore" element={<ExplorePage />} />
-          <Route path="/tracks/:id" element={<TrackDetailPlaceholderView />} />
-          <Route
-            path="/dossier"
-            element={
-              <RoutePlaceholderView
-                title={t('dossier.heading')}
-                stageCode="A4"
-                icon="dossier"
-                summary={L({
-                  id: 'Scholar Dossier, Readiness Ring, koleksi Visa Stamp, dan checklist dokumen akan dibangun pada tugas A4.',
-                  en: 'Scholar Dossier, Readiness Ring, Visa Stamp collection, and document checklist will be built in task A4.',
-                })}
-              />
-            }
-          />
+          <Route path="/tracks/:id" element={<TrackDetailPage />} />
+          <Route path="/dossier" element={<DossierPage />} />
           <Route path="/squads" element={<SquadsPage />} />
           <Route
             path="/about"
@@ -274,7 +214,6 @@ export function App() {
               <RoutePlaceholderView
                 title={t('about.heading')}
                 stageCode="S4"
-                icon="about"
                 summary={L({
                   id: 'Misi Young Explorers Network, pemetaan fitur brief, dan privasi penyimpanan lokal akan hadir pada tugas S4.',
                   en: 'Young Explorers Network mission, brief feature mapping, and local storage privacy will be added in task S4.',
