@@ -228,7 +228,9 @@ function mount(canvas, o = {}) {
     return null;
   }
   renderer.autoClear = false;
-  let ratio = 1;
+  let ratio = 1,
+    tajam = false, // Perangkat berat: true saat Buminya diam dan digambar tajam sekali.
+    gerakLalu = 0;
   const scene = new THREE.Scene(),
     cam = new THREE.PerspectiveCamera(30, 1, 0.01, 60);
   const U = {
@@ -885,7 +887,7 @@ function mount(canvas, o = {}) {
     if (!w || !h || (w === W && h === H)) return;
     W = w;
     H = h;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LEMAH ? 1.3 : 1.6) * ratio);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LEMAH ? 1.3 : 1.6) * (tajam ? 1 : ratio));
     renderer.setSize(w, h, false);
     const kecil = LEMAH ? 0.6 : 0.8;
     kertas.setSize(Math.ceil(w * kecil), Math.ceil(h * kecil));
@@ -1283,7 +1285,7 @@ function mount(canvas, o = {}) {
       mx += (mX - mx) * k * 0.5;
       my += (mY - my) * k * 0.5;
     }
-    if (o.putar && !dn && !calm && !diam) yT += dt * o.putar;
+    if (o.putar && !dn && !calm && !diam && ratio === 1) yT += dt * o.putar;
     const moving = Math.abs(target - p) > 0.0004 || Math.abs(yT - yaw) + Math.abs(pT - pit) > 0.02;
     p = moving ? p + (target - p) * k : target;
     yaw += (yT - yaw) * k;
@@ -1296,8 +1298,8 @@ function mount(canvas, o = {}) {
       slow = slow * 0.85 + raw * 0.15;
       amati += raw;
       if (++fps > 8 && amati > 0.7 && slow > 0.024) {
-        if (ratio > 0.55) {
-          ratio *= slow > 0.06 ? 0.6 : 0.8;
+        if (ratio > 0.6) {
+          ratio = Math.max(0.6, ratio * (slow > 0.06 ? 0.6 : 0.8));
           W = 0;
           size(); // Langsung diukur ulang. Kalau tidak, frame ini digambar dengan lebar 0 dan Buminya hilang sekejap.
         } else if (slow > 0.045) diam = true;
@@ -1305,18 +1307,29 @@ function mount(canvas, o = {}) {
       }
     }
     tadi = false;
+    // Di perangkat berat, Bumi hanya buram selama bergerak. Begitu berhenti, digambar tajam sekali lalu istirahat.
+    if (ratio < 1) {
+      const gerak = moving || inH;
+      if (gerak) gerakLalu = now;
+      if (gerak ? tajam : !tajam && now - gerakLalu > 200) {
+        tajam = !tajam;
+        W = 0;
+        size();
+      }
+    }
     // Saat orangnya tidak menggulir, 30 gambar per detik sudah cukup halus.
     const jeda = now - gambarLalu;
     const hidup =
       !calm &&
       !diam &&
+      !tajam &&
       ((inH && jeda > (LEMAH ? 30 : 15)) ||
         (ramai && jeda > (LEMAH ? 45 : 30)) ||
         (U.cloudAmt.value > 0.05 && jeda > 90));
     if (moving || dirty || live || hidup) {
       draw(now);
       dirty = false;
-      tadi = true;
+      tadi = !tajam;
       gambarLalu = now;
     }
   }
