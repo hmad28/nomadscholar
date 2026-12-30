@@ -1555,4 +1555,9 @@ export const INGGRIS: Record<string, string> = {
   'Gedung Opera Sydney': 'Sydney Opera House',
   'Gunung Matterhorn': 'The Matterhorn',
   'Lembah Cocora': 'Cocora Valley',
+  'Sudah lewat': 'Closed',
+  'Terakhir hari ini': 'Last day today',
+  '{n} hari lagi': '{n} days left',
+  'Sumber semua foto negara': 'Sources for all country photos',
+  'Buka komunitas': 'Open the community',
 };

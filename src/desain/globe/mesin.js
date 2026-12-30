@@ -1299,6 +1299,7 @@ function mount(canvas, o = {}) {
         if (ratio > 0.55) {
           ratio *= slow > 0.06 ? 0.6 : 0.8;
           W = 0;
+          size(); // Langsung diukur ulang. Kalau tidak, frame ini digambar dengan lebar 0 dan Buminya hilang sekejap.
         } else if (slow > 0.045) diam = true;
         fps = amati = 0;
       }
@@ -1475,6 +1476,7 @@ function mount(canvas, o = {}) {
       target = v;
     },
     istirahat(v) {
+      if (tidur && !v) dirty = true; // Bangun: gambar ulang sekali supaya labelnya kembali.
       tidur = v;
     },
     jump(v) {
