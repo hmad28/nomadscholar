@@ -86,7 +86,7 @@ Rute menunggu `M5`: `/` (`HomePage` penuh), `/about` (`AboutPage` penuh + `Profi
 | Berkas | Status |
 | :--- | :--- |
 | Proposal PDF (`IDNFEST_WEBDEV_FinalSubmission_NamaTim.pdf`, ≤30 hal.) | MENUNGGU TAHAP 6 (`S6`, `M6`, `A6`) |
-| Surat Pernyataan Orisinalitas (bertanda tangan + meterai) | MENUNGGU TAHAP 6 (`H6`) |
+| Surat Pernyataan Orisinalitas (bertanda tangan + meterai) | MENUNGGU TAHAP 6 (Tim) |
 | Link Repository Publik + `README.md` lengkap | MENUNGGU `M5` (live URL & screenshot) |
 | Live URL Vercel (SPA rewrite `/tracks/:id`, dll.) | MENUNGGU `M5` |
 | Video Pitching YouTube (publik, ≤5 menit) | MENUNGGU TAHAP 6 (`A6` rekam, `M6` edit) |
@@ -154,7 +154,7 @@ Butuh:
    (saat ini tautan "Isi profil" dari <ProfilePrompt /> di Dossier & Squads masih menuju placeholder /about).
 2) Pasang <CultureCoach />, <PhraseList />, dan <ProfilePrompt /> di src/pages/TrackDetailPage.tsx.
 3) Tambah vercel.json (SPA rewrite ke index.html) dan deploy live URL untuk QA penuh lintas rute.
-Alasan: Menyelesaikan integrasi 6 halaman wajib & membuka verifikasi live URL untuk A5/S5/H5.
+Alasan: Menyelesaikan integrasi 6 halaman wajib & membuka verifikasi live URL untuk A5/S5.
 ```
 
 ### Untuk Shilah (`S5`)

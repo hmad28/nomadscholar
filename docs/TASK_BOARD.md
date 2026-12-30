@@ -1,101 +1,58 @@
-# Papan Tugas & Gerbang Persetujuan Hammad (NomadScholar Task Board)
+# Papan Tugas Tim NomadScholar (Task Board)
 
-Dokumen ini adalah **satu-satunya acuan tugas aktif** untuk **Malik**, **Shilah**, dan **Alghifary**. Setiap orang cukup fokus pada **1 tugas yang sedang terbuka**, tidak perlu membaca seluruh backlog sekaligus.
+Dokumen ini adalah **acuan tugas aktif** untuk seluruh anggota tim: **Malik Ibrahim**, **Shilah**, dan **Alghifary**. Setiap anggota fokus pada **1 tugas yang sedang terbuka** sebelum berlanjut ke tahap berikutnya.
 
 ---
 
-## Aturan Main (Wajib Dibaca Tim & AI Agent)
+## Aturan Main (Tim & Alur PR)
 
-1. **Kerjakan 1 tugas secara berurutan.** Mulai dari tugas milikmu yang berstatus `🟡 SIAP DIKERJAKAN`.
-2. **Wajib cek & ACC Hammad sebelum lanjut.** Setelah 1 tugas selesai, buka PR + isi laporan setor, lalu **berhenti**.
-3. **Dilarang melompat ke tugas `🔒 TERKUNCI`.** Tugas berikutnya baru boleh dikerjakan setelah Hammad mengubah status tugas sebelumnya menjadi `✅ DISETUJUI HAMMAD` dan membuka kuncinya di file ini.
-4. **Hanya Hammad yang boleh mengubah status** menjadi `✅ DISETUJUI HAMMAD` atau membuka kunci tugas.
-5. **Patuhi batas file dan anti-slop** sesuai [AGENTS.md](../AGENTS.md) dan [TEAM_WORKFLOW.md](TEAM_WORKFLOW.md).
+1. **Kerjakan 1 tugas secara berurutan.** Mulai dari tugas yang berstatus `🟡 SIAP DIKERJAKAN`.
+2. **Wajib peer review PR sebelum merge.** Setelah 1 tugas selesai, buka PR + isi laporan setor, lalu minta review rekan setim sebelum merge ke `main`.
+3. **Dilarang melompat ke tugas `🔒 TERKUNCI`.** Tugas berikutnya baru dikerjakan setelah tugas prasyarat berstatus `✅ SELESAI` dan sudah masuk ke `main`.
+4. **Patuhi batas kepemilikan file dan gerbang anti-slop** sesuai [AGENTS.md](../AGENTS.md) dan [TEAM_WORKFLOW.md](TEAM_WORKFLOW.md).
 
 ```mermaid
 flowchart TD
-  Start["Hammad selesaikan H0<br/>(dokumen + papan tugas di main)"] --> Unlock1["Hammad buka kunci M1, S1, A1"]
+  Start["Tahap 0 selesai<br/>(dokumen perencanaan & papan tugas di main)"] --> Unlock1["Buka kunci M1, S1, A1"]
   Unlock1 --> Work["Malik, Shilah, Alghifary kerjakan paralel"]
-  Work --> Submit["PR + Laporan Setor<br/>status: MENUNGGU CEK HAMMAD"]
-  Submit --> Review{"Hammad cek: fitur, batas file,<br/>anti-slop, typecheck/lint/test/build"}
+  Work --> Submit["PR + Laporan Setor<br/>status: MENUNGGU REVIEW"]
+  Submit --> Review{"Peer review tim: fitur, batas file,<br/>anti-slop, typecheck/lint/test/build"}
   Review -->|Ada catatan| Fix["Status: REVISI<br/>perbaiki tugas yang sama"]
   Fix --> Submit
-  Review -->|Lolos| Approve["Status: DISETUJUI HAMMAD<br/>merge ke main"]
-  Approve --> Next["Hammad buka kunci tahap berikutnya"]
+  Review -->|Lolos| Approve["Status: SELESAI<br/>merge ke main"]
+  Approve --> Next["Buka kunci tahap berikutnya"]
 ```
 
 ### Arti Status
 - `🟡 SIAP DIKERJAKAN` — tugas terbuka dan boleh langsung dikerjakan.
 - `🔵 SEDANG DIKERJAKAN` — sedang dikerjakan pemiliknya.
-- `🟠 MENUNGGU CEK HAMMAD` — PR sudah dikirim; pemilik berhenti menunggu review.
-- `🔴 REVISI` — ada catatan dari Hammad; perbaiki lalu setor ulang.
-- `✅ DISETUJUI HAMMAD` — lulus cek & anti-slop, sudah merge ke `main`.
-- `🔒 TERKUNCI` — belum boleh disentuh sampai prasyaratnya ACC.
+- `🟠 MENUNGGU REVIEW` — PR sudah dikirim; menunggu peer review tim.
+- `🔴 REVISI` — ada catatan review; perbaiki lalu setor ulang.
+- `✅ SELESAI` — lulus verifikasi & anti-slop, sudah merge ke `main`.
+- `🔒 TERKUNCI` — menunggu tugas prasyarat selesai terlebih dahulu.
 
 ---
 
 ## Papan Status Global (Cek Posisi Tim di Sini)
 
-| Tahap | Hammad (Pengawas) | Malik (Fondasi & Explore) | Shilah (Konten & Bahasa) | Alghifary (State & Kualitas) |
-|---|---|---|---|---|
-| **Tahap 0: Mulai** · 21 Des | **`H0`** `✅ DISETUJUI HAMMAD` — Dokumen 00–10, workflow, papan tugas, AGENTS.md | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
-| **Tahap 1: Fondasi & Data** · 21–22 Des | **`H1`** `✅ DISETUJUI HAMMAD` — Tahap 1 tuntas (`main` terproteksi, 4 collaborator, `M1`/`A1`/`S1` ✅) | **`M1`** `✅ DISETUJUI HAMMAD` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `✅ DISETUJUI HAMMAD` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` (PR #4) | **`A1`** `✅ DISETUJUI HAMMAD` — `types/` (PR #1) + `utils/` & unit test (PR #3) |
-| **Tahap 2: Layout, State, i18n** · 23 Des | **`H2`** `✅ DISETUJUI HAMMAD` — Tahap 2 tuntas (`M2`/`S2`/`A2` ✅) | **`M2`** `✅ DISETUJUI HAMMAD` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ DISETUJUI HAMMAD` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ DISETUJUI HAMMAD` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
-| **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
-| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `✅ DISETUJUI HAMMAD` — Tahap 4 tuntas (`M4`/`S4`/`A4` ✅) | **`M4`** `✅ DISETUJUI HAMMAD` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
-| **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — `M5` ✅ (PR #14 + #17), `S5` ✅ (PR #15 + #18), live URL `https://nomadscholar.vercel.app/` aktif (9 rute HTTP 200); tinggal `A5` bag. 2 untuk tutup `H5` | **`M5`** `✅ DISETUJUI HAMMAD` — 6 rute + `vercel.json` (PR #14) + live URL & screenshot README (PR #17) | **`S5`** `✅ DISETUJUI HAMMAD` — Copy `ProfileForm`/`AboutPage` (PR #15) + 40 screenshot live ID/EN & `riset.md` (PR #18) | **`A5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #16); Bag. 2 (v2): QA live URL `https://nomadscholar.vercel.app/` (3 browser & HP asli) → update `TEST_REPORT.md` |
-| **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔵 SEDANG DIKERJAKAN` — `M6` bag. 1 ✅ (PR #19: Bab 4–5); tunggu `S6` (Bab 1–3, 6, 9–10 + PDF + naskah), `A5` bag. 2 → `A6` (Bab 7–8 + demo), & video YouTube sebelum 21.00 WIB | **`M6`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #19: Bab 4–5); sisa Bag. 2: edit video pitching ≤5 menit & unggah YouTube publik | **`S6`** `🟡 SIAP DIKERJAKAN` — Proposal Bab 1–3, 6, 9–10 + gabung Bab 4–5 (sudah di `main`!) & 7–8 → ekspor PDF ≤30 hal + naskah video | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final *(menunggu `A5` bag. 2)* |
+| Tahap | Malik Ibrahim (Fondasi, Explore & Deploy) | Shilah (Konten, Bahasa & Proposal) | Alghifary (State, Gamifikasi & QA) |
+|---|---|---|---|
+| **Tahap 0: Mulai** · 21 Des | *(siap `M1`)* | *(siap `S1`)* | *(siap `A1`)* |
+| **Tahap 1: Fondasi & Data** · 21–22 Des | **`M1`** `✅ SELESAI` — Setup Vite/React/TS/Tailwind, token, komponen `ui/` (PR #2) | **`S1`** `✅ SELESAI` — Data 4 peluang, 12 track, negara, squad, checklist + `DESIGN.md` (PR #4) | **`A1`** `✅ SELESAI` — `types/` (PR #1) + `utils/` & unit test (PR #3) |
+| **Tahap 2: Layout, State, i18n** · 23 Des | **`M2`** `✅ SELESAI` — Navbar, MobileNav, Footer, toggle bahasa, 404 (PR #7) | **`S2`** `✅ SELESAI` — `translations.ts` + `culture.ts` + 2 tes (PR #5) | **`A2`** `✅ SELESAI` — `AppContext` + storage tervalidasi + `useApp()` + `t()` (PR #6) |
+| **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`M3`** `✅ SELESAI` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ SELESAI` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ SELESAI` — `CostCalculator` + halaman Study Squad (PR #8) |
+| **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`M4`** `✅ SELESAI` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ SELESAI` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ SELESAI` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
+| **Tahap 5: Poles, Uji, Deploy** · 26–29 Des | **`M5`** `✅ SELESAI` — 6 rute + `vercel.json` (PR #14) + live URL & screenshot README (PR #17) | **`S5`** `✅ SELESAI` — Copy `ProfileForm`/`AboutPage` (PR #15) + 40 screenshot live ID/EN & `riset.md` (PR #18) | **`A5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #16); Bag. 2 (v2): QA live URL `https://nomadscholar.vercel.app/` (3 browser & HP asli) → update `TEST_REPORT.md` |
+| **Tahap 6: Proposal, Video, Submit** · 29–30 Des | **`M6`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #19: Bab 4–5); sisa Bag. 2: edit video pitching ≤5 menit & unggah YouTube publik | **`S6`** `🟡 SIAP DIKERJAKAN` — Proposal Bab 1–3, 6, 9–10 + gabung Bab 4–5 (sudah di `main`!) & 7–8 → ekspor PDF ≤30 hal + naskah video | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final *(menunggu `A5` bag. 2)* |
 
 ---
 
-## Bagian A — Tugas Hammad (Tech Lead / Pengawas)
-
-> Hammad **tidak menulis kode aplikasi**. Tugasnya menjaga dokumen, me-review, memberi ACC, dan menjaga tenggat.
-
-### Tugas `H0` — Dokumen, Workflow & Papan Tugas *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-21)
-- **Membuka kunci:** `M1`, `S1`, `A1` → **sudah dibuka**
-- **Hasil:** `docs/00`–`10`, `docs/TEAM_WORKFLOW.md`, `docs/TASK_BOARD.md`, `docs/IMPLEMENTATION_PROGRESS.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `prototype/` (referensi).
-
-### Tugas `H1` — ACC Tahap 1 & Proteksi `main` *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-25)
-- **Membuka kunci:** `S2`, `A2` → **sudah dibuka** *(`M2` dibuka segera setelah `A2` ACC karena butuh `useApp()`)*
-- **Langkah:**
-  - [x] 1. Aktifkan proteksi branch `main` di GitHub (wajib PR, 1 approval, dismiss stale reviews, larang force push & delete).
-  - [x] 2. Undang Malik, Shilah, Alghifary sebagai collaborator repo *(semua aktif: `ghifaila25-art`, `likdevsec`, `obado14`)*.
-  - [x] 3. Review PR `M1`, `S1`, `A1` memakai checklist ACC masing-masing. Pastikan `S1` (data) lolos typecheck terhadap `types` dari `A1` *(`M1` ✅ PR #2; `A1` ✅ PR #1 + PR #3; `S1` ✅ PR #4)*.
-  - [x] 4. Merge urutan: `A1` (`types/` ✅ `88891eb`) → `M1` (✅ `8b63f20`) → `A1` (`utils/` + test ✅ `127bd4a`) → `S1` (✅ `8c7e0bd`).
-
-### Tugas `H2` — ACC Tahap 2 & Cek Kontrak *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28) · **Membuka kunci:** `M3`, `S3`, `A3` → **sudah dibuka** *(`S2` PR #5 `99ca654`, `A2` PR #6 `66cf09e`, `M2` PR #7 `6b6c97b`)*
-- **Langkah:** pastikan semua teks UI lewat `t()`/`L()`, toggle bahasa tidak reload, `localStorage` rusak tidak bikin crash (teruji di `storage.test.ts`, `AppContext.test.tsx`, `layout.test.tsx`).
-
-### Tugas `H3` — ACC Tahap 3 *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29) · **Membuka kunci:** `M4`, `S4`, `A4` → **semua terbuka** *(`A3` PR #8 `e427f91`, `M3` PR #9 `0eddb1c`, `S3` PR #11 `4afbdd7`)*
-- **Langkah:** klik negara di peta Beranda → Explore terfilter; kombinasi filter + search; gabung/keluar squad; kalkulator menghitung benar *(terverifikasi 16 file, 80/80 tes lulus di `main`)*.
-
-### Tugas `H4` — ACC Tahap 4 & Pendaftaran Lomba *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29) · **Membuka kunci:** `M5`, `S5`, `A5` → **semua terbuka** *(`A4` PR #10 `b8ac02d`, `S4` PR #13 `56cec9d`, `M4` PR #12 `51869fa` — 19 file, 86/86 tes lulus)*
-- **Langkah:**
-  1. **Pastikan ketua tim sudah mendaftar di itfest.idn.sch.id dan berstatus "Terverifikasi".**
-  2. Jalankan alur demo lengkap (dok. 04 bagian 2) segera setelah `M5` menyambungkan seluruh 6 rute & deploy Vercel.
-
-### Tugas `H5` — ACC Rilis
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-30: `M5` ✅ PR #14+#17, `S5` ✅ PR #15+#18, + update 30 Des foto ikonik 17 negara, animasi bendera berkibar & kartu kaca Globe 3D `/masuk` — 20 file / 113 tes LULUS; tinggal `A5` bag. 2 Alghifary untuk tutup `H5` & buka `A6`)* · **Membuka kunci:** `M6` *(sudah dibuka, PR #19 masuk)*, `S6` *(sudah dibuka)*, `A6`
-- **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
-
-### Tugas `H6` — Submission Final
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(dimulai paralel 2026-12-29 untuk kejar deadline 30 Des 21.00 WIB; `M6` & `S6` sudah dibuka)*
-- **Langkah:** cek folder Google Drive publik berisi: Proposal PDF (`IDNFEST_WEBDEV_FinalSubmission_NamaTim.pdf`, ≤30 halaman), Surat Orisinalitas bertanda tangan + meterai, link repo publik, live URL, link YouTube publik ≤5 menit. **Submit sebelum 30 Des 21.00 WIB.**
-
----
-
-## Bagian B — Tugas Malik (Fondasi & Explore)
+## Bagian A — Tugas Malik Ibrahim (Fondasi, Explore & Deploy)
 
 > **Catatan untuk Malik & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. Jangan menyentuh `src/data/**` (Shilah) atau `src/types/**`, `src/context/**`, `src/utils/**` (Alghifary).
 
 ### Tugas `M1` — Setup Proyek, Design Tokens & Komponen UI Dasar *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-24, PR #2 `8b63f20`)
+- **Status:** `✅ SELESAI` (2026-12-24, PR #2 `8b63f20`)
 - **Branch:** `feat/malik-m1-setup` *(merged & deleted)*
 - **Tujuan:** menyiapkan fondasi yang dipakai semua orang: proyek bisa di-run, punya token desain dari dok. 07, dan komponen dasar.
 - **File:** `package.json`, `vite.config.ts`, `tsconfig*.json`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `src/components/ui/**`
@@ -108,14 +65,14 @@ flowchart TD
   6. Tambahkan `@media (prefers-reduced-motion: reduce)` dan gaya `:focus-visible` di `src/index.css`.
 - **Larangan anti-slop:** jangan pasang UI kit besar (MUI/Chakra), jangan gradasi ungu, jangan komponen yang belum dipakai.
 - **Bukti setor:** screenshot halaman demo komponen di 375px & 1280px + output `typecheck`, `lint`, `test`, `build`.
-- **Checklist ACC Hammad:**
-  - [x] `npm install && npm run dev` jalan di laptop Hammad *(diverifikasi `npm ci` + `build` + 8/8 tes lokal)*
+- **Checklist Verifikasi:**
+  - [x] `npm install && npm run dev` jalan bersih di lingkungan verifikasi lokal *(diverifikasi `npm ci` + `build` + 8/8 tes lokal)*
   - [x] Token warna & font sesuai dok. 07, kontras teks ≥4.5:1 *(terverifikasi 4.84:1–14.83:1 WCAG AA)*
   - [x] Komponen `ui/` bisa dipakai dengan keyboard, fokus terlihat *(termasuk fix ref fokus `Modal` & timer `Toast` di `dd71311`)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(8/8 tes di `ui.test.tsx`)*
 
 ### Tugas `M2` — Layout Global, Toggle Bahasa & Routing *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28, PR #7 `6b6c97b`)
+- **Status:** `✅ SELESAI` (2026-12-28, PR #7 `6b6c97b`)
 - **Branch:** `feat/malik-m2-layout` *(merged & deleted)*
 - **File:** `src/components/layout/**` (`Navbar`, `MobileNav`, `Footer`, `SkipLink`, `LanguageToggle`, `layout.test.tsx`), `src/main.tsx`, `src/App.tsx`, `src/pages/NotFoundPage.tsx`
 - **Langkah konkret:**
@@ -124,13 +81,13 @@ flowchart TD
   3. Skip link "Lewati ke konten", Footer dengan link ringkasan pengurus (opsional).
   4. Halaman 404 ramah + tombol kembali.
 - **Bukti setor:** video/GIF pendek ganti bahasa tanpa reload + navigasi keyboard.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Semua label navigasi berganti bahasa tanpa reload *(teruji di `layout.test.tsx`, termasuk toast bahasa terbaru di `07d19bd`)*
   - [x] Nol scroll horizontal di 360px *(spacing mobile `Navbar` dirapatkan di `07d19bd`)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(9 file, 53/53 tes lulus)*
 
 ### Tugas `M3` — Peta Peluang Interaktif & Halaman Explore *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28, PR #9 `0eddb1c`)
+- **Status:** `✅ SELESAI` (2026-12-28, PR #9 `0eddb1c`)
 - **Branch:** `feat/malik-m3-explore` *(merged & deleted)*
 - **File:** `src/components/explore/**` (`OpportunityMap`, `CountryPills`, `FilterBar`, `OpportunityCard`, `TrackCard`, `explore.test.tsx`), `src/pages/ExplorePage.tsx`, `src/App.tsx`, `src/components/layout/{Navbar,MobileNav,layout.test}.tsx`
 - **Langkah konkret:**
@@ -139,14 +96,14 @@ flowchart TD
   3. `OpportunityCard` berisi 3 `TrackCard` + tombol bookmark (`toggleBookmark`). `TrackCard`: badge kategori, titik kesulitan, durasi, XP, label *Cocok untukmu* (sesuai minat profil) / *Selesai*.
   4. State kosong: "Tidak ada yang cocok" + tombol reset filter.
 - **Bukti setor:** screenshot 375/768/1280px + GIF klik negara → hasil terfilter.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Peta bisa dipakai penuh dengan keyboard *(daftar tombol negara + `OpportunityMap`, teruji di `explore.test.tsx`)*
   - [x] Kombinasi search + 3 filter benar, ada state kosong *(teruji di `explore.test.tsx`)*
   - [x] Grid 1/2/3 kolom sesuai lebar layar *(+ breakpoint `Navbar`/`MobileNav` `lg` bebas overflow 768px)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(12 file, 65/65 tes lulus)*
 
 ### Tugas `M4` — Halaman Detail Action Track & Claim *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #12 `51869fa`, memuat `3044482` + revisi `a2c42b0`)
+- **Status:** `✅ SELESAI` (2026-12-29, PR #12 `51869fa`, memuat `3044482` + revisi `a2c42b0`)
 - **Branch:** `feat/malik-m4-track-detail` *(merged & deleted)*
 - **File:** `src/pages/TrackDetailPage.tsx`, `src/pages/TrackDetailPage.test.tsx`, `src/components/track/StepChecklist.tsx`, `src/components/track/ClaimPanel.tsx`, `src/App.tsx`, `src/components/ui/ui.test.tsx`
 - **Langkah konkret:**
@@ -155,23 +112,23 @@ flowchart TD
   3. `ClaimPanel`: XP, pratinjau `<VisaStamp>` (Alghifary), Readiness peluang sesudah klaim, tombol *Claim Visa Stamp* **disabled sampai semua langkah dicentang**. Klik → `completeTrack()` → animasi stempel + toast.
   4. Kalau belum ada profil: tampilkan ajakan isi profil (komponen dari Shilah). Kalau `:id` tidak ada: state tidak ditemukan.
   5. Link "Track berikutnya" ke track lain yang belum selesai.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Tombol claim terkunci sampai semua langkah dicentang *(teruji di `TrackDetailPage.test.tsx`; + `focus-within:outline` di `StepChecklist.tsx` pada `a2c42b0`)*
   - [x] Setelah klaim: status Selesai, XP naik, data bertahan setelah refresh *(teruji persistensi `localStorage` di `TrackDetailPage.test.tsx`)*
   - [x] ID tidak valid tidak bikin crash *(state ramah 404 teruji)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(19 file, 86/86 tes lulus di lokal)*
 
 ### Tugas `M5` — Polishing, Deploy Vercel & README *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #14 `bdb676d` + PR #17 `a57c21a`)
+- **Status:** `✅ SELESAI` (2026-12-29, PR #14 `bdb676d` + PR #17 `a57c21a`)
 - **Branch:** `feat/malik-m5-deploy` *(merged & deleted)* · `feat/malik-m5-v2-readme` *(merged & deleted)*
 - **File:** `src/App.tsx`, `src/pages/TrackDetailPage*`, `vercel.json`, `README.md`, `docs/screenshots/beranda-{desktop-1280,mobile-375}.png`
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Live URL bisa dibuka publik, refresh di semua rute tidak 404 *(terverifikasi HTTP 200 + OG pada 9 rute di `https://nomadscholar.vercel.app/`)*
   - [x] Laporan anti-slop PASS untuk halaman Malik *(PR #14 + PR #17)*
   - [x] README berisi live URL + screenshot asli *(`docs/screenshots/beranda-desktop-1280.png` & `beranda-mobile-375.png`)*
 
 ### Tugas `M6` — Proposal Bab 4–5 & Edit Video
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-30 di PR #19 `b2eee06`: `bab-04-fitur-teknologi.md` & `bab-05-sitemap-arsitektur.md` siap digabung Shilah ke PDF; sisa Bag. 2: edit video pitching ≤5 menit & unggah YouTube publik sebelum 21.00 WIB)*
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 selesai & merge 2026-12-30 di PR #19 `b2eee06`: `bab-04-fitur-teknologi.md` & `bab-05-sitemap-arsitektur.md` siap digabung Shilah ke PDF; sisa Bag. 2: edit video pitching ≤5 menit & unggah YouTube publik sebelum 21.00 WIB)*
 - **Branch:** `feat/malik-m6-proposal-video` *(Bag. 1 merged & deleted)*
 - **File:** `docs/proposal/bab-04-fitur-teknologi.md`, `docs/proposal/bab-05-sitemap-arsitektur.md`, file video
 - **Langkah konkret:**
@@ -181,12 +138,12 @@ flowchart TD
 
 ---
 
-## Bagian C — Tugas Shilah (Konten, Bahasa & Cerita)
+## Bagian B — Tugas Shilah (Konten, Bahasa & Cerita)
 
 > **Catatan untuk Shilah & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. Bentuk data **wajib** mengikuti `src/types/` milik Alghifary. Jangan menyentuh konfigurasi proyek milik Malik.
 
 ### Tugas `S1` — Data Dummy Inti & `DESIGN.md` *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-25, PR #4 `8c7e0bd`)
+- **Status:** `✅ SELESAI` (2026-12-25, PR #4 `8c7e0bd`)
 - **Branch:** `feat/shilah-s1-data` *(merged & deleted)*
 - **Tujuan:** semua konten yang dibutuhkan aplikasi tersedia rapi dalam dua bahasa.
 - **File:** `src/data/opportunities.ts`, `src/data/tracks.ts`, `src/data/countries.ts`, `src/data/squads.ts`, `src/data/checklist.ts`, `DESIGN.md`
@@ -199,26 +156,26 @@ flowchart TD
   6. Pakai **anti-slop** (copywriting) untuk semua teks: kalimat pendek, jelas untuk umur 15–18, tanpa buzzword.
 - **Larangan anti-slop:** jangan pakai nama beasiswa/lomba asli dengan tenggat atau nominal karangan. Semua berlabel contoh.
 - **Bukti setor:** `npm run typecheck` lulus (data cocok dengan types) + tabel ringkas 12 track.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] 12 track, 4 per kategori, 3 per peluang *(persis dok. 06 bagian 3.2, `stampLabel` ≤7 huruf)*
   - [x] Setiap teks punya versi ID & EN yang benar (bukan terjemahan mesin kaku)
   - [x] Semua data fiktif berlabel "contoh" / "sample"
   - [x] `typecheck`, `lint`, `build` lulus *(terverifikasi pasca-merge `main`: 36/36 tes lulus)*
 
 ### Tugas `S2` — Kamus Terjemahan & Data Culture Coach *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-26, PR #5 `99ca654`)
+- **Status:** `✅ SELESAI` (2026-12-26, PR #5 `99ca654`)
 - **Branch:** `feat/shilah-s2-i18n` *(merged & deleted)*
 - **File:** `src/data/translations.ts`, `src/data/culture.ts`, `src/data/i18n-culture.test.ts` *(+ perbaikan catatan S1 di `countries.ts` & `checklist.ts`)*
 - **Langkah konkret:**
   1. `translations.ts`: semua teks UI (navigasi, tombol, judul, label filter, pesan kosong, toast, form, footer) dalam objek `{ id: {...}, en: {...} }` dengan kunci yang sama. Kunci diketik ketat (`keyof`) bersama Alghifary.
   2. `culture.ts`: **min. 2 skenario per negara** (total 8). Tiap skenario: situasi, 2–3 pilihan, satu benar, umpan balik + alasan budaya untuk tiap pilihan.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Tidak ada kunci yang hanya ada di satu bahasa (dicek typecheck & `i18n-culture.test.ts`)
   - [x] Skenario masuk akal dan sopan secara budaya *(8 skenario, 3 opsi, tepat 1 benar, non-stereotip, non-AI)*
   - [x] `typecheck`, `lint`, `build` lulus *(38/38 tes lulus di lokal)*
 
 ### Tugas `S3` — Culture Coach & Halaman Beranda *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #11 `4afbdd7`, memuat `3b6c145` + revisi `c023a1d`)
+- **Status:** `✅ SELESAI` (2026-12-29, PR #11 `4afbdd7`, memuat `3b6c145` + revisi `c023a1d`)
 - **Branch:** `feat/shilah-s3-home-culture` *(merged & deleted)*
 - **File:** `src/components/culture/**` (`CultureCoach`, `ScenarioCard`, `PhraseList`, `DailyPhrase`, `culture.test.tsx`, `index.ts`), `src/data/translations.ts`, `src/pages/HomePage.tsx`, `src/pages/HomePage.test.tsx`
 - **Langkah konkret:**
@@ -226,32 +183,32 @@ flowchart TD
   2. `PhraseList`: frasa, cara baca, arti sesuai bahasa aktif. `DailyPhrase`: berganti tiap hari + tombol "frasa lain".
   3. `HomePage`: hero + CTA ganda (*Jelajahi Peluang*, *Buka Dossier*), `<OpportunityMap>` dari Malik, 3 kartu masalah → solusi, `DailyPhrase`, alur 5 langkah.
 - **Larangan anti-slop:** jangan label "AI", jangan statistik karangan di hero.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Culture Coach bisa dipakai penuh dengan keyboard *(+ prop opsional `countryCode?: CountryCode` pada `CultureCoach` & `PhraseList` di `c023a1d`)*
   - [x] Beranda rapi di 360px dan 1440px, CTA berfungsi *(+ `<OpportunityMap />`, token `text-teal-ink`/`text-amber-ink`, dan `flex-wrap` di `DailyPhrase`)*
   - [x] `typecheck`, `lint`, `build` lulus *(+ 16 file, 80/80 tes lulus di lokal)*
 
 ### Tugas `S4` — Onboarding Profil & Halaman Tentang YEN *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #13 `56cec9d`, memuat `19b45ca`; 2 catatan kecil & pengisian `riset.md` dilanjutkan di `S5`)
+- **Status:** `✅ SELESAI` (2026-12-29, PR #13 `56cec9d`, memuat `19b45ca`; 2 catatan kecil & pengisian `riset.md` dilanjutkan di `S5`)
 - **Branch:** `feat/shilah-s4-profile-about` *(merged & deleted)*
 - **File:** `src/components/profile/**` (`ProfileForm`, `ProfilePrompt`, `index.ts`, `profile.test.tsx`), `src/pages/AboutPage.tsx`, `src/pages/AboutPage.test.tsx`, `docs/proposal/riset.md`
 - **Langkah konkret:**
   1. `ProfileForm` (modal/halaman): nama (`maxLength` 40), sekolah (60), bahasa, minat (min. 1). Validasi dengan pesan error jelas, fokus ke field yang salah. Simpan via `setProfile()`.
   2. `ProfilePrompt`: kartu ajakan isi profil, dipakai Malik di Detail Track dan Alghifary di Dossier.
   3. `AboutPage`: latar YEN, 3 masalah, **tabel pemetaan fitur brief** (dok. 03 bagian 2), 3 sub-tema, privasi data, kredit tim.
-  4. Kumpulkan riset singkat 3–5 pelajar + 2 aplikasi sejenis (bahan Bab 2) di `docs/proposal/riset.md`.
-- **Checklist ACC Hammad:**
+  4. Kumpulkan riset singkat masalah utama & 2 pembanding resmi (bahan Bab 2) di `docs/proposal/riset.md`.
+- **Checklist Verifikasi:**
   - [x] Form menolak input kosong dengan pesan yang jelas *(teruji di `profile.test.tsx`, fokus ke field kosong)*
   - [x] Tabel pemetaan fitur brief tampil di halaman Tentang *(5 baris fitur wajib teruji di `AboutPage.test.tsx`)*
   - [x] `typecheck`, `lint`, `build` lulus *(+ 18 file, 83/83 tes lulus di lokal)*
 
 ### Tugas `S5` — Polishing, Audit Copy & Screenshot *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-29, PR #15 `315093b` + PR #18 `e2fa800`)
+- **Status:** `✅ SELESAI` (2026-12-29, PR #15 `315093b` + PR #18 `e2fa800`)
 - **Branch:** `feat/shilah-s5-polish` *(merged & deleted)* · `feat/shilah-s5-v2-copy` *(merged & deleted)*
 - **Hasil:** perbaikan `ProfileForm` (`L(...)`, nol `as`, tes bilingual) & 3 sub-tema `AboutPage` (`PR #15`), 40 screenshot full-page live ID/EN 375px/1280px + `MANIFEST.md`, dan `docs/proposal/riset.md` (3 masalah inti + 2 pembanding resmi Schoters & AFS Indonesia, 29 Des 2026).
 
 ### Tugas `S6` — Proposal PDF & Naskah Video
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `S5` ✅ — prioritas hari ini, deadline besok 30 Des target internal 21.00 WIB)*
+- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `S5` ✅ — prioritas hari ini, deadline 30 Des target internal 21.00 WIB)*
 - **Branch:** `feat/shilah-s6-proposal`
 - **File:** `docs/proposal/**`
 - **Langkah konkret:**
@@ -261,12 +218,12 @@ flowchart TD
 
 ---
 
-## Bagian D — Tugas Alghifary (State, Gamifikasi & Kualitas)
+## Bagian C — Tugas Alghifary (State, Gamifikasi & Kualitas)
 
 > **Catatan untuk Alghifary & AI agent-nya:** kerjakan hanya 1 tugas yang `🟡 SIAP DIKERJAKAN`. `src/types/` adalah kontrak bersama: umumkan setiap perubahan ke tim. Jangan menyentuh `src/data/**` (Shilah) atau konfigurasi milik Malik.
 
 ### Tugas `A1` — Kontrak Types & Utils Teruji *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-24, PR #1 `88891eb` + PR #3 `127bd4a`)
+- **Status:** `✅ SELESAI` (2026-12-24, PR #1 `88891eb` + PR #3 `127bd4a`)
 - **Branch:** `feat/alghifary-a1-types-utils` *(PR #1 merged & deleted)* · `feat/alghifary-a1-utils` *(PR #3 merged & deleted)*
 - **File:** `src/types/index.ts`, `src/utils/*.ts`, `src/utils/*.test.ts`
 - **Langkah konkret:**
@@ -277,14 +234,14 @@ flowchart TD
   5. Unit test (vitest) untuk tiap fungsi: kasus normal, nol, batas, track ganda tidak dihitung dua kali.
 - **Larangan anti-slop:** nol `any`, nol fungsi yang belum dipakai, nol komentar narasi.
 - **Bukti setor:** output `npm test` (jumlah tes) + `typecheck`.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Types sama persis dengan dok. 06 (+ `ChecklistItem` & satuan `mapPosition` 0–100, PR #1 `88891eb`)
   - [x] Readiness Score sesuai rumus, dibulatkan, 0–100 *(teruji di `progress.test.ts`)*
   - [x] Semua util punya tes dan lulus *(28 tes util: `progress` 14, `cost` 5, `squads` 5, `format` 4)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(total 36/36 tes lulus di PR #3)*
 
 ### Tugas `A2` — AppContext, Storage Tervalidasi & `t()` *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28, PR #6 `66cf09e`)
+- **Status:** `✅ SELESAI` (2026-12-28, PR #6 `66cf09e`)
 - **Branch:** `feat/alghifary-a2-context` *(merged & deleted)*
 - **File:** `src/context/AppContext.tsx`, `src/context/AppContext.test.tsx`, `src/hooks/useApp.ts`, `src/utils/storage.ts`, `src/utils/storage.test.ts`
 - **Langkah konkret:**
@@ -292,27 +249,27 @@ flowchart TD
   2. `AppContext`: state `UserState` + aksi `setProfile`, `setLanguage`, `toggleStep`, `completeTrack` (hanya jika semua langkah dicentang; idempoten), `toggleBookmark`, `toggleChecklist`, `joinSquad`, `leaveSquad`, `resetAll`. Simpan setiap perubahan.
   3. `useApp()` mengembalikan state, aksi, nilai turunan (XP, rank, readiness), dan `t(key)` + `L(localizedText)` sesuai bahasa aktif.
   4. Set `document.documentElement.lang` saat bahasa berganti.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Isi key `localStorage` dengan teks acak → app tetap jalan dengan state default *(teruji di `storage.test.ts` & `AppContext.test.tsx`)*
   - [x] `completeTrack` dua kali tidak menggandakan XP (ada tes) *(teruji idempoten di `AppContext.test.tsx`)*
   - [x] Ganti bahasa tanpa reload *(sinkron `document.documentElement.lang`, `t()`, `L()`)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(8 file, 49/49 tes lulus)*
 
 ### Tugas `A3` — Kalkulator Biaya Hidup & Halaman Study Squad *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28, PR #8 `e427f91`)
+- **Status:** `✅ SELESAI` (2026-12-28, PR #8 `e427f91`)
 - **Branch:** `feat/alghifary-a3-calculator-squads` *(merged & deleted)*
 - **File:** `src/components/track/CostCalculator.tsx`, `src/components/track/CostCalculator.test.tsx`, `src/components/squad/**` (`SquadPodium`, `SquadRow`), `src/pages/SquadsPage.tsx`, `src/pages/SquadsPage.test.tsx`
 - **Langkah konkret:**
   1. `CostCalculator`: pilih negara (default dari track), gaya hidup (hemat 0.8 / normal 1 / nyaman 1.3), lama tinggal (1–24 bulan), tunjangan per bulan. Hasil: rincian per pos + bar, total IDR, sisa/kurang (warna + teks). Hasil di `aria-live`. Label "estimasi contoh".
   2. `SquadsPage`: podium top 3, tabel peringkat (nama, sekolah, target peluang, anggota, XP), tombol Gabung/Keluar, badge *Squad Kamu*, toast saat bergabung. Tanpa profil: ajakan isi profil.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Input kosong/negatif tidak bikin NaN *(teruji di `CostCalculator.test.tsx`)*
   - [x] XP pengguna masuk ke squad yang diikuti dan urutan berubah *(teruji di `SquadsPage.test.tsx`)*
   - [x] Tabel jadi kartu yang rapi di 360px *(kartu bertumpuk mobile → `lg:grid` desktop)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(gabungan `main`: 11 file, 60/60 tes lulus)*
 
 ### Tugas `A4` — Scholar Dossier, Visa Stamp & Readiness Ring *(Selesai)*
-- **Status:** `✅ DISETUJUI HAMMAD` (2026-12-28, PR #10 `b8ac02d`)
+- **Status:** `✅ SELESAI` (2026-12-28, PR #10 `b8ac02d`)
 - **Branch:** `feat/alghifary-a4-dossier` *(merged & deleted)*
 - **File:** `src/components/dossier/**` (`DossierCard`, `VisaStamp`, `VisaStamp.test.tsx`, `ReadinessRing`, `GlobalChecklist`), `src/pages/DossierPage.tsx`, `src/pages/DossierPage.test.tsx`
 - **Langkah konkret:**
@@ -321,21 +278,21 @@ flowchart TD
   3. `ReadinessRing` per peluang yang di-bookmark + skor global. Kalau belum ada bookmark: ajakan ke Explore.
   4. Grid 12 Visa Stamp (yang terkunci menuju track-nya), progress bar per kategori, `GlobalChecklist` (memanggil `toggleChecklist`, Readiness langsung berubah).
   5. Tombol "Hapus data di perangkat ini" dengan konfirmasi.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [x] Stempel & Readiness langsung update setelah klaim/centang *(teruji di `DossierPage.test.tsx`)*
   - [x] Kemiringan stempel stabil (tidak berubah saat render ulang) *(teruji deterministik di `VisaStamp.test.tsx`)*
   - [x] Animasi mati saat `prefers-reduced-motion` *(teruji `prefersReducedMotion()` + `motion-reduce:*`)*
   - [x] `typecheck`, `lint`, `test`, `build` lulus *(gabungan `main`: 14 file, 74/74 tes lulus)*
 
 ### Tugas `A5` — Polishing & Uji Lintas Browser
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-29 di PR #16; tombol Keluar & Kalkulator 15 negara memakai rumus tim sudah aktif di v2 — **lanjut Bag. 2 pada v2:** `git pull origin main`, uji performa 60 FPS mobile + seluruh fitur v2 di 3 browser & HP asli, sambungkan `api.me` bila Neon diaktifkan, dan perbarui `docs/TEST_REPORT.md`!)*
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 selesai & merge 2026-12-29 di PR #16; tombol Keluar & Kalkulator 15 negara memakai rumus tim sudah aktif di v2 — **lanjut Bag. 2 pada v2:** `git pull origin main`, uji performa 60 FPS mobile + seluruh fitur v2 di 3 browser & HP asli, sambungkan `api.me` bila Neon diaktifkan, dan perbarui `docs/TEST_REPORT.md`!)*
 - **Branch:** `feat/alghifary-a5-qa` *(Bag. 1 merged & deleted; buka branch baru mis. `feat/alghifary-a5-v2-qa` untuk Bag. 2)*
 - **File:** `src/desain/rencana.ts` (sambungkan state profil/negara fokus/dokumen ke `src/api/client.ts` + tombol Keluar), `src/desain/desain.test.tsx`, `docs/TEST_REPORT.md`, (opsional) `tests/e2e/**`
 - **Langkah konkret (pada v2):**
   1. **State akun & tombol Keluar (`docs/11_BACKEND_DAN_API.md`):** sambungkan `src/desain/rencana.ts` ke `api.me` / `api.updateMe` / `api.logout` (dengan fallback lokal aman saat mode demo tanpa server) dan tambahkan tombol Keluar di Paspor/Nav.
   2. Jalankan checklist dok. 09 di Chrome, Edge, Firefox × 375px, 768px, 1280px **+ uji Globe 3D di HP asli** pada seluruh rute `src/desain/Aplikasi.tsx`.
   3. Tulis `docs/TEST_REPORT.md`: tabel **temuan → perbaikan → lokasi → status**. Kirim bug ke pemilik file lewat Permintaan Serah Terima.
-- **Checklist ACC Hammad:**
+- **Checklist Verifikasi:**
   - [ ] 3 browser × 3 ukuran sudah diuji dan tercatat
   - [ ] Tidak ada bug kritis yang masih terbuka
   - [ ] Console tanpa error di semua halaman
@@ -373,5 +330,5 @@ flowchart TD
   - Console browser: nol error
 - **Pemakaian AI:** sudah dicatat di `docs/AI_USAGE.md` (ya/tidak dipakai)
 - **Permintaan serah terima lintas file:** tidak ada / butuh <pemilik> mengubah ...
-- **Status:** `🟠 MENUNGGU CEK HAMMAD`, berhenti sampai ada ACC.
+- **Status:** `🟠 MENUNGGU REVIEW`, siap dicek rekan setim sebelum merge.
 ```

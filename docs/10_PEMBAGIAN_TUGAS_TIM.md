@@ -1,12 +1,11 @@
 # 10. PEMBAGIAN TUGAS TIM NOMADSCHOLAR
 
 **Tim (3 orang):** Malik Ibrahim · Shilah · Alghifary
-**Tech Lead / Pengawas (bukan anggota tim):** Hammad. Tugasnya me-review PR, merge ke `main`, dan menjaga timeline. Hammad **tidak ikut menulis kode**, sama seperti aturan guru pendamping di guidebook, supaya karya tetap 100% hasil tim.
 
 **Deadline:** Pendaftaran **25 Des 2026** · Final Submission **30 Des 2026, 23.59 WIB**
 **Acuan wajib:** dokumen 01–09 di folder ini. Kalau ada yang bertentangan, dokumen 01–09 yang menang.
 
-> Dokumen ini adalah **gambaran besar** pembagian kerja. Untuk eksekusi harian (tugas aktif, langkah konkret, status ACC) pakai **[TASK_BOARD.md](TASK_BOARD.md)**. Aturan kepemilikan file & anti-slop ada di **[TEAM_WORKFLOW.md](TEAM_WORKFLOW.md)**.
+> Dokumen ini adalah **gambaran besar** pembagian kerja. Untuk eksekusi harian (tugas aktif, langkah konkret, status review) pakai **[TASK_BOARD.md](TASK_BOARD.md)**. Aturan kepemilikan file & anti-slop ada di **[TEAM_WORKFLOW.md](TEAM_WORKFLOW.md)**.
 
 ---
 
@@ -95,7 +94,7 @@ Setiap orang memegang **satu bagian dari depan sampai belakang**: data atau logi
 | [heydamir/unslop](https://github.com/heydamir/unslop) | Redline review akhir: membuang tampilan "kelihatan AI" | Semua, di halaman masing-masing | Hari 6 |
 | [anthropics/skills](https://github.com/anthropics/skills) | `frontend-design`, `webapp-testing` (Playwright), `pdf`/`docx` (proposal), `pptx` (pitch deck final) | **Alghifary** (testing), **Shilah** (proposal), **Malik** (pptx jika lolos final) | Hari 1, 7, 8–9 |
 
-Lampirkan laporan PASS/FAIL `anti-slop` di deskripsi PR, supaya Hammad bisa me-review berdasarkan bukti.
+Lampirkan laporan PASS/FAIL `anti-slop` di deskripsi PR, supaya rekan reviewer bisa me-review berdasarkan bukti.
 
 ---
 
@@ -119,14 +118,14 @@ Lampirkan laporan PASS/FAIL `anti-slop` di deskripsi PR, supaya Hammad bisa me-r
 
 ---
 
-## 5. Aturan kerja (diawasi Hammad)
+## 5. Aturan kerja tim
 
 1. **Branch per fitur** (`feat/explore-page`, `feat/app-context`, dll.). Dilarang push langsung ke `main`.
 2. Setiap PR wajib berisi: screenshot mobile + desktop, laporan anti-slop, dan konfirmasi Console tanpa error.
-3. Hammad me-review dan merge maksimal 12 jam setelah PR dibuka.
+3. Rekan tim melakukan peer review dan merge maksimal 12 jam setelah PR dibuka.
 4. **Kontrak antarbagian:** `types/index.ts` (Alghifary) dan `translations.ts` (Shilah) adalah file bersama. Perubahan harus disetujui pemiliknya di PR.
 5. **Stand-up 10 menit tiap malam** (20.00 WIB): kemarin apa, besok apa, ada blocker apa.
-6. Kalau ada yang tertinggal lebih dari 1 hari, Hammad memindahkan tugas, bukan menulis kodenya sendiri.
+6. Kalau ada tugas tertinggal lebih dari 1 hari, tim menyepakati penyesuaian prioritas bersama di stand-up malam.
 
 ---
 
@@ -194,16 +193,16 @@ flowchart LR
 
 R = mengerjakan · A = penanggung jawab akhir · C = dimintai masukan · I = diberi tahu
 
-| Deliverable | Malik | Shilah | Alghifary | Hammad |
-| :--- | :-: | :-: | :-: | :-: |
-| Setup repo & design tokens | R/A | C | C | I |
-| Data dummy & terjemahan | C | R/A | C | I |
-| AppContext, localStorage, Readiness | C | I | R/A | C |
-| Peta Peluang, Explore, Detail Track | R/A | C | C | I |
-| Beranda, Tentang YEN, Culture Coach | C | R/A | I | I |
-| Scholar Dossier & Study Squad | I | C | R/A | I |
-| Testing lintas browser | C | C | R/A | I |
-| Deploy Vercel & README | R/A | C | C | C |
-| Proposal PDF | R (Bab 4–5) | R/A | R (Bab 7–8) | C |
-| Video pitching | R (edit) | R (naskah) | R (demo) | C |
-| Review & merge PR | I | I | I | R/A |
+| Deliverable | Malik | Shilah | Alghifary |
+| :--- | :-: | :-: | :-: |
+| Setup repo & design tokens | R/A | C | C |
+| Data dummy & terjemahan | C | R/A | C |
+| AppContext, localStorage, Readiness | C | I | R/A |
+| Peta Peluang, Explore, Detail Track | R/A | C | C |
+| Beranda, Tentang YEN, Culture Coach | C | R/A | I |
+| Scholar Dossier & Study Squad | I | C | R/A |
+| Testing lintas browser | C | C | R/A |
+| Deploy Vercel & README | R/A | C | C |
+| Proposal PDF | R (Bab 4–5) | R/A | R (Bab 7–8) |
+| Video pitching | R (edit) | R (naskah) | R (demo) |
+| Peer review & merge PR | R | R | R |

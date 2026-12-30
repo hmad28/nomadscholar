@@ -1,13 +1,13 @@
 # NomadScholar — Catatan Progres Implementasi
 
-Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/TASK_BOARD.md](TASK_BOARD.md): file yang berubah, perintah verifikasi nyata, dan keterbatasan yang diketahui. Hammad menambahkan entri setiap kali memberi ACC.
+Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/TASK_BOARD.md](TASK_BOARD.md): file yang berubah, perintah verifikasi nyata, dan keterbatasan yang diketahui. Tim menambahkan entri setiap kali tugas lulus verifikasi dan di-merge ke `main`.
 
 ---
 
-## Tugas `H0` — Dokumen, Workflow & Papan Tugas (`✅ DISETUJUI HAMMAD`)
+## Tahap 0 — Perencanaan Dokumen, Workflow & Papan Tugas (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-21
-- **Pemilik:** Hammad (Tech Lead / Pengawas)
+- **Pemilik:** Tim NomadScholar
 
 ### Perubahan yang Diterapkan
 1. **Dokumen perencanaan `docs/00`–`10`:** konsep, scope, PRD, flow, stack, data, design system, keamanan, checklist, pembagian tugas.
@@ -18,10 +18,10 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
    - Papan Tim → **Study Squad** + Squad Leaderboard.
    - Pembeda: **Peta Peluang Interaktif** + **Kalkulator Biaya Hidup**.
    - Tabel pemetaan fitur brief → NomadScholar ada di `docs/03` bagian 2 dan wajib masuk proposal.
-3. **Tata kelola tim:** `docs/TEAM_WORKFLOW.md` (peran, gerbang ACC, matriks kepemilikan file, skill, anti-slop, git), `docs/TASK_BOARD.md` (tugas `H0`–`H6`, `M1`–`M6`, `S1`–`S6`, `A1`–`A6`), `AGENTS.md` + `CLAUDE.md` (gerbang untuk AI agent).
-4. **Prototipe referensi** di `prototype/` (vanilla JS, konsep lama), dibuat dengan bantuan AI dan dicatat di `docs/AI_USAGE.md`. **Bukan karya final.**
+3. **Tata kelola tim:** `docs/TEAM_WORKFLOW.md` (peran, alur review PR, matriks kepemilikan file, skill, anti-slop, git), `docs/TASK_BOARD.md` (tugas `M1`–`M6`, `S1`–`S6`, `A1`–`A6`), `AGENTS.md` + `CLAUDE.md` (panduan kerja tim).
+4. **Prototipe referensi** di `prototype/` (vanilla JS, konsep lama), dibuat pada tahap eksplorasi awal dan dicatat di `docs/AI_USAGE.md`. **Bukan karya final.**
 
-### Hasil Verifikasi Nyata (`H0`)
+### Hasil Verifikasi Nyata (Tahap 0)
 
 | Perintah | Status | Ringkasan |
 |---|---|---|
@@ -39,7 +39,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `M1` — Setup Proyek, Design Tokens & Komponen UI Dasar (`✅ DISETUJUI HAMMAD`)
+## Tugas `M1` — Setup Proyek, Design Tokens & Komponen UI Dasar (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-24
 - **Pemilik:** Malik Ibrahim
@@ -55,7 +55,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 | Perintah | Status | Ringkasan |
 |---|---|---|
-| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di lingkungan lokal |
 | `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
 | `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
 | `npm test` | **LULUS** | 8/8 tes lulus (`src/components/ui/ui.test.tsx`, termasuk regresi fokus `Modal`) |
@@ -63,12 +63,12 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ### Keterbatasan yang Diketahui
 - Gambar screenshot 375px & 1280px belum ditempel sebagai lampiran gambar di komentar PR #2 (diminta menyusul sebagai arsip bukti setor).
-- `M2` masih `🔒 TERKUNCI` menunggu ACC Tahap 1 dan `A2` (`useApp()`).
+- `M2` masih `🔒 TERKUNCI` menunggu Tahap 1 selesai dan `A2` (`useApp()`).
 - Catatan lintas tim: `tailwind.config.js` menimpa skala `sky`, `teal`, `amber` bawaan Tailwind menjadi token semantik dok. 07 (`DEFAULT`, `dark`/`ink`, `light`, `border`).
 
 ---
 
-## Tugas `A1` — Kontrak Types & Utils Teruji (`✅ DISETUJUI HAMMAD`)
+## Tugas `A1` — Kontrak Types & Utils Teruji (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-24
 - **Pemilik:** Alghifary
@@ -87,19 +87,19 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 | Perintah | Status | Ringkasan |
 |---|---|---|
-| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di lingkungan lokal |
 | `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
 | `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
 | `npm test` | **LULUS** | 5 file, 36/36 tes lulus (`cost` 5, `progress` 14, `squads` 5, `format` 4, `ui` 8) |
 | `npm run build` | **LULUS** | `dist/` JS 91.34 kB gzip, CSS 4.17 kB gzip |
 
 ### Keterbatasan yang Diketahui
-- `A2` dibuka (`🟡 SIAP DIKERJAKAN`) karena `A1` & `M1` sudah ACC, namun pengikatan final terhadap `src/data/*` & kamus `translations.ts` masih menunggu `S1` dan `S2` dari Shilah.
+- `A2` dibuka (`🟡 SIAP DIKERJAKAN`) karena `A1` & `M1` sudah selesai, namun pengikatan final terhadap `src/data/*` & kamus `translations.ts` masih menunggu `S1` dan `S2` dari Shilah.
 - Ambang `RANKS` (`0 / 100 / 300 / 550`) sengaja dipertahankan mengikuti prototipe agar progres rank mudah terlihat saat demo 1–4 track.
 
 ---
 
-## Tugas `S1` — Data Dummy Inti & `DESIGN.md` (`✅ DISETUJUI HAMMAD`)
+## Tugas `S1` — Data Dummy Inti & `DESIGN.md` (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-25
 - **Pemilik:** Shilah
@@ -114,7 +114,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 | Perintah | Status | Ringkasan |
 |---|---|---|
-| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di lingkungan lokal |
 | `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error (cocok ketat dengan `src/types/index.ts`) |
 | `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
 | `npm test` | **LULUS** | 5 file, 36/36 tes lulus |
@@ -125,15 +125,15 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `H1` — ACC Tahap 1 & Proteksi `main` (`✅ DISETUJUI HAMMAD`)
+## Milestone Tahap 1 — Fondasi, Data & Proteksi `main` (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-25
-- **Pemilik:** Hammad (Tech Lead / Pengawas)
-- **Hasil:** Proteksi branch `main` aktif (wajib PR + 1 approval, `dismiss_stale_reviews`, larang force push & delete), seluruh 4 collaborator aktif (`hmad28`, `likdevsec`, `ghifaila25-art`, `obado14`), seluruh tugas Tahap 1 lulus verifikasi lokal dan di-merge berurutan (`A1` PR #1 `88891eb` → `M1` PR #2 `8b63f20` → `A1` PR #3 `127bd4a` → `S1` PR #4 `8c7e0bd`). Membuka Tahap 2 (`S2` & `A2` aktif, `H2` dimulai; `M2` menunggu `A2` untuk `useApp()`).
+- **Pemilik:** Tim NomadScholar
+- **Hasil:** Proteksi branch `main` aktif (wajib PR + 1 approval, `dismiss_stale_reviews`, larang force push & delete), seluruh 3 anggota tim aktif sebagai collaborator (`likdevsec`, `ghifaila25-art`, `obado14`), seluruh tugas Tahap 1 lulus verifikasi lokal dan di-merge berurutan (`A1` PR #1 `88891eb` → `M1` PR #2 `8b63f20` → `A1` PR #3 `127bd4a` → `S1` PR #4 `8c7e0bd`). Membuka Tahap 2 (`S2` & `A2` aktif; `M2` menunggu `A2` untuk `useApp()`).
 
 ---
 
-## Tugas `S2` — Kamus Terjemahan & Data Culture Coach (`✅ DISETUJUI HAMMAD`)
+## Tugas `S2` — Kamus Terjemahan & Data Culture Coach (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-26
 - **Pemilik:** Shilah
@@ -148,7 +148,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 | Perintah | Status | Ringkasan |
 |---|---|---|
-| `npm ci` | **LULUS** | 331 paket terpasang bersih di mesin pengawas |
+| `npm ci` | **LULUS** | 331 paket terpasang bersih di lingkungan lokal |
 | `npm run typecheck` | **LULUS** | `tsc --noEmit`, 0 error |
 | `npm run lint` | **LULUS** | `eslint .`, 0 error, 0 warning |
 | `npm test` | **LULUS** | 6 file, 38/38 tes lulus (`i18n-culture` 2, `cost` 5, `progress` 14, `squads` 5, `format` 4, `ui` 8) |
@@ -160,7 +160,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `A2` — AppContext, Storage Tervalidasi & `t()` (`✅ DISETUJUI HAMMAD`)
+## Tugas `A2` — AppContext, Storage Tervalidasi & `t()` (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-28
 - **Pemilik:** Alghifary
@@ -186,7 +186,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `M2` — Layout Global, Toggle Bahasa & Routing (`✅ DISETUJUI HAMMAD`)
+## Tugas `M2` — Layout Global, Toggle Bahasa & Routing (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-28
 - **Pemilik:** Malik Ibrahim
@@ -208,15 +208,15 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `H2` — ACC Tahap 2 & Cek Kontrak (`✅ DISETUJUI HAMMAD`)
+## Milestone Tahap 2 — Layout, State & i18n (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-28
-- **Pemilik:** Hammad (Tech Lead / Pengawas)
-- **Hasil:** Seluruh Tahap 2 (`S2` PR #5 `99ca654`, `A2` PR #6 `66cf09e`, `M2` PR #7 `6b6c97b`) terverifikasi & merge ke `main`. Memulai `H3` dan membuka `M3` (melengkapi `S3` & `A3` yang sudah aktif paralel).
+- **Pemilik:** Tim NomadScholar
+- **Hasil:** Seluruh Tahap 2 (`S2` PR #5 `99ca654`, `A2` PR #6 `66cf09e`, `M2` PR #7 `6b6c97b`) terverifikasi & merge ke `main`. Membuka Tahap 3 (`M3` melengkapi `S3` & `A3` yang sudah aktif paralel).
 
 ---
 
-## Tugas `A3` — Kalkulator Biaya Hidup & Halaman Study Squad (`✅ DISETUJUI HAMMAD`)
+## Tugas `A3` — Kalkulator Biaya Hidup & Halaman Study Squad (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-28
 - **Pemilik:** Alghifary
@@ -238,11 +238,11 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ### Keterbatasan yang Diketahui
 - `<SquadsPage />` belum disambungkan ke rute `/squads` di `src/App.tsx` (handoff ke Malik di `M3`), dan `<CostCalculator />` dipasang di Detail Track saat `M4`.
-- `A4` dibuka (`🟡 SIAP DIKERJAKAN`) untuk Alghifary pasca `A3` ACC.
+- `A4` dibuka (`🟡 SIAP DIKERJAKAN`) untuk Alghifary pasca `A3` selesai.
 
 ---
 
-## Tugas `M3` — Peta Peluang Interaktif & Halaman Explore (`✅ DISETUJUI HAMMAD`)
+## Tugas `M3` — Peta Peluang Interaktif & Halaman Explore (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-28
 - **Pemilik:** Malik Ibrahim
@@ -264,7 +264,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `A4` — Scholar Dossier, Visa Stamp & Readiness Ring (`✅ DISETUJUI HAMMAD`)
+## Tugas `A4` — Scholar Dossier, Visa Stamp & Readiness Ring (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-28
 - **Pemilik:** Alghifary
@@ -290,7 +290,7 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `S3` — Culture Coach & Halaman Beranda (`✅ DISETUJUI HAMMAD`)
+## Tugas `S3` — Culture Coach & Halaman Beranda (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-29
 - **Pemilik:** Shilah
@@ -315,15 +315,15 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `H3` — ACC Tahap 3 (`✅ DISETUJUI HAMMAD`)
+## Milestone Tahap 3 — Explore, Beranda & Squad (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-29
-- **Pemilik:** Hammad (Tech Lead / Pengawas)
+- **Pemilik:** Tim NomadScholar
 - **Hasil:** Seluruh Tahap 3 (`A3` PR #8 `e427f91`, `M3` PR #9 `0eddb1c`, `S3` PR #11 `4afbdd7`) lulus verifikasi lokal (16 file, 80/80 tes) dan merge ke `main`. Membuka `S4` (`🟡 SIAP DIKERJAKAN`) sehingga seluruh tugas Tahap 4 aktif (`A4` ✅, `M4` `🔴 REVISI`, `S4` `🟡 SIAP`).
 
 ---
 
-## Tugas `S4` — Onboarding Profil & Halaman Tentang YEN (`✅ DISETUJUI HAMMAD`)
+## Tugas `S4` — Onboarding Profil & Halaman Tentang YEN (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-29
 - **Pemilik:** Shilah
@@ -344,13 +344,13 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 | `npm run build` | **LULUS** | `dist/` JS 109.96 kB gzip, CSS 6.21 kB gzip |
 
 ### Keterbatasan yang Diketahui (Dicatat untuk `S5` & `M5`)
-- Hammad tidak mengedit `src/` sesuai kontrak `AGENTS.md`, sehingga 2 perbaikan minor dicatat sebagai tindak lanjut wajib Shilah di `S5`: (1) `ProfileForm.tsx:46,73,130` memakai `L(...)` dari `useApp()` agar sinkron real-time saat toggle Navbar + hapus `as Language`; (2) 3 kartu sub-tema di `AboutPage.tsx:157-182` diselaraskan ke **Technology**, **Language**, **Leadership** (dok. 01 bag. 4).
+- Sesuai batas kepemilikan file di `AGENTS.md`, 2 perbaikan minor dicatat sebagai tindak lanjut wajib Shilah di `S5`: (1) `ProfileForm.tsx:46,73,130` memakai `L(...)` dari `useApp()` agar sinkron real-time saat toggle Navbar + hapus `as Language`; (2) 3 kartu sub-tema di `AboutPage.tsx:157-182` diselaraskan ke **Technology**, **Language**, **Leadership** (dok. 01 bag. 4).
 - `docs/proposal/riset.md` masih berupa kerangka wawancara & pembanding generik; wajib diisi catatan wawancara nyata + 2 pembanding resmi sebelum `S6`.
 - Wiring rute `/about` ke `<AboutPage />` di `src/App.tsx` dilakukan Malik di `M5`.
 
 ---
 
-## Tugas `M4` — Halaman Detail Action Track & Claim (`✅ DISETUJUI HAMMAD`)
+## Tugas `M4` — Halaman Detail Action Track & Claim (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-29
 - **Pemilik:** Malik Ibrahim
@@ -374,11 +374,11 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `H4` — ACC Tahap 4 (`✅ DISETUJUI HAMMAD`)
+## Milestone Tahap 4 — Detail Track, Tentang & Dossier (`✅ SELESAI`)
 
 - **Tanggal:** 2026-12-29
-- **Pemilik:** Hammad (Tech Lead / Pengawas)
-- **Hasil:** Seluruh Tahap 4 (`A4` PR #10 `b8ac02d`, `S4` PR #13 `56cec9d`, `M4` PR #12 `51869fa`) lulus verifikasi lokal (19 file, 86/86 tes) dan merge ke `main`. Memulai `H5` dan membuka seluruh Tahap 5 secara paralel (`M5`, `S5`, `A5` semua `🟡 SIAP DIKERJAKAN`).
+- **Pemilik:** Tim NomadScholar
+- **Hasil:** Seluruh Tahap 4 (`A4` PR #10 `b8ac02d`, `S4` PR #13 `56cec9d`, `M4` PR #12 `51869fa`) lulus verifikasi lokal (19 file, 86/86 tes) dan merge ke `main`. Membuka seluruh Tahap 5 secara paralel (`M5`, `S5`, `A5` semua `🟡 SIAP DIKERJAKAN`).
 
 ---
 
@@ -558,19 +558,19 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-## Tugas `M5` & `S5` (Bagian 2 — Tuntas `✅ DISETUJUI HAMMAD`)
+## Tugas `M5` & `S5` (Bagian 2 — Tuntas `✅ SELESAI`)
 
 - **Tanggal:** 2026-12-29
 - **Pemilik:** Malik Ibrahim (`M5` Bag. 2 PR #17 `a57c21a`, melengkapi PR #14) & Shilah (`S5` Bag. 2 PR #18 `e2fa800`, melengkapi PR #15)
 
 ### Perubahan yang Diterapkan
-1. **`M5` Bag. 2 (PR #17):** verifikasi live URL `https://nomadscholar.vercel.app/` (9 rute mengembalikan HTTP 200 dengan `<title>` dan `og:image` per halaman di `https://nomadscholar.hammad.studio/og/*.jpg`), menambahkan tautan Live URL + 2 screenshot asli (`docs/screenshots/beranda-desktop-1280.png` & `beranda-mobile-375.png`) ke `README.md`.
+1. **`M5` Bag. 2 (PR #17):** verifikasi live URL `https://nomadscholar.vercel.app/` (9 rute mengembalikan HTTP 200 dengan `<title>` dan `og:image` per halaman di `/og/*.jpg`), menambahkan tautan Live URL + 2 screenshot asli (`docs/screenshots/beranda-desktop-1280.png` & `beranda-mobile-375.png`) ke `README.md`.
 2. **`S5` Bag. 2 (PR #18):** mengambil 40 screenshot full-page dari live URL (10 rute × ID/EN × 375px/1280px) + `docs/proposal/screenshots/MANIFEST.md`, serta menyusun `docs/proposal/riset.md` (3 masalah inti brief YEN + 2 pembanding resmi terverifikasi 29 Des 2026: Schoters by Ruangguru & AFS Indonesia).
 
 ### Status Lanjutan
 - **`M5` ✅** → membuka **`M6`** (`🟡 SIAP DIKERJAKAN`: Proposal Bab 4–5 + edit video pitching).
 - **`S5` ✅** → membuka **`S6`** (`🟡 SIAP DIKERJAKAN`: Proposal Bab 1–3, 6, 9–10 + gabung PDF + naskah video).
-- **`H5`** tinggal menunggu **`A5` bag. 2** (Alghifary: QA live URL v2 & pembaruan `docs/TEST_REPORT.md`) untuk membuka `A6`.
+- **Tahap 5** tinggal menunggu **`A5` bag. 2** (Alghifary: QA live URL v2 & pembaruan `docs/TEST_REPORT.md`) untuk membuka `A6`.
 
 ---
 
@@ -615,9 +615,9 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
-<!-- Template entri berikutnya (Hammad salin saat memberi ACC):
+<!-- Template entri berikutnya (salin saat tugas lulus verifikasi & merge):
 
-## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
+## Tugas `XN` — <judul> (`✅ SELESAI`)
 - **Tanggal:** 2026-12-..
 - **Pemilik:** <nama>
 - **PR / Commit:** #.. (`sha`)

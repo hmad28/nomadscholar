@@ -32,7 +32,7 @@ Gagal selalu berupa `ApiError` dengan `message` berbahasa Indonesia yang bisa la
 - Tulisan yang dilaporkan 3 orang otomatis disembunyikan.
 - Checklist langkah dan stempel tetap di `localStorage`.
 
-## Usulan pembagian (menunggu ACC Hammad di papan tugas)
+## Usulan pembagian (sesuai papan tugas)
 | Orang | Pekerjaan |
 |---|---|
 | Malik | Pasang paket, `vercel.json`, env di Vercel, deploy, rute halaman Masuk dan Komunitas |

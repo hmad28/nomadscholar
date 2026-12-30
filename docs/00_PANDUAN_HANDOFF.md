@@ -20,7 +20,7 @@ flowchart LR
 8. [08_KEAMANAN_DAN_ETIKA.md](08_KEAMANAN_DAN_ETIKA.md): keamanan sisi klien, pencegahan XSS, kepatuhan aturan lomba.
 9. [09_CHECKLIST_FINAL_DAN_SUBMISSION.md](09_CHECKLIST_FINAL_DAN_SUBMISSION.md): checklist pengujian dan berkas akhir.
 10. [10_PEMBAGIAN_TUGAS_TIM.md](10_PEMBAGIAN_TUGAS_TIM.md): siapa mengerjakan apa, kapan, dan dengan skill apa.
-11. [TEAM_WORKFLOW.md](TEAM_WORKFLOW.md): aturan main tim, gerbang ACC Hammad, kepemilikan file, standar anti-slop.
+11. [TEAM_WORKFLOW.md](TEAM_WORKFLOW.md): aturan main tim, alur review PR, kepemilikan file, standar anti-slop.
 12. [TASK_BOARD.md](TASK_BOARD.md): **papan tugas harian.** Cek di sini tugas mana yang sedang terbuka untukmu.
 
 ## Aturan emas (tidak bisa ditawar)
