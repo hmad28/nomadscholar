@@ -2324,3 +2324,184 @@ details[open] .tambah {
     height: 140px;
   }
 }
+
+/* Halaman masuk */
+.maju {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ebd3e1;
+}
+.maju li {
+  padding-top: 9px;
+  border-top: 5px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 0.4s;
+}
+.maju .sampai {
+  border-color: #62e6c3;
+}
+.maju [aria-current] {
+  color: #ffffff;
+}
+.masuk {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.masuk h1 {
+  margin: 0;
+  font:
+    800 clamp(32px, 3.3vw, 46px) / 1.05 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.pilah {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 15px;
+  background: rgba(27, 8, 20, 0.45);
+}
+.pilah button {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 700;
+}
+.pilah [aria-pressed='true'] {
+  background: #ffffff;
+  color: #2a0b20;
+}
+.isian label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.isian .wadah {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  background: rgba(27, 8, 20, 0.5);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.isian .wadah:focus-within {
+  border-color: #62e6c3;
+  box-shadow: 0 0 0 4px rgba(98, 230, 195, 0.25);
+}
+.isian input {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 18px;
+}
+.isian p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #ebd3e1;
+}
+.isian.salah .wadah {
+  border-color: #ff8a7d;
+}
+.isian.salah p,
+.galat {
+  margin: 6px 0 0;
+  font-weight: 600;
+  color: #ffc9c2;
+}
+.masuk .lihat {
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #dccbff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.masuk .usul {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: -8px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: #62e6c3;
+  color: #2a0b20;
+  font-weight: 700;
+}
+.masuk .kirim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: #ff5a4a;
+  color: #2a0b20;
+  font-weight: 700;
+  font-size: 19px;
+}
+.putar {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 3px solid rgba(42, 11, 32, 0.3);
+  border-top-color: #2a0b20;
+  border-radius: 50%;
+  animation: putar 0.8s linear infinite;
+}
+@keyframes putar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.lewati {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.kaca .kabar {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #62e6c3;
+  color: #2a0b20;
+  line-height: 1.4;
+}
+.kaca .kabar.lokal {
+  background: #c9b0ff;
+}
+.kabar b {
+  display: block;
+}
+@media (max-width: 520px) {
+  .pilah button {
+    padding: 0 6px;
+    font-size: 15px;
+  }
+}

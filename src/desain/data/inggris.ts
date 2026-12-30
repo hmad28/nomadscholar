@@ -1560,4 +1560,31 @@ export const INGGRIS: Record<string, string> = {
   '{n} hari lagi': '{n} days left',
   'Sumber semua foto negara': 'Sources for all country photos',
   'Buka komunitas': 'Open the community',
+  'Bagian {n} dari 3': 'Part {n} of 3',
+  Akun: 'Account',
+  'Nama pengguna': 'Username',
+  'Contoh: alya_27': 'Example: alya_27',
+  'Dipakai buat masuk lagi nanti, jadi dicatat ya.': "You'll sign in with this later, so note it down.",
+  'Pakai {nama}': 'Use {nama}',
+  Lihat: 'Show',
+  Sembunyikan: 'Hide',
+  'Sebentar, ya...': 'One moment...',
+  'Halo, {nama}! Akunmu sudah jadi.': 'Hi, {nama}! Your account is ready.',
+  'Server lagi nggak bisa dihubungi, jadi akunmu baru tersimpan di browser ini.':
+    "We can't reach the server right now, so your account is only saved in this browser.",
+  'Masuk lagi pakai nama pengguna {id} dari perangkat mana pun.':
+    'Sign in again with the username {id} from any device.',
+  'Nanti saja': 'Maybe later',
+  'Pakai nama pengguna, bukan email. Contoh: alya_27.': 'Use a username, not an email. Example: alya_27.',
+  'Pakai 3 sampai 20 huruf kecil, angka, atau garis bawah, tanpa spasi.':
+    'Use 3 to 20 lowercase letters, numbers, or underscores, with no spaces.',
+  'Server lagi nggak bisa dihubungi. Coba lagi sebentar, ya.':
+    "We can't reach the server right now. Try again in a moment.",
+  'Nama pengguna atau kata sandi salah.': 'Wrong username or password.',
+  'Nama pengguna itu sudah dipakai.': 'That username is taken.',
+  'Terlalu banyak percobaan. Tunggu 15 menit.': 'Too many attempts. Wait 15 minutes.',
+  'Permintaan ditolak.': 'Request denied.',
+  'Ada masalah. Coba lagi.': 'Something went wrong. Try again.',
+  'Nama, kelas, negara target, dan daftar dokumenmu disimpan di server kami, jadi bisa dibuka dari perangkat lain. Kata sandimu diacak dulu sebelum disimpan. Centang checklist, catatan, dan tulisanmu di komunitas baru tersimpan di browser yang kamu pakai.':
+    'Your name, grade, target countries, and document list are saved on our server, so you can open them on another device. Your password is scrambled before it is stored. Checklist ticks, notes, and community posts are only saved in the browser you use.',
 };

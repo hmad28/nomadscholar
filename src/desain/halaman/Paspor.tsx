@@ -4,6 +4,7 @@ import { DOKUMEN, KELAS, MAKS_FOKUS, NEGARA_FOKUS, TUTUP } from '../data/fokus';
 import { JENIS, LANGKAH, type Jenis } from '../data/langkah';
 import { Nav } from '../komponen/Nav';
 import { Stempel } from '../komponen/Stempel';
+import { keluarAkun } from '../akun';
 import { balik, jumlahSelesai, pilihFokus, poin, tanggalStempel, ubah, useRencana } from '../rencana';
 import { useBahasa } from '../bahasa';
 
@@ -128,7 +129,7 @@ export function Paspor() {
               {tr('Paspor saya')}
             </h1>
             <p style={{ margin: '12px 0 0', maxWidth: '620px', fontSize: '20px', color: '#F7E4EE' }}>{v.siapa}</p>
-            <button type="button" className="taut terang" onClick={() => ubah(() => ({ masuk: false }))}>
+            <button type="button" className="taut terang" onClick={() => keluarAkun(r.akun?.server ?? false)}>
               {tr('Keluar dari akun')}
             </button>
           </div>

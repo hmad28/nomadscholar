@@ -19,7 +19,7 @@ export const POST = route(async (request) => {
       throw new HttpError(400, 'Nama pengguna cuma boleh huruf, angka, dan garis bawah.');
     }
     const displayName = text(body.displayName, 'Nama panggilan', 1, 40);
-    await limitAttempts(request, 'register', 10);
+    await limitAttempts(request, 'register', 60);
     const rows = await query(
       `insert into users (username, display_name, password_hash) values ($1, $2, $3)
        on conflict (username) do nothing returning *`,

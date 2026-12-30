@@ -4,10 +4,11 @@ import { LANGKAH } from './data/langkah';
 
 export type Bahasa = 'id' | 'en';
 
-/** Semua isian pengguna. Disimpan di browser ini saja, belum dikirim ke server. */
+/** Semua isian pengguna, disimpan di browser ini. Kelas, negara target, dan dokumen juga dikirim ke server (akun.ts). */
 export interface Rencana {
   bahasa: Bahasa;
-  akun: { nama: string; email: string; kelas: number } | null;
+  /** `server` false berarti akunnya cuma ada di browser ini. */
+  akun: { nama: string; pengguna: string; kelas: number; server: boolean } | null;
   masuk: boolean;
   fokus: string[];
   dokumen: string[];
@@ -57,8 +58,9 @@ export function periksa(x: unknown): Rencana {
     objek(x.akun) && nama
       ? {
           nama,
-          email: teks(x.akun.email, 120),
+          pengguna: teks(x.akun.pengguna, 20),
           kelas: KELAS[Number(x.akun.kelas)] ? Number(x.akun.kelas) : 2,
+          server: x.akun.server === true,
         }
       : null;
   const selesai: Record<string, string> = {};

@@ -98,7 +98,7 @@ export function Tentang() {
           <h2 style={H2}>{tr('Datamu disimpan di mana?')}</h2>
           <p style={{ maxWidth: '720px', margin: '14px 0 0', fontSize: '18px' }}>
             {tr(
-              'Di browser yang kamu pakai. Ini masih versi demo, jadi akun, centang, dan tulisanmu di komunitas belum dikirim ke server dan cuma kelihatan di perangkatmu. Kata sandi yang kamu ketik tidak disimpan.',
+              'Nama, kelas, negara target, dan daftar dokumenmu disimpan di server kami, jadi bisa dibuka dari perangkat lain. Kata sandimu diacak dulu sebelum disimpan. Centang checklist, catatan, dan tulisanmu di komunitas baru tersimpan di browser yang kamu pakai.',
             )}
           </p>
         </div>

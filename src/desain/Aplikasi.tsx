@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { useSinkronAkun } from './akun';
 import { useBahasa } from './bahasa';
 import { metaUntuk } from './data/meta';
 import { useAnimasiMasuk } from './komponen/animasiMasuk';
@@ -37,6 +38,7 @@ export function Aplikasi() {
   const { pathname, search } = useLocation();
   const { bahasa, tr } = useBahasa();
   useAnimasiMasuk();
+  useSinkronAkun();
   useEffect(() => {
     document.documentElement.lang = bahasa;
     document.title = tr(metaUntuk(pathname).judul);

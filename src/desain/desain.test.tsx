@@ -18,7 +18,7 @@ const buka = async (alamat: string, isi: Partial<Rencana> = {}) => {
   localStorage.setItem(KUNCI, JSON.stringify({ ...KOSONG, ...isi }));
   await tampilkan(alamat);
 };
-const RARA = { akun: { nama: 'Rara', email: 'rara@contoh.com', kelas: 1 }, masuk: true };
+const RARA = { akun: { nama: 'Rara', pengguna: 'rara', kelas: 1, server: false }, masuk: true };
 
 beforeEach(() => {
   // Browser baru mengembalikan Promise dari scrollTo, jadi tiruannya juga begitu.
@@ -92,10 +92,10 @@ describe('Halaman', () => {
     expect(screen.queryByRole('button', { name: 'Jadikan negara target' })).toBeNull();
     fireEvent.click(screen.getByRole('link', { name: 'Masuk untuk pilih target' }));
     fireEvent.change(await screen.findByLabelText('Nama panggilan'), { target: { value: 'Rara' } });
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'rara@contoh.com' } });
+    expect(screen.getByLabelText('Nama pengguna')).toHaveValue('rara');
     fireEvent.change(screen.getByLabelText('Kata sandi'), { target: { value: 'rahasia123' } });
     fireEvent.click(screen.getAllByRole('button', { name: 'Bikin akun' }).at(-1) as HTMLElement);
-    expect(screen.getByRole('button', { name: 'Swiss' })).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByRole('button', { name: 'Swiss' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Lanjut' }));
     fireEvent.click(screen.getByRole('link', { name: 'Simpan dan lanjut' }));
     expect(await screen.findByText('Swiss sudah jadi targetmu')).toBeInTheDocument();

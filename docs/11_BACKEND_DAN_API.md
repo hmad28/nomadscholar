@@ -1,6 +1,6 @@
 # 11. Backend dan API (Neon Postgres)
 
-Status: kode server selesai dan lolos uji di Postgres lokal. Belum diuji di Neon dan Vercel, dan belum tersambung ke halaman mana pun.
+Status: akun sudah tersambung ke halaman Masuk dan Paspor lewat `src/desain/akun.ts`, dan lolos uji di Postgres lokal. Kalau server mati, akun disimpan di browser dulu lalu didaftarkan saat masuk lagi. Forum belum tersambung.
 
 ## Menyalakan
 1. Reset kata sandi database di dashboard Neon, lalu salin connection string yang baru.
