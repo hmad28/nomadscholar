@@ -1,6 +1,6 @@
 /**
  * Kontrak tipe data utama NomadScholar (mengacu ke docs/06_DESAIN_DATABASE_DAN_DATA_DUMMY.md).
- * Perubahan pada file ini wajib disepakati tim (Alghifary + Hammad) karena dipakai lintas modul.
+ * Perubahan pada file ini wajib disepakati tim (Malik, Shilah, Alghifary) karena dipakai lintas modul.
  */
 
 export type Language = 'id' | 'en';

@@ -30,7 +30,6 @@ const FITUR = [
   ['Kerja bareng', 'Kumpulkan poin bersama teman', '/squads', 'Tim belajar'],
 ];
 const TIM = [
-  ['Hammad', 'Desain dan pengawas'],
   ['Malik Ibrahim', 'Fondasi dan tampilan aplikasi'],
   ['Shilah', 'Konten, bahasa, dan cerita'],
   ['Alghifary', 'Data pengguna dan pengujian'],

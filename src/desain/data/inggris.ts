@@ -1254,7 +1254,6 @@ export const INGGRIS: Record<string, string> = {
   'Di browser yang kamu pakai. Ini masih versi demo, jadi akun, centang, dan tulisanmu di komunitas belum dikirim ke server dan cuma kelihatan di perangkatmu. Kata sandi yang kamu ketik tidak disimpan.':
     "In the browser you're using. This is still a demo, so your account, ticks, and community posts are not sent to a server and only show on your device. The password you type is not saved.",
   'Yang bikin NomadScholar': 'Who made NomadScholar',
-  'Desain dan pengawas': 'Design and supervision',
   'Fondasi dan tampilan aplikasi': 'App foundation and interface',
   'Konten, bahasa, dan cerita': 'Content, language, and story',
   'Data pengguna dan pengujian': 'User data and testing',
