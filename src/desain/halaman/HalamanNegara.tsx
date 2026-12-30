@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MAKS_FOKUS } from '../data/fokus';
+import { IKON } from '../data/ikon';
 import { NEGARA, type Pasangan } from '../data/negara';
 import type { Globe } from '../globe/mesin.js';
 import { muatGlobe, muatTeksturTajam } from '../globe/muat';
+import { BenderaKibar } from '../komponen/BenderaKibar';
 import { Kalkulator } from '../komponen/Kalkulator';
+import { LatarNegara } from '../komponen/LatarNegara';
 import { Nav } from '../komponen/Nav';
 import { alamatMasuk } from '../komponen/PerluAkun';
 import { balik, pilihFokus, ubah, useRencana } from '../rencana';
@@ -263,7 +266,7 @@ export function HalamanNegara() {
             }}
           >
             <div className="negara-nama">
-              <img className="fl" src={v.n.img} alt={`${tr('Bendera')} ${v.n.name}`} style={{ width: '72px' }} />
+              <BenderaKibar key={at} src={v.n.img} lebar={72} alt={`${tr('Bendera')} ${v.n.name}`} />
               <h1
                 style={{
                   margin: 0,
@@ -320,18 +323,9 @@ export function HalamanNegara() {
           </div>
         </div>
       </section>
-      <div style={{ background: '#2A0B20', color: '#FFFFFF' }}>
-        <div
-          style={{
-            maxWidth: '1440px',
-            margin: '0 auto',
-            boxSizing: 'border-box',
-            padding: '22px clamp(20px, 5.5vw, 80px)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '14px',
-          }}
-        >
+      <div className="pilih-negara">
+        <LatarNegara kode={at} />
+        <div className="pilih-isi">
           <p style={{ margin: 0, fontSize: '20px', fontWeight: 700 }}>{tr('Mau baca tentang negara mana?')}</p>
           <div
             className="jajar"
@@ -360,17 +354,7 @@ export function HalamanNegara() {
               </button>
             ))}
           </div>
-          <div
-            ref={jajarRef}
-            className="jajar bendera"
-            role="group"
-            aria-label={tr('Pilih negara')}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(112px, 29%), 1fr))',
-              gap: '6px',
-            }}
-          >
+          <div ref={jajarRef} className="jajar bendera" role="group" aria-label={tr('Pilih negara')}>
             {v.tiles.map((t, i) => (
               <button
                 key={i}
@@ -378,7 +362,6 @@ export function HalamanNegara() {
                 onClick={t.pick}
                 aria-pressed={t.on}
                 style={{
-                  padding: '14px 4px 11px',
                   border: 0,
                   borderRadius: '14px',
                   boxShadow: t.ring,
@@ -389,12 +372,18 @@ export function HalamanNegara() {
                   alignItems: 'center',
                 }}
               >
-                <img className="fl" src={t.img} alt="" style={{ width: '60px', marginBottom: '9px' }} />
-                <span style={{ fontWeight: 700, fontSize: '15px', lineHeight: '1.2' }}>{t.name}</span>
+                {t.on ? <BenderaKibar src={t.img} lebar={54} /> : <img className="fl" src={t.img} alt="" />}
+                <span className="nama-negara">{t.name}</span>
                 {t.target && <span className="lencana">{tr('Target')}</span>}
               </button>
             ))}
           </div>
+          <p className="pilih-ikon" key={at}>
+            <b>{tr(IKON[at].nama)}</b>
+            <a href={IKON[at].sumber} target="_blank" rel="noreferrer">
+              {tr('Foto')}: {IKON[at].kredit.replace('domain publik', tr('domain publik'))}
+            </a>
+          </p>
         </div>
       </div>
       <div style={{ background: '#FFFFFF', borderBottom: '1.5px solid #E3CDDB' }}>

@@ -272,21 +272,24 @@ summary:hover {
   align-items: stretch;
   min-height: calc(100vh - 72px);
 }
+.msk2 {
+  position: relative;
+}
 .sisi {
-  flex: 0 0 40%;
-  background: radial-gradient(circle at 50% 70%, #0e3b38 0%, #2a0b20 48%, #1b0814 78%);
-  color: #ffffff;
+  position: absolute;
+  inset: 0;
+  background: #1b0814;
 }
 .isi {
   position: sticky;
   top: 72px;
   box-sizing: border-box;
   height: calc(100vh - 72px);
-  max-height: 1000px;
-  padding: 56px clamp(20px, 4vw, 64px) 40px max(clamp(20px, 5.5vw, 80px), calc(50vw - 640px));
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  padding: 56px clamp(20px, 5.5vw, 80px) 40px max(clamp(20px, 5.5vw, 80px), calc(50vw - 640px));
+}
+.isi > p:first-child {
+  max-width: 330px;
+  text-shadow: 0 2px 22px rgba(27, 8, 20, 0.95);
 }
 .isi > p {
   position: relative;
@@ -336,11 +339,48 @@ summary:hover {
   mask-image: radial-gradient(circle closest-side, #000 82%, transparent 100%);
 }
 .utama {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
   display: flex;
-  padding: 48px clamp(20px, 5.5vw, 80px);
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px max(clamp(20px, 5.5vw, 80px), calc(50vw - 640px));
+  pointer-events: none;
+}
+/* Kartu kaca: Bumi dan bintangnya tembus di belakang formulir */
+.kaca {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 38px 40px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 28px;
+  background: linear-gradient(150deg, rgba(110, 45, 88, 0.42), rgba(42, 11, 32, 0.6) 55%, rgba(27, 8, 20, 0.66));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(18px) saturate(1.5);
+  pointer-events: auto;
+  transition: max-width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.kaca a:not(.btn) {
+  color: #dccbff;
+}
+.kaca input::placeholder {
+  color: #dcc6d3;
+  opacity: 1;
+}
+.kaca input:-webkit-autofill {
+  box-shadow: inset 0 0 0 60px #3a1a30;
+  -webkit-text-fill-color: #ffffff;
+}
+.kaca .kibar {
+  margin-bottom: 9px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .bumi img {
@@ -368,6 +408,7 @@ summary:hover {
     overflow: hidden;
   }
   .sisi {
+    position: static;
     flex: none;
   }
   .isi > p {
@@ -377,7 +418,18 @@ summary:hover {
     bottom: 12px;
   }
   .utama {
-    padding: 28px 20px 48px;
+    margin-top: -56px;
+    padding: 0 14px 32px;
+  }
+  .kaca {
+    padding: 26px 20px 18px;
+    border-radius: 24px;
+  }
+  .isi > p:first-child {
+    max-width: none;
+  }
+  .bumi-petunjuk {
+    bottom: 70px !important;
   }
 }
 
@@ -1239,9 +1291,6 @@ summary:hover {
     align-items: center;
     gap: 14px;
   }
-  .negara-nama .fl {
-    width: 56px !important;
-  }
   .negara-nama h1 {
     font-size: 42px !important;
   }
@@ -1309,4 +1358,176 @@ summary:hover {
   color: #2a0b20;
   font-size: 14px;
   font-weight: 700;
+}
+
+/* Bendera berkibar */
+.kibar {
+  position: relative;
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+}
+.kibar::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: -4px;
+  top: -5px;
+  bottom: -9px;
+  width: 4px;
+  border-radius: 3px;
+  background: #fdf6fa;
+}
+.kibar i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-repeat: no-repeat;
+  animation: kibar 1.7s ease-in-out var(--jeda) infinite;
+}
+.kibar i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #1b0814;
+  opacity: 0;
+  animation: lipatan 1.7s ease-in-out var(--jeda) infinite;
+}
+@keyframes kibar {
+  0%,
+  100% {
+    transform: translateY(calc(var(--naik) * -1));
+  }
+  50% {
+    transform: translateY(var(--naik));
+  }
+}
+@keyframes lipatan {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.24;
+  }
+}
+
+/* Pemilih negara di atas foto ikoniknya */
+.pilih-negara {
+  position: relative;
+  overflow: hidden;
+  background: #2a0b20;
+  color: #ffffff;
+}
+.latar,
+.latar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.latar img {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.latar img.siap {
+  opacity: 1;
+  animation: dekati 16s ease-out both;
+}
+@keyframes dekati {
+  from {
+    transform: scale(1.09);
+  }
+}
+.latar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(27, 8, 20, 0.86), rgba(27, 8, 20, 0.7) 44%, rgba(27, 8, 20, 0) 68%),
+    linear-gradient(transparent 72%, rgba(27, 8, 20, 0.8));
+}
+.pilih-isi {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 1440px;
+  min-height: clamp(520px, 36vw, 640px);
+  margin: 0 auto;
+  padding: 26px clamp(20px, 5.5vw, 80px) 18px;
+}
+.pilih-ikon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 24px;
+  margin: auto 0 0;
+  text-shadow: 0 2px 14px rgba(27, 8, 20, 0.9);
+}
+.pilih-ikon b {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.12;
+}
+.pilih-ikon a {
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.jajar.bendera {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 96px);
+  gap: 2px;
+}
+.jajar.bendera > button {
+  min-width: 0;
+  padding: 14px 2px 10px;
+}
+.jajar.bendera .fl {
+  width: 54px;
+}
+.jajar.bendera .kibar,
+.jajar.bendera .fl {
+  margin-bottom: 11px;
+}
+.jajar.bendera .kibar {
+  left: 2px;
+}
+.nama-negara {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+@media (max-width: 1240px) {
+  .jajar.bendera {
+    display: flex;
+    margin: 0 calc(clamp(20px, 5.5vw, 80px) * -1);
+    padding: 6px clamp(20px, 5.5vw, 80px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jajar.bendera > button {
+    flex: 0 0 96px;
+  }
+}
+@media (max-width: 760px) {
+  .pilih-isi {
+    min-height: 400px;
+    padding: 20px 20px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kibar i,
+  .kibar i::after,
+  .latar img.siap {
+    animation: none;
+  }
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { DOKUMEN, KELAS, MAKS_FOKUS, NEGARA_FOKUS } from '../data/fokus';
+import { BenderaKibar } from '../komponen/BenderaKibar';
 import { BumiPutar } from '../komponen/BumiPutar';
 import { Nav } from '../komponen/Nav';
 import { KOSONG, pilihFokus, balik as tukar, ubah, useRencana } from '../rencana';
@@ -63,13 +64,13 @@ export function Masuk() {
     pilihan.map((n) => tr(n.n)),
     tr('dan'),
   );
-  const tab = (on: boolean) => (on ? ['#3A0F2D', '#FFFFFF'] : ['transparent', '#2A0B20']);
+  const tab = (on: boolean) => (on ? ['#FFFFFF', '#2A0B20'] : ['transparent', '#FFFFFF']);
   const v = {
     no,
     urut: no > 1 || baru,
     sandi: tr(baru ? 'Minimal 8 huruf atau angka' : 'Kata sandimu'),
     sandiAuto: baru ? 'new-password' : 'current-password',
-    lebar: no === 1 ? '460px' : '780px',
+    lebar: no === 1 ? '540px' : '760px',
     a: no === 1,
     b: no === 2,
     c: no === 3,
@@ -95,8 +96,8 @@ export function Masuk() {
     kelas: KELAS.map((t, i) => ({
       t: tr(t),
       on: k === i,
-      bg: k === i ? '#3A0F2D' : '#F0E1EA',
-      ink: k === i ? '#FFFFFF' : '#2A0B20',
+      bg: k === i ? '#62E6C3' : 'rgba(255,255,255,0.14)',
+      ink: k === i ? '#2A0B20' : '#FFFFFF',
       pick: () => setK(i),
     })),
     negara: NEGARA_FOKUS.map((n) => {
@@ -108,14 +109,14 @@ export function Masuk() {
         on,
         off,
         op: off ? 0.45 : 1,
-        bg: on ? '#3A0F2D' : '#1B0814',
-        ring: on ? '0 0 0 4px #12A583' : 'none',
+        bg: on ? 'rgba(98,230,195,0.2)' : 'rgba(27,8,20,0.45)',
+        ring: on ? 'inset 0 0 0 3px #62E6C3' : 'none',
         pick: () => setF((x) => pilihFokus(x, n.c)),
       };
     }),
     belum: !ada,
-    lBg: ada ? '#FF5A4A' : '#F0E1EA',
-    lInk: ada ? '#2A0B20' : '#6B4A60',
+    lBg: ada ? '#FF5A4A' : 'rgba(255,255,255,0.14)',
+    lInk: ada ? '#2A0B20' : '#EBD3E1',
     lanjut: () => setNo(3),
     balik: () => setNo(2),
     pilihan: ada ? tr('Kamu pilih {negara}', { negara: namaNegara }) : tr('Belum ada yang dipilih'),
@@ -140,8 +141,8 @@ export function Masuk() {
   return (
     <div
       style={{
-        background: '#FDF6FA',
-        color: '#2A0B20',
+        background: '#1B0814',
+        color: '#FFFFFF',
         fontFamily: "'Figtree', system-ui, sans-serif",
         fontSize: '17px',
         lineHeight: '1.55',
@@ -167,22 +168,13 @@ export function Masuk() {
             >
               {v.besar}
             </p>
-            <BumiPutar tanda={f} />
+            <BumiPutar tanda={f} geser={no > 1} />
           </div>
         </aside>
         <main className="utama">
-          <div
-            style={{
-              width: '100%',
-              maxWidth: v.lebar,
-              margin: 'auto',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '22px',
-            }}
-          >
+          <div className="kaca" style={{ maxWidth: v.lebar }}>
             {v.urut && (
-              <p style={{ margin: 0, fontWeight: 600, color: '#6B4A60' }}>
+              <p style={{ margin: 0, fontWeight: 600, color: '#EBD3E1' }}>
                 {tr('Bagian')} {v.no} {tr('dari 3')}
               </p>
             )}
@@ -207,7 +199,12 @@ export function Masuk() {
                 <div
                   role="group"
                   aria-label={tr('Pilih')}
-                  style={{ display: 'flex', borderRadius: '12px', overflow: 'hidden', background: '#F0E1EA' }}
+                  style={{
+                    display: 'flex',
+                    borderRadius: '12px',
+                    overflow: 'hidden',
+                    background: 'rgba(255,255,255,0.14)',
+                  }}
                 >
                   <button
                     type="button"
@@ -241,10 +238,10 @@ export function Masuk() {
                         boxSizing: 'border-box',
                         width: '100%',
                         padding: '0 16px',
-                        border: '1.5px solid #8F6A82',
+                        border: '1.5px solid rgba(255,255,255,0.5)',
                         borderRadius: '12px',
-                        background: '#FFFFFF',
-                        color: '#2A0B20',
+                        background: 'rgba(27,8,20,0.4)',
+                        color: '#FFFFFF',
                         fontSize: '18px',
                       }}
                     />
@@ -264,10 +261,10 @@ export function Masuk() {
                       boxSizing: 'border-box',
                       width: '100%',
                       padding: '0 16px',
-                      border: '1.5px solid #8F6A82',
+                      border: '1.5px solid rgba(255,255,255,0.5)',
                       borderRadius: '12px',
-                      background: '#FFFFFF',
-                      color: '#2A0B20',
+                      background: 'rgba(27,8,20,0.4)',
+                      color: '#FFFFFF',
                       fontSize: '18px',
                     }}
                   />
@@ -286,10 +283,10 @@ export function Masuk() {
                       boxSizing: 'border-box',
                       width: '100%',
                       padding: '0 16px',
-                      border: '1.5px solid #8F6A82',
+                      border: '1.5px solid rgba(255,255,255,0.5)',
                       borderRadius: '12px',
-                      background: '#FFFFFF',
-                      color: '#2A0B20',
+                      background: 'rgba(27,8,20,0.4)',
+                      color: '#FFFFFF',
                       fontSize: '18px',
                     }}
                   />
@@ -311,14 +308,14 @@ export function Masuk() {
                   {v.tombol}
                 </button>
                 {v.daftar && r.akun && (
-                  <p style={{ margin: 0, color: '#553447' }}>
+                  <p style={{ margin: 0, color: '#EBD3E1' }}>
                     {tr('Browser ini sudah punya akun {nama}. Kalau bikin akun baru, isian yang lama dihapus.', {
                       nama: r.akun.nama,
                     })}
                   </p>
                 )}
                 {v.salah && (
-                  <p role="alert" style={{ margin: 0, fontWeight: 600, color: '#B3261A' }}>
+                  <p role="alert" style={{ margin: 0, fontWeight: 600, color: '#FFC9C2' }}>
                     {v.salah}
                   </p>
                 )}
@@ -351,7 +348,7 @@ export function Masuk() {
                   >
                     {tr('Pilih negara targetmu')}
                   </h1>
-                  <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
+                  <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#EBD3E1' }}>
                     {tr('Pilih satu sampai tiga. Bisa diganti kapan saja.')}
                   </p>
                 </div>
@@ -405,12 +402,16 @@ export function Masuk() {
                         alignItems: 'center',
                       }}
                     >
-                      <img
-                        className="fl"
-                        src={n.img}
-                        alt=""
-                        style={{ width: '66px', marginBottom: '9px', opacity: n.op }}
-                      />
+                      {n.on ? (
+                        <BenderaKibar src={n.img} lebar={66} />
+                      ) : (
+                        <img
+                          className="fl"
+                          src={n.img}
+                          alt=""
+                          style={{ width: '66px', marginBottom: '9px', opacity: n.op }}
+                        />
+                      )}
                       <b style={{ fontSize: '16px', lineHeight: '1.2' }}>{n.n}</b>
                     </button>
                   ))}
@@ -454,7 +455,7 @@ export function Masuk() {
                   >
                     {tr('Dokumen apa yang sudah kamu punya?')}
                   </h1>
-                  <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#553447' }}>
+                  <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#EBD3E1' }}>
                     {tr('Ini daftar untuk')} {v.namaNegara}
                     {tr('. Belum punya semuanya juga nggak apa-apa.')}
                   </p>
@@ -475,7 +476,7 @@ export function Masuk() {
                         alignItems: 'center',
                         gap: '14px',
                         minHeight: '58px',
-                        borderTop: '1.5px solid #E3CDDB',
+                        borderTop: '1.5px solid rgba(255,255,255,0.22)',
                         fontSize: '18px',
                         lineHeight: '1.3',
                         cursor: 'pointer',
@@ -485,7 +486,7 @@ export function Masuk() {
                         type="checkbox"
                         checked={d.on}
                         onChange={d.tick}
-                        style={{ flex: 'none', width: '25px', height: '25px', margin: 0, accentColor: '#0B6E57' }}
+                        style={{ flex: 'none', width: '25px', height: '25px', margin: 0, accentColor: '#62E6C3' }}
                       />
                       <span>{d.t}</span>
                     </label>
@@ -520,7 +521,7 @@ export function Masuk() {
                       padding: 0,
                       border: 0,
                       background: 'transparent',
-                      color: '#5B2FD6',
+                      color: '#DCCBFF',
                       fontWeight: 700,
                     }}
                   >

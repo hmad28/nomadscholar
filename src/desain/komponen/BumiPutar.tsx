@@ -6,22 +6,31 @@ import { muatGlobe } from '../globe/muat';
 const AWAL: [number, number] = [6, 116];
 const TAN15 = Math.tan(Math.PI / 12);
 
-/** Di layar lebar Bumi tampil utuh. Di HP separuhnya muncul dari bawah supaya tetap besar. */
-function pandang(kanvas: HTMLElement, [lat, lon]: [number, number]): TitikPandang {
+/** Di layar lebar Bumi tampil utuh di belakang kartu kaca. Di HP separuhnya muncul dari bawah supaya tetap besar. */
+function pandang(kanvas: HTMLElement, [lat, lon]: [number, number], geser: boolean): TitikPandang {
   const { clientWidth: W, clientHeight: H } = kanvas;
   const hp = window.innerWidth <= 860;
-  const jari = hp ? Math.min(W * 0.46, H * 0.68) : Math.min(W * 0.45, H * 0.34);
-  return { lat, lon, tr: 0, pitch: 0, d: Math.hypot(1, H / (2 * jari * TAN15)), ox: 0, oy: hp ? 0.47 : 0.155 };
+  const jari = hp ? Math.min(W * 0.46, H * 0.68) : Math.min(W * 0.34, H * 0.46);
+  return {
+    lat,
+    lon,
+    tr: 0,
+    pitch: 0,
+    d: Math.hypot(1, H / (2 * jari * TAN15)),
+    ox: hp ? 0 : geser ? -0.23 : -0.1,
+    oy: hp ? 0.47 : 0.04,
+  };
 }
 
 /** Bumi 3D yang bisa diputar. Negara di `tanda` diberi tiang bendera, dan Bumi berputar ke yang terakhir dipilih. */
-export function BumiPutar({ tanda }: { tanda: string[] }) {
+export function BumiPutar({ tanda, geser }: { tanda: string[]; geser: boolean }) {
   const { tr } = useBahasa();
   const [siap, setSiap] = useState(false);
   const kanvas = useRef<HTMLCanvasElement>(null);
   const globe = useRef<Globe | null>(null);
   const arah = useRef(AWAL);
   const tandaRef = useRef(tanda);
+  const geserRef = useRef(geser);
 
   useEffect(() => {
     const cv = kanvas.current;
@@ -30,7 +39,7 @@ export function BumiPutar({ tanda }: { tanda: string[] }) {
     muatGlobe()
       .then(({ mount, bentuk, tekstur }) => {
         if (pergi) return;
-        const titik = pandang(cv, arah.current);
+        const titik = pandang(cv, arah.current, geserRef.current);
         globe.current = mount(cv, {
           bentuk,
           tekstur,
@@ -46,7 +55,7 @@ export function BumiPutar({ tanda }: { tanda: string[] }) {
         });
       })
       .catch(() => undefined); // Tanpa WebGL, gambar Buminya tetap tampil.
-    const ukur = () => globe.current?.set(pandang(cv, arah.current));
+    const ukur = () => globe.current?.set(pandang(cv, arah.current, geserRef.current));
     window.addEventListener('resize', ukur);
     return () => {
       pergi = true;
@@ -62,9 +71,16 @@ export function BumiPutar({ tanda }: { tanda: string[] }) {
     globe.current?.tandai(tanda);
     if (baru && globe.current && kanvas.current) {
       arah.current = globe.current.wajah(baru);
-      globe.current.fly(pandang(kanvas.current, arah.current));
+      globe.current.fly(pandang(kanvas.current, arah.current, geserRef.current));
     }
   }, [tanda]);
+
+  useEffect(() => {
+    // Kartunya melebar di langkah 2 dan 3, jadi Buminya bergeser ke kiri.
+    if (geserRef.current === geser) return;
+    geserRef.current = geser;
+    if (kanvas.current) globe.current?.fly(pandang(kanvas.current, arah.current, geser));
+  }, [geser]);
 
   const tombol = (e: React.KeyboardEvent) => {
     const x = { ArrowLeft: -20, ArrowRight: 20 }[e.key] ?? 0;

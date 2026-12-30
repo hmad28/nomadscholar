@@ -590,6 +590,22 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Foto Ikonik 17 Negara, Bendera Berkibar & Kartu Kaca Halaman Masuk (`v2`, 30 Des)
+
+- **Tanggal:** 2026-12-30
+- **Catatan:** Mengganti latar maroon pemilih negara dengan 17 pasang foto ikonik Wikimedia Commons (`public/gambar/ikon/*{,-kecil}.webp`, 34 file lengkap nama tempat, fotografer & lisensi di `src/desain/data/ikon.ts` + `LatarNegara.tsx`), menaikkan baris bendera agar langsung terlihat di layar laptop, menambahkan animasi bendera berkibar (`BenderaKibar.tsx`), serta mengubah halaman `/masuk` menjadi kartu kaca transparan di atas Globe 3D layar penuh (`Masuk.tsx`, `BumiPutar.tsx`).
+
+### Hasil Verifikasi Nyata (Foto Ikonik, Bendera Berkibar & Kartu Kaca)
+
+| Perintah | Status | Ringkasan |
+|---|---|---|
+| `npm run typecheck` + `api/tsconfig.json` | **LULUS** | 0 error |
+| `npm run lint` | **LULUS** | 0 error, 3 warning non-blocking `react-refresh` |
+| `npm test` (`--maxWorkers=2`) | **LULUS** | **20 file, 113/113 tes lulus** |
+| `npm run build` | **LULUS** | `dist/` terbundel bersih |
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)

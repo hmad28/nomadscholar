@@ -81,7 +81,7 @@ flowchart TD
   2. Jalankan alur demo lengkap (dok. 04 bagian 2) segera setelah `M5` menyambungkan seluruh 6 rute & deploy Vercel.
 
 ### Tugas `H5` — ACC Rilis
-- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-29: `M5` ✅ PR #14+#17, `S5` ✅ PR #15+#18, live URL `https://nomadscholar.vercel.app/` terverifikasi HTTP 200 + OG di 9 rute, + update animasi portal incursion/pesawat & 384 foto kampus lengkap — 20 file / 113 tes LULUS; tinggal `A5` bag. 2 Alghifary untuk tutup `H5` & buka `A6`)* · **Membuka kunci:** `M6` *(sudah dibuka)*, `S6` *(sudah dibuka)*, `A6`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(2026-12-30: `M5` ✅ PR #14+#17, `S5` ✅ PR #15+#18, + update 30 Des foto ikonik 17 negara, animasi bendera berkibar & kartu kaca Globe 3D `/masuk` — 20 file / 113 tes LULUS; tinggal `A5` bag. 2 Alghifary untuk tutup `H5` & buka `A6`)* · **Membuka kunci:** `M6` *(sudah dibuka, PR #19 masuk)*, `S6` *(sudah dibuka)*, `A6`
 - **Langkah:** buka live URL Vercel di HP + laptop (Chrome, Edge, Firefox), ulangi alur demo, cek `docs/TEST_REPORT.md` tidak menyisakan bug kritis, cek README lengkap.
 
 ### Tugas `H6` — Submission Final

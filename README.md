@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (29 Desember 2026 — H-1 Deadline 30 Des):** **Live URL [`https://nomadscholar.vercel.app/`](https://nomadscholar.vercel.app/) aktif (HTTP 200 + OG di 9 rute, 20 file / 113 tes LULUS; update terbaru: animasi portal incursion + pesawat + tabrakan bumi & 384 foto kampus lengkap)! `M5` (PR #14 + #17) dan `S5` (PR #15 + #18: 40 screenshot live ID/EN + `riset.md`) resmi TUNTAS ✅ — tim mulai Tahap 6 (Proposal & Video)!** Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M6`** Proposal Bab 4–5 + edit video (Malik), **`S6`** Proposal Bab 1–3, 6, 9–10 + gabung PDF + naskah video (Shilah), dan **`A5` bag. 2** QA live URL v2 + update `docs/TEST_REPORT.md` (Alghifary).
+> **Status Saat Ini (30 Desember 2026 — Hari H Deadline 23.59 WIB / Target Internal 21.00 WIB):** **Live URL [`https://nomadscholar.vercel.app/`](https://nomadscholar.vercel.app/) aktif (20 file / 113 tes LULUS; update 30 Des: foto ikonik 17 negara + kredit Wikimedia Commons, animasi bendera berkibar, kartu kaca transparan di atas Globe 3D `/masuk`, portal incursion, & 384 foto kampus)! `M5` & `S5` ✅ — tim di Tahap 6 (Proposal & Video)!** Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M6`** (PR #19 menunggu review Hammad), **`S6`** Proposal PDF + naskah video (Shilah), dan **`A5` bag. 2 → `A6`** QA live URL v2 + Bab 7–8 (Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Sprint Tahap 5–6 · **`M5` & `S5` ✅** · Live URL aktif (113/113 tes) · `M6` & `S6` `🟡 SIAP`, `A5` bag. 2 aktif · **deadline 30 Des 2026** |
+| **Status** | Hari H Submission (30 Des 2026) · **`M5` & `S5` ✅** · 113/113 tes · `M6` PR #19, `S6` aktif, `A5` bag. 2 aktif · **target 21.00 WIB** |
 | **Live URL** | [https://nomadscholar.vercel.app/](https://nomadscholar.vercel.app/) |
 | **Tech stack** | Vite · React · TypeScript · Three.js (Globe 3D) · Tailwind CSS · react-router-dom · Vercel Functions · Neon Postgres |
 | **Backend** | Opsional Vercel Serverless Functions + Neon Postgres (`api/**`, lihat `docs/11_BACKEND_DAN_API.md`) + fallback `localStorage` |
@@ -299,7 +299,7 @@ nomadscholar/
 ├── db/                   # Skema Postgres Neon (schema.sql)
 ├── docs/                 # Dokumen 00–11, papan tugas, progres, TEST_REPORT.md, AI_USAGE.md, proposal
 ├── prototype/            # Prototipe klik awal (konsep lama), referensi saja
-├── public/               # Aset statis: favicon.svg, apple-touch-icon.png, gambar/ (53), globe/ (bentuk.bin + WebP), og/ (5 gambar 1200×630)
+├── public/               # Aset statis: favicon.svg, apple-touch-icon.png, gambar/ (bendera, kampus, negara, ikon 34 WebP), globe/ (bentuk.bin + WebP), og/ (5 gambar 1200×630)
 ├── skrip/                # Skrip build: geo.json, panggang-globe.mjs, meta-html.ts (OG statis per rute)
 ├── src/                  # Aplikasi React + TypeScript
 │   ├── api/client.ts     # Klien API terpusat ke /api/*
