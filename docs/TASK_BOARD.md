@@ -44,7 +44,7 @@ flowchart TD
 | **Tahap 3: Explore, Beranda, Squad** · 24 Des | **`H3`** `✅ DISETUJUI HAMMAD` — Tahap 3 tuntas (`M3`/`S3`/`A3` ✅) | **`M3`** `✅ DISETUJUI HAMMAD` — `OpportunityMap` + Explore + `/squads` (PR #9) | **`S3`** `✅ DISETUJUI HAMMAD` — `CultureCoach`, `DailyPhrase`, `PhraseList`, `HomePage` + `<OpportunityMap />` (PR #11) | **`A3`** `✅ DISETUJUI HAMMAD` — `CostCalculator` + halaman Study Squad (PR #8) |
 | **Tahap 4: Detail, Tentang, Dossier** · 25 Des | **`H4`** `✅ DISETUJUI HAMMAD` — Tahap 4 tuntas (`M4`/`S4`/`A4` ✅) | **`M4`** `✅ DISETUJUI HAMMAD` — `StepChecklist`, `ClaimPanel`, `TrackDetailPage`, `/tracks/:id` & `/dossier` (PR #12) | **`S4`** `✅ DISETUJUI HAMMAD` — `ProfileForm`, `ProfilePrompt`, `AboutPage`, kerangka `riset.md` (PR #13) | **`A4`** `✅ DISETUJUI HAMMAD` — Scholar Dossier + Visa Stamp + Readiness Ring (PR #10) |
 | **Tahap 5: Poles, Uji, Deploy** · 26–27 Des | **`H5`** `🔵 SEDANG DIKERJAKAN` — `M5` ✅ (PR #14 + #17), `S5` ✅ (PR #15 + #18), live URL `https://nomadscholar.vercel.app/` aktif (9 rute HTTP 200); tinggal `A5` bag. 2 untuk tutup `H5` | **`M5`** `✅ DISETUJUI HAMMAD` — 6 rute + `vercel.json` (PR #14) + live URL & screenshot README (PR #17) | **`S5`** `✅ DISETUJUI HAMMAD` — Copy `ProfileForm`/`AboutPage` (PR #15) + 40 screenshot live ID/EN & `riset.md` (PR #18) | **`A5`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #16); Bag. 2 (v2): QA live URL `https://nomadscholar.vercel.app/` (3 browser & HP asli) → update `TEST_REPORT.md` |
-| **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔵 SEDANG DIKERJAKAN` — Pantau Proposal PDF + Video + Surat Orisinalitas (target internal 30 Des 21.00 WIB) | **`M6`** `🟡 SIAP DIKERJAKAN` — Proposal Bab 4–5 + edit video pitching ≤5 menit *(buka 29 Des pasca `M5` ✅)* | **`S6`** `🟡 SIAP DIKERJAKAN` — Proposal Bab 1–3, 6, 9–10 + gabung & ekspor PDF ≤30 hal + naskah video *(buka 29 Des pasca `S5` ✅)* | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final *(menunggu `A5` bag. 2)* |
+| **Tahap 6: Proposal, Video, Submit** · 28–30 Des | **`H6`** `🔵 SEDANG DIKERJAKAN` — `M6` bag. 1 ✅ (PR #19: Bab 4–5); tunggu `S6` (Bab 1–3, 6, 9–10 + PDF + naskah), `A5` bag. 2 → `A6` (Bab 7–8 + demo), & video YouTube sebelum 21.00 WIB | **`M6`** `🔵 SEDANG DIKERJAKAN` — Bag. 1 ✅ (PR #19: Bab 4–5); sisa Bag. 2: edit video pitching ≤5 menit & unggah YouTube publik | **`S6`** `🟡 SIAP DIKERJAKAN` — Proposal Bab 1–3, 6, 9–10 + gabung Bab 4–5 (sudah di `main`!) & 7–8 → ekspor PDF ≤30 hal + naskah video | **`A6`** `🔒 TERKUNCI` — Bab 7–8 + rekam demo + checklist final *(menunggu `A5` bag. 2)* |
 
 ---
 
@@ -171,8 +171,8 @@ flowchart TD
   - [x] README berisi live URL + screenshot asli *(`docs/screenshots/beranda-desktop-1280.png` & `beranda-mobile-375.png`)*
 
 ### Tugas `M6` — Proposal Bab 4–5 & Edit Video
-- **Status:** `🟡 SIAP DIKERJAKAN` *(dibuka 2026-12-29 pasca `M5` ✅ — prioritas hari ini, deadline besok 30 Des target internal 21.00 WIB)*
-- **Branch:** `feat/malik-m6-proposal-video`
+- **Status:** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ACC & merge 2026-12-30 di PR #19 `b2eee06`: `bab-04-fitur-teknologi.md` & `bab-05-sitemap-arsitektur.md` siap digabung Shilah ke PDF; sisa Bag. 2: edit video pitching ≤5 menit & unggah YouTube publik sebelum 21.00 WIB)*
+- **Branch:** `feat/malik-m6-proposal-video` *(Bag. 1 merged & deleted)*
 - **File:** `docs/proposal/bab-04-fitur-teknologi.md`, `docs/proposal/bab-05-sitemap-arsitektur.md`, file video
 - **Langkah konkret:**
   1. Bab 4: deskripsi fitur + alasan memilih Vite/React/TS/Tailwind. Bab 5: sitemap & diagram arsitektur (boleh ekspor diagram Mermaid dari README).

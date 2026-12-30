@@ -6,11 +6,11 @@ NomadScholar adalah **Global Opportunity Hub** untuk pelajar SMA/SMK/MA. Pelajar
 
 Dibangun untuk studi kasus **Explorer Passport** dari **Young Explorers Network (YEN)** pada **Web Design & Development Competition, IDN International Festival 2026**, dengan tema *Young Innovators, Global Explorers*.
 
-> **Status Saat Ini (30 Desember 2026 — Hari H Deadline 23.59 WIB / Target Internal 21.00 WIB):** **Live URL [`https://nomadscholar.vercel.app/`](https://nomadscholar.vercel.app/) aktif (20 file / 113 tes LULUS; update 30 Des: foto ikonik 17 negara + kredit Wikimedia Commons, animasi bendera berkibar, kartu kaca transparan di atas Globe 3D `/masuk`, portal incursion, & 384 foto kampus)! `M5` & `S5` ✅ — tim di Tahap 6 (Proposal & Video)!** Tugas aktif di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M6`** (PR #19 menunggu review Hammad), **`S6`** Proposal PDF + naskah video (Shilah), dan **`A5` bag. 2 → `A6`** QA live URL v2 + Bab 7–8 (Alghifary).
+> **Status Saat Ini (30 Desember 2026 — Hari H Deadline 23.59 WIB / Target Internal 21.00 WIB):** **Live URL [`https://nomadscholar.vercel.app/`](https://nomadscholar.vercel.app/) aktif (20 file / 113 tes LULUS; update 30 Des: foto ikonik 17 negara + kredit Wikimedia Commons, bendera berkibar, & kartu kaca `/masuk`)! `M5`, `S5` ✅, dan `M6` Bag. 1 (PR #19: Proposal Bab 4–5) sudah masuk `main`!** Sisa sebelum 21.00 WIB di **[docs/TASK_BOARD.md](docs/TASK_BOARD.md)**: **`M6` bag. 2** (edit & upload video YouTube publik — Malik), **`S6`** (Bab 1–3, 6, 9–10 + gabung PDF + naskah — Shilah), dan **`A5` bag. 2 → `A6`** (QA live URL v2 + Bab 7–8 + rekam demo — Alghifary).
 
 | | |
 | :--- | :--- |
-| **Status** | Hari H Submission (30 Des 2026) · **`M5` & `S5` ✅** · 113/113 tes · `M6` PR #19, `S6` aktif, `A5` bag. 2 aktif · **target 21.00 WIB** |
+| **Status** | Hari H Submission (30 Des 2026) · `M5`/`S5` ✅ · `M6` Bab 4–5 ✅ (PR #19) · 113/113 tes · **target 21.00 WIB** |
 | **Live URL** | [https://nomadscholar.vercel.app/](https://nomadscholar.vercel.app/) |
 | **Tech stack** | Vite · React · TypeScript · Three.js (Globe 3D) · Tailwind CSS · react-router-dom · Vercel Functions · Neon Postgres |
 | **Backend** | Opsional Vercel Serverless Functions + Neon Postgres (`api/**`, lihat `docs/11_BACKEND_DAN_API.md`) + fallback `localStorage` |
@@ -39,9 +39,9 @@ flowchart LR
 
 | Anggota | Tugas Aktif Sekarang | Fokus Kerja |
 | :--- | :--- | :--- |
-| **Hammad** *(Tech Lead & Pengawas)* | **`H5` & `H6`** `🔵 SEDANG DIKERJAKAN` *(`M5` ✅, `S5` ✅)* | `M5` (PR #17, live URL + screenshot README) & `S5` (PR #18, 40 screenshot live ID/EN + `riset.md`) resmi ACC & merge! Menunggu `A5` bag. 2 (QA live URL v2) untuk tutup `H5` & memantau Proposal PDF + Video + Surat Orisinalitas sebelum 30 Des 21.00 WIB. |
-| **Malik Ibrahim** *(Fondasi & Explore)* | **`M6`** `🟡 SIAP DIKERJAKAN` *(`M5` ✅)* | `git pull origin main`, buat `feat/malik-m6-proposal-video`: tulis `docs/proposal/bab-04-fitur-teknologi.md` & `bab-05-sitemap-arsitektur.md` (mencakup desain v2, Globe 3D, Kalkulator 15 negara, `ID \| EN`, `vercel.json`, & `api/`), lalu edit video pitching ≤5 menit (YouTube publik). |
-| **Shilah** *(Konten, Bahasa & Cerita)* | **`S6`** `🟡 SIAP DIKERJAKAN` *(`S5` ✅)* | `git pull origin main`, buat `feat/shilah-s6-proposal`: tulis Proposal Bab 1–3, 6 (pakai 40 screenshot di `docs/proposal/screenshots/`), 9–10 (kutip `docs/AI_USAGE.md`), tulis naskah video ≤5 menit, lalu gabung Bab 4–5 & 7–8 menjadi PDF ≤30 halaman. |
+| **Hammad** *(Tech Lead & Pengawas)* | **`H5` & `H6`** `🔵 SEDANG DIKERJAKAN` *(`M5` ✅, `S5` ✅, `M6` bag. 1 ✅)* | PR #19 (`M6` Bab 4–5) resmi ACC & merge! Memantau `A5` bag. 2 → `A6` (QA live URL + Bab 7–8 + rekam demo), `S6` (Bab 1–3, 6, 9–10 + gabung PDF ≤30 hal + naskah), edit video `M6` bag. 2, dan Surat Orisinalitas sebelum **21.00 WIB**. |
+| **Malik Ibrahim** *(Fondasi & Explore)* | **`M6`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #19: Bab 4–5)* | Bab 4 & Bab 5 proposal sudah merge ke `main`. Sisa Bag. 2: edit video pitching ≤5 menit (pembuka kamera menyala semua anggota → masalah → solusi → demo → teknologi → penutup) dan unggah ke YouTube publik hari ini. |
+| **Shilah** *(Konten, Bahasa & Cerita)* | **`S6`** `🟡 SIAP DIKERJAKAN` *(`S5` ✅; Bab 4–5 sudah di `main`)* | `git pull origin main`, tulis Proposal Bab 1–3, 6 (pakai 40 screenshot di `docs/proposal/screenshots/`), 9–10 (kutip `docs/AI_USAGE.md` hingga 30 Des!), tulis naskah video ≤5 menit, lalu gabung Bab 4–5 & 7–8 menjadi PDF ≤30 halaman. |
 | **Alghifary** *(State, Gamifikasi & Kualitas)* | **`A5`** `🔵 SEDANG DIKERJAKAN` *(Bag. 1 ✅ PR #16; lanjut Bag. 2 di live URL)* | `git pull origin main`, uji live URL `https://nomadscholar.vercel.app/` (3 browser & HP asli: Globe 3D 60 FPS, geser globe `/masuk`, Kalkulator 15 negara, Checklist catatan, `ID \| EN`), perbarui `docs/TEST_REPORT.md` agar `H5` tuntas dan `A6` (Bab 7–8 + rekam demo) terbuka. |
 
 ---

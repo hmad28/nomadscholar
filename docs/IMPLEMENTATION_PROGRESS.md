@@ -606,6 +606,15 @@ Dokumen ini mencatat pekerjaan yang **sudah terverifikasi** per tugas di [docs/T
 
 ---
 
+## Tugas `M6` (Bagian 1 — Proposal Bab 4 & Bab 5) (`🔵 SEDANG DIKERJAKAN`)
+
+- **Tanggal:** 2026-12-30
+- **Pemilik:** Malik Ibrahim
+- **PR / Commit:** #19 (`b2eee06`)
+- **Hasil:** Menyusun `docs/proposal/bab-04-fitur-teknologi.md` (pemetaan 5 fitur wajib brief, rincian 6 fitur utama v2, alasan 8 tech stack) dan `docs/proposal/bab-05-sitemap-arsitektur.md` (2 diagram Mermaid valid: sitemap 11 rute & arsitektur Browser SPA + Vercel/Neon, daftar rute, 5 karakteristik arsitektur) — siap digabung Shilah ke PDF final (`S6`). Sisa `M6` Bagian 2: edit video pitching ≤5 menit dan unggah ke YouTube publik.
+
+---
+
 <!-- Template entri berikutnya (Hammad salin saat memberi ACC):
 
 ## Tugas `XN` — <judul> (`✅ DISETUJUI HAMMAD`)
